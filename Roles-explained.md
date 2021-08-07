@@ -18,7 +18,5 @@ The end result is you have a cleaner implementation of the Roles concept, and a 
 
 ## Additional resources
 
-- [Explaining AuthP's Permissions](!!!!)
-- [Explaining AuthP's AuthUser](!!!!)
-- [How AuthP's add Permissions to a logged-in user](!!!!)
-- [Using Permissions to control access](!!!!)
+- [[Permissions explained]]
+- [[AuthUser explained]]
