@@ -65,6 +65,19 @@ There are three Bulk Load extension methods which will update the AuthP's databa
 
 The other method is the `RegisterFindUserInfoService<TLookup>`, which allows you to provide class which implements the `IFindUserInfoService` interface. Your class is registered to the service provider and is used by the Bulk Load (setup or admin services) to obtain the UserId of a authentication provider user via either the user's Email address, or their UserName.
 
+The code below provides an example of how bulk load features can be added to the AuthP [[startup code]]. The code was taken from [Example4's startup class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Startup.cs), which has a good example of using all three startup bulk load extension methods.
+
+```c#
+services.RegisterAuthPermissions<Example4Permissions>()
+    .AddRolesPermissionsIfEmpty(Example4AppAuthSetupData.BulkLoadRolesWithPermissions)
+    .AddTenantsIfEmpty(Example4AppAuthSetupData.BulkHierarchicalTenants)
+    .AddAuthUsersIfEmpty(Example4AppAuthSetupData.UsersRolesDefinition)
+    .RegisterFindUserInfoService<IndividualAccountUserLookup>()
+    // ... other AuthP configuration methods left out
+```
+
+_Note that these bulk load methods only add Roles, Tenants and AuthUsers <ins>when there are no existing entries in the AuthP database</ins>._
+
 See the [[Bulk Load admin]] documentation for information on format of the data needed for Bulk Loading.
 
 ### User Admin
