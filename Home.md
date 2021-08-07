@@ -1,6 +1,6 @@
 ### Welcome to the AuthPermissions.AspNetCore (referred to as AuthP) library documentation.
 
-If you are new to the AuthP then make sure to have had a look at the [Readme file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/README.md) which gives an overview of what the library can do. 
+If you are new to the AuthP then make sure to have had a look at the [Readme file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/README.md) which gives an overview of what the library, and the [ReleaseNotes](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/ReleaseNotes.md) for any limitations.
 
 The AuthP library is fairly complex and to help you the the documentation is broken up in to the following topics as shown in the sidebar.
 
