@@ -1,4 +1,4 @@
-## Welcome to the AuthPermissions.AspNetCore (referred to as AuthP) library documentation.
+### Welcome to the AuthPermissions.AspNetCore (referred to as AuthP) library documentation.
 
 If you are new to the AuthP then make sure to have had a look at the [Readme file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/README.md) which gives an overview of what the library can do. 
 
