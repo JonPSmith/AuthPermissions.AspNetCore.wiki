@@ -8,7 +8,6 @@
 #### Setup
 * [[Setup Permissions]]
 * [[Startup code]]
-* [[Startup bulk load]]
 * [[JWT Token configuration]]
 * [[Multi tenant configuration]]
 
