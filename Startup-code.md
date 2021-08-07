@@ -119,12 +119,4 @@ _NOTE: This will not work if the deployment multiple instances of the applicatio
 
 ### 3. `SetupForUnitTestingAsync` extension method
 
-If you want to unit test (also known as integration test) your application with the AuthP features you should use the `SetupForUnitTestingAsync` extension method. This returns the built `ServiceProvider`, which contains all the AuthP services.
-
-The [Bulk Load methods](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/setup/startup.md#bulk-load) are useful when unit testing as you can quickly set up the AuthP parts of the application. To make this work the `SetupForUnitTestingAsync` extension method will do the following steps before it returns:
-
-1. Build the `ServiceProvider` which contains all the AuthP's services (which is returned).
-2. Then it creates the AuthP database using EF Core's `EnsureCreatedAsync` method.
-3. And finally it applied any Bulk Load methods to seed the AuthP's database.
-
-See the [[Unit Testing AuthP app]] page for more on how to unit test applications that use AuthP.
+This is used for unit testing - see the [[Unit Testing AuthP app]] page for more on how to unit test applications that use AuthP.
