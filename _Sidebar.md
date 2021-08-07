@@ -4,6 +4,7 @@
 * [[AuthUser explained]]
 * [[Multi tenant explained]]
 * [[JWT Token refresh explained]]
+* [[Current limitations]]
 
 #### Setup
 * [[Setup Permissions]]
