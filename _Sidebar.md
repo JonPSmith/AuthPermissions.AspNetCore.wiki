@@ -1,5 +1,3 @@
-#### [[Home]]
-
 #### Concepts
 * [[Permissions explained]]
 * [[Roles explained]]
