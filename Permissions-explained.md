@@ -36,7 +36,7 @@ Here are some details about the format of an Enum when working with the AuthP li
 - Each Enum member is given a number rather than letting C# set a number. That's because you don't want to have the value of an Enum change if you add new Enum member before existing Enum members.
 - The `Display` attribute to each Enum member provides extra information to help the admin user when creating or changing a AuthP Role.
 
-_NOTE: You will find a more detailed list of rules / characteristics for the Permissions Enums found in [Defining your Permissions](!!!!)._
+_NOTE: You will find a more detailed list of rules / characteristics for the Permissions Enums found in [[Setup Permissions]]._
 
 ## Example of using Permissions in your application
 
@@ -79,9 +79,3 @@ The `HasPermission` extension method is also useful in any Razor page (e.g. `Use
 If you are using a front-end library such as React, Angular, Vue and so on, then your front-end needs to know what Permissions the current user has so that the front-end can display the links, buttons etc. that the current user has access to. If you need this you need to set up a WebAPI that will return the current user's permissions. 
 
 The `IUsersPermissionsService` service has a method called `PermissionsFromUser` which returns a list of the Permission names for the current user (or null if no one is logged in or the user is not registered as an `AuthUser`). You can see the `IUsersPermissionsService` service in action in [Example2's AuthenticateController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example2.WebApiWithToken.IndividualAccounts/Controllers/AuthenticateController.cs#L112L122).
-
-## Additional resources
-
-- [Setting up your Permissions](!!!!)
-- [Using Permissions in your application](!!!!)
-- [Roles admin service](!!!!)
