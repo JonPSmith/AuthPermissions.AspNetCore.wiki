@@ -1,4 +1,6 @@
-### Concepts
+#### [[Home]]
+
+#### Concepts
 * [[Permissions explained]]
 * [[Roles explained]]
 * [[AuthUser explained]]
