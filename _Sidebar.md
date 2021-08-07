@@ -17,7 +17,7 @@
 * [[Unit Testing AuthP app]]
 
 #### Admin
-* [[Roles admin]]
-* [[Multi tenant admin]]
-* [[AuthUser admin]]
-* [[Bulk Load admin]]
+* [[Roles admin service]]
+* [[Multi tenant admin service]]
+* [[AuthUser admin service]]
+* [[Bulk Load admin service]]
