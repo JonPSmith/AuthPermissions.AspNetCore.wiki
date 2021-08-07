@@ -13,7 +13,7 @@
 
 #### Usage
 * [[Using Permissions]]
-* [[Unit Testing AuthP app]]
+* [[Unit Test your AuthP app]]
 
 #### Admin
 * [[Roles admin service]]
