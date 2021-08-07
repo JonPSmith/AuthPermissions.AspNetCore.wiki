@@ -34,4 +34,4 @@ At this point in time I have NOT added the option to encrypt any claims in JWT T
 
 ## Additional resources
 
-- [Setting up your JWT Token](!!!!)
+- [[JWT Token configuration]]
