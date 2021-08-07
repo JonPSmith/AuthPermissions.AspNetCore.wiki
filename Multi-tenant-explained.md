@@ -7,4 +7,4 @@ The AuthP's  provides two types of multi-tenant database:
 
 ## Additional resources
 
-- [Setting up multi-tenant](!!!!)
+- [[Multi tenant configuration]]
