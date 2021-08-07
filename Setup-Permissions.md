@@ -138,4 +138,4 @@ TenantUpdate = 42_001,
 
 ## Additional resources
 
-- [[Admin - Roles/Permissions]]
+- [[Roles admin service]]
