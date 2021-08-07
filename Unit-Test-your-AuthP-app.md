@@ -17,6 +17,9 @@ You would create the same sort of setup as you have in your application, but wit
   3. It applied any Bulk Load methods to seed the AuthP's database.
   4. It returns the built `ServiceProvider` so that can access the services in the AuthP library.
 
-## Examples of how to set this up
+## Example of how to set up a unit test
 
-The [TestExample4AdminDisplayUpdate](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Test/UnitTests/TestExamples/TestExample4AdminDisplayUpdate.cs) class contains a 
+Look at the [UnitTestExample](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Test/UnitTests/TestExamples/UnitTestExample.cs) for an example of using the `SetupForUnitTestingAsync` method to set up AuthP for testing.
+
+_NOTE: Other unit tests in that folder have more complex unit tests - check them out if you need a deeper look inside your application using AuthP._ 
+
