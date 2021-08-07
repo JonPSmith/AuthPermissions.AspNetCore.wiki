@@ -9,13 +9,13 @@ But for the AuthP library we need extra data not available from the authenticati
 AuthP's `AuthUser` entity is linked logged-in user via the authentication provider _user id_. The `AuthUser` entity holds the extra data needed to make AuthP work: They are:
 
 - The [AuthP's Roles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/concepts/roles.md) for a user.
-- Optional [AuthP's multi-tenant option](!!!!) information.
+- Optional [Multi tenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained).
 
 ### Keeping the AuthP's AuthUsers in sync with the authentication provider's users
 
-The authentication provider's users are the master list of users, and when authentication provider's users are added or removed we need to update the AuthP's AuthUsers. This is covered by the [sync](!!!!) feature in the AuthP's [AuthUser's admin service](!!!!). This sync feature tells you if the `AuthUser` entities are out of date  and provides feature to fix any changes so that the AuthUsers match the authentication provider's user info.
+The authentication provider's users are the master list of users, and when authentication provider's users are added or removed we need to update the AuthP's AuthUsers. This is covered by the [sync](#) feature in the AuthP's [[AuthUser admin service]]. This sync feature tells you if the `AuthUser` entities are out of date  and provides feature to fix any changes so that the AuthUsers match the authentication provider's user info.
 
-_NOTE: In addition the [AuthUser's admin service](!!!!) allows you alter an AuthUser's AuthP's Roles and multi-tenant information._
+_NOTE: In addition the[[AuthUser admin service]] allows you alter an AuthUser's AuthP's Roles and multi-tenant information._
 
 ## How are the AuthP claims added to the logging-in user?
 
@@ -33,6 +33,6 @@ Then on every HTTP request ASP.NET Core will automatically all the claims from t
 
 ## Additional resources
 
-- [Using Permissions in your application](!!!!)
-- [Setting up your JWT Token](!!!!)
-- [AuthUser's admin service](!!!!)
+- [[Using Permissions]]
+- [[JWT Token configuration]]
+- [[AuthUser admin service]]
