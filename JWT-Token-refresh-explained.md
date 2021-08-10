@@ -24,7 +24,9 @@ The JWT Refresh Token approach improves the security in the following ways:
 - The JWT Refresh value can only be used once, unlike the JWT Token. This means the hacker would have to capture the latest JWT Refresh value and use it before the valid user does.
 - The AuthP library has a `IDisableJwtRefreshToken` service which allows you to invalidate the JWT Refresh value for a user. You can call this a) when a user logs out, or b) you want to log out an active user when there is some suspicious activity.
 
-_NOTE: One extra security feature that the AuthP implementation provides is that the user's claims are updated on every refresh. For instance if an admin person changed any Roles or Permissions that effect the user being refreshed, then their Permissions and DataKey claims are updated._
+### Extra security feature - recalculate the user's claims
+
+One extra security feature that the AuthP implementation provides is that the user's claims are updated on every refresh. For instance if an admin person changed any Roles or Permissions that effect the user being refreshed, then their Permissions and DataKey claims are updated.
 
 ## 2. A solution for the data in the JWT Token isn't encrypted
 
