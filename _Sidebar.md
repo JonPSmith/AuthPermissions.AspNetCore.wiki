@@ -1,4 +1,4 @@
-#### Intro articles
+#### Articles
 * [Article covering Roles feature](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
 
 
