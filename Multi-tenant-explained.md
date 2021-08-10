@@ -31,11 +31,11 @@ If the application using the `HierarchicalTenant` multi-tenant setting, then one
   - London
     - ... and so on
      
-Company1 and company2 in this hierarchical setup are completely separate, but within each company users at in the higher levels can see data in the lower levels, e.g. a user linked to the Company1 tenant can see all the data in that company, while a user with a tenant of "Company1 -> West Coast" can only see the "West Coast", "West Coast -> SanFran shop1", and "West Coast -> SanFran shop2".
+Company1 and Company2 in this hierarchical setup are completely separate, but within each company users with a higher level can see data in the lower levels, e.g. a user linked to the "Company1" tenant can see all the data in Company!, while a user with a tenant of "Company1 -> West Coast" can only see the "West Coast", "West Coast -> SanFran shop1", and "West Coast -> SanFran shop2".
 
 ## Linking a user to a specific `Tenant`
 
-Each user can have a `Tenant` added to their `AuthUser` entry. This means there are a one-to-many relationship between a `Tenant` and an `AuthUser` (NOTE: a `AuthUser`, by default doesn't have a `Tenant` and won't create a DataKey claim.
+Each user can have a `Tenant` added to their `AuthUser` entry. This means there are a one-to-many relationship between a `Tenant` and an `AuthUser` (NOTE: a `AuthUser`, by default doesn't have a `Tenant` and won't create a DataKey claim).
 
 
 
