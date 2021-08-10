@@ -1,3 +1,7 @@
+#### Intro articles
+* [Extra roles features](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
+
+
 #### Concepts
 * [[Permissions explained]]
 * [[Roles explained]]
