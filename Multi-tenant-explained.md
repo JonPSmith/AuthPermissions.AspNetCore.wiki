@@ -15,7 +15,8 @@ In an application using the `SingleLevel` multi-tenant setting, then `Tenant` ha
 
 - Company1
 - Company2
-- Company3 and so on...
+- Company3 
+- and so on...
 
 ### `HierarchicalTenant` multi-tenant
 
