@@ -13,4 +13,6 @@ services.RegisterAuthPermissions<Example4Permissions>(options =>
     // ... other AuthP setup methods left out.
 ```
 
+As well as setting the type of the tenant type this also registers the [GetDataKeyFilterFromUser](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFilterFromUser.cs) against the `IDataKeyFilter` interface - see [[Creating a multi-tenant app]] for how you can use this service. 
+
 _NOTE: See [[Multi tenant explained]] of more on these two types of multi-tenant feature._
