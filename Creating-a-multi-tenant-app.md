@@ -86,7 +86,7 @@ Where the `MarkWithDataKeyIfNeeded` extension method will fill in the entity's `
 
 1. The entity is being created
 2. The entity has the `IDataKeyFilter` interface assigned to it
-3. The entity's `DataKey` is null (this test allows a higher level to set the DataKey, say to add stock to a shop.
+3. The entity's `DataKey` is null (this test allows a higher level to set a DataKey that is not its own, say to add stock to a shop lower in the hierarchy).
 
 Here is an example the `MarkWithDataKeyIfNeeded` extension method
 
