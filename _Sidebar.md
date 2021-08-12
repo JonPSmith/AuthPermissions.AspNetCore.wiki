@@ -17,6 +17,7 @@
 
 #### Usage
 * [[Using Permissions]]
+* [[Creating a multi-tenant app]]
 * [[Unit Test your AuthP app]]
 
 #### Admin
