@@ -15,6 +15,8 @@ The diagram below shows how this works:
 
 _NOTE: Example2 is a ASP.NET Core WebAPI app which implements this process - have a look at the [AuthenticateController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example2.WebApiWithToken.IndividualAccounts/Controllers/AuthenticateController.cs) which shows the normal JWT Token approach and the JWT Refresh Token approach._
 
+You might like the article [What Are Refresh Tokens and How to Use Them Securely](https://auth0.com/blog/refresh-tokens-what-are-they-and-when-to-use-them/) for another discussion on this topic.
+
 ### How does improve the security of a using a JWT Token?
 
 The JWT Refresh Token approach improves the security in the following ways:
