@@ -43,3 +43,4 @@ Each user can have a `Tenant` added to their `AuthUser` entry. This means there 
 ## Additional resources
 
 - [[Multi tenant configuration]]
+- [[Creating a multi-tenant app]]
