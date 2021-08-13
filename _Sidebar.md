@@ -17,6 +17,7 @@
 
 #### Usage
 * [[Using Permissions]]
+* [[Using JWT Tokens]]
 * [[Creating a multi-tenant app]]
 * [[Unit Test your AuthP app]]
 
