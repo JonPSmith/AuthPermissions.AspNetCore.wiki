@@ -92,9 +92,9 @@ I'm not an expert on front-end code so I can't speak to this, but a google of "j
 
 ## EXTRA: Sending the current user's Permissions to the front-end
 
-I might want your front-end code to have access to the current user's Permissions. This would allow the front-end to only show links that the current user can access. You can get the current user's Permissions via the `IUsersPermissionsService`. See the [`GetUsersPermissions` method in Example2's `AuthenticateController`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example2.WebApiWithToken.IndividualAccounts/Controllers/AuthenticateController.cs#L112L125).
+Your front-end code most likely want to only show links that the current user can access, which means your front-end need current user's Permissions. You can create a WebAPI that returns the current user's Permissions by using the `IUsersPermissionsService`, which returns a list of  names of the current user's permissions. See the [`GetUsersPermissions` method in Example2's `AuthenticateController`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example2.WebApiWithToken.IndividualAccounts/Controllers/AuthenticateController.cs#L112L125).
 
-The front-end should call this after:
+The front-end should call this WebAPI after:
 
 - A login.
 - When the JWT Token is refreshed.
