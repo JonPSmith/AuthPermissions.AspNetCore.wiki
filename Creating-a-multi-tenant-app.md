@@ -48,7 +48,10 @@ _NOTE: You have two options on what to do if the DataKey is null (null means a) 
 
 ## 6. Add EF Core global query filters to each entity
 
-You need to configure a global query filter on all the entities that hold tenant data. You could do this by calling `HasQueryFilter` Fluent API method in your configuration, but I recommend you automate this. Have a look at code inside the `OnModelCreating` method of the [RetailDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailDbContext.cs) using in Example4 in the Authp repo.
+You need to configure a global query filter on all the entities that hold tenant's DataKey. You could do this by calling `HasQueryFilter` Fluent API method in your configuration, but I recommend you automate this. 
+
+- If its a **single-level multi-tenant** system the user's DataKey much exactly match the DataKey in the multi-tenant entities.
+- If its a **hierarchical multi-tenant** system the DataKey in the multi-tenant entities must startwith the user's DataKey. (Have a look at code inside the `OnModelCreating` method of the [RetailDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailDbContext.cs) used in Example4's hierarchical multi-tenant system.)
 
 ## 7. Add an interface to all entities that hold tenant data
 
