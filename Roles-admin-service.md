@@ -22,9 +22,10 @@ Things to point out:
 
 Add and update are very similar so they are described together. The two methods are
 
-- `Task<IStatusGeneric> CreateRoleToPermissionsAsync(string roleName, IEnumerable<string> permissionNames,
-            string description = null)`
-- `Task<IStatusGeneric> UpdateRoleToPermissionsAsync(string roleName, IEnumerable<string> permissionNames, string description = null)`
+- `CreateRoleToPermissionsAsync(string roleName, 
+       IEnumerable<string> permissionNames, string description = null)`
+- `UpdateRoleToPermissionsAsync(string roleName, 
+       IEnumerable<string> permissionNames, string description = null)`
 
 The screenshot below is an example taken from Example4's `Roles\Edit` page.
 
@@ -39,8 +40,32 @@ _NOTE: Add Role can be implemented in the same way as the edit Role feature, but
 
 ## Delete a Role 
 
-Deleting a Role can effect a user 
+Deleting a Role can effect a user so there are two methods:
+
+- `QueryUsersUsingThisRole(string roleName)`: this returns a `IQueryable<AuthUser>` result, which you can use to find want `AuthUsers` are using a Role before you decide to delete it.
+- `DeleteRoleAsync(string roleName, bool removeFromUsers)`: This deletes the Role with the given `roleName`. It contains a check if any `AuthUsers` are using that 'RoleName` and: 
+  - If the `removeFromUsers` is true, then deletes the links from the deleted Role and to an `AuthUser`.
+  - If the `removeFromUsers` is true, then it returns an error.
+
+In the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) I use both of these method to provide information to the admin user who wants to delete a Role. The screenshot below is an example taken from Example4's `Roles\Delete` page.
+
+![Role Delete](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/RoleDelete.png)
+
+As you can see this lists all the users that Role and asks for a confirmation before it will delete the Role. But if the Role isn't used by any `AuthUsers` you can just click the Delete button. 
 
 ## List the Permissions in your application 
 
-Sometimes it useful to s
+Sometimes it useful to list the Permissions in your application, and the `GetPermissionDisplay(bool excludeFilteredPermissions, string groupName = null)` will return the `PermissionDisplay`. The two parameters are:
+
+- `excludeFilteredPermissions`: If true it will exclude any permissions where the `[Display]` attribute has its `AutoGenerateFilter` is set to true. This can be used to not show some of the more powerful Permissions to a normal admin person shouldn't add to a user - see [Filtering out advanced Permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#filtering-out-advanced-permissions) for a more detailed explanation.
+- `groupName`: If its `null`, then you see all the Permissions, but if you provide a string value the method will only show the Permissions with that `GroupName`.
+
+The screenshot below is an example taken from Example4's `Roles\ListPermissions` page.
+
+![Role Delete](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListPermissions.png)
+
+# Additional resources
+
+- [[Permissions explained]]
+- [[Setup Permissions]]
+- [[Bulk Load admin service]]
