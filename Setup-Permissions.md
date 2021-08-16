@@ -128,11 +128,14 @@ The code below allows a tenant-level admin user to only see the `TenantList` Per
 
 ```c#
 //42_000 - tenant admin
-[Display(GroupName = "TenantAdmin", Name = "Read Tenants", Description = "Can list Tenants")]
+[Display(GroupName = "TenantAdmin", Name = "Read Tenants", 
+    Description = "Can list Tenants")]
 TenantList = 42_000,
-[Display(GroupName = "TenantAdmin", Name = "Create new Tenant", Description = "Can create new Tenants", AutoGenerateFilter = true)]
+[Display(GroupName = "TenantAdmin", Name = "Create new Tenant", 
+    Description = "Can create new Tenants", AutoGenerateFilter = true)]
 TenantCreate = 42_001,
-[Display(GroupName = "TenantAdmin", Name = "Alter existing Tenants", Description = "Can update or move a Tenant", AutoGenerateFilter = true)]
+[Display(GroupName = "TenantAdmin", Name = "Alter existing Tenants", 
+    Description = "Can update or move a Tenant", AutoGenerateFilter = true)]
 TenantUpdate = 42_001,
 ```
 
