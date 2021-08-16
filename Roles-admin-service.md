@@ -1,6 +1,6 @@
 The AuthP library contains a [`IAuthRolesAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/IAuthRolesAdminService.cs) service that contains various admin features for managing AuthP's Roles. This page describes these admin features and give you some examples of how they might be used in an application.
 
-_NOTE: the code for the`AuthRolesAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) and has plenty of comments. Also the Example4 ASP.NET Core application contains a fully working admin features, which provides a good source of code to create your Roles Admin pages._
+_NOTE: the code for the`AuthRolesAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) and has plenty of comments. Also the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) contains a fully working admin features, which provides a good source of code to create your Roles Admin pages._
 
 Here is a list of the various methods in the `IAuthRolesAdminService`, with example pages from [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs).
 
