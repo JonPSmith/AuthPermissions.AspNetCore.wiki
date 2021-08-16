@@ -36,7 +36,7 @@ Things to point out:
 - You can edit the Role's Description.
 - You add/remove the Permissions in the Role by toggling the Select / Selected by clicking on the button to the right of the Permission information.
 
-_NOTE: Add Role can be implemented in the same way as the edit Role feature, but you must provide a RoleName, which must be unique._
+_NOTE: Add Role can be implemented in the same way as the edit Role feature, but you must provide a new, unique RoleName._
 
 ## Delete a Role 
 
