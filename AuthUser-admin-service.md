@@ -46,8 +46,8 @@ Things to point out in this screenshot:
 
 - If the "Update all" button (bottom left) is clicked a method called `ApplySyncChangesAsync` is called, which automatically apply the required changes to the AuthP database (This is method is explained in the next section).
 - To manually make a change, then click the "Edit this" button next to each difference.
-- To ignore a change, then click the "Ignore this" button. This will change the button to "Ignored" and clicking the "Update all" button will ignore this.  
-- Example4 uses BootStrap's bg-warning color to show any changes.
+- To ignore a change, then click the "Ignore this" button. This will change the button to "Ignored" and clicking the "Update all" button will ignore this entry.  
+- The sync information finds any changes and in the Example4 implementation it uses BootStrap's bg-warning color to show any changes.
 
 ### Updating the AuthP's user from the sync differences
 
