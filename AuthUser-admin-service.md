@@ -4,7 +4,7 @@ _NOTE: the code for the `AuthRolesAdminService` can be [found here](https://gith
 
 Here is a list of the various methods in the `IAuthUsersAdminService`, with example pages from [Example4's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs).
 
-## Get list of users
+## List AuthP's users
 
 The `QueryAuthUsers(string dataKey = null)` will return an `IQueryable<AuthUser>` query. If the `datakey` is null, then the query will include all the `AuthUsers` in the AuthP's database. But if you provide a `datakey` it will only return the users in the multi-tenant that matches the `datakey`. This allows you to create an admin user who can only manage users within a specific multi-tenant group (see the `Index` method in [Example4's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) for an example of this approach). 
 
