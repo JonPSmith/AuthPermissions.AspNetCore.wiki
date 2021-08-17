@@ -12,7 +12,7 @@ The method is good for putting up 'Role Admin' page in your application. The `In
 
 ![List Roles with admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListRoles.png)
 
-Things to point out:
+Things to point out in this screenshot:
 
 - There is a 'Create new Role` button top left.
 - There are a 'Edit' and 'Delete' link on  the right of each Role.
@@ -31,7 +31,7 @@ The screenshot below is an example taken from Example4's `Roles\Edit` page.
 
 ![Role Edit](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/RoleEdit.png)
 
-Things to point out:
+Things to point out in this screenshot:
 
 - You can edit the Role's Description.
 - You add/remove the Permissions in the Role by toggling the Select / Selected by clicking on the button to the right of the Permission information.
