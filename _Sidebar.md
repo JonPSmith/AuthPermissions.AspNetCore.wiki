@@ -8,6 +8,7 @@
 * [[AuthUser explained]]
 * [[Multi tenant explained]]
 * [[JWT Token refresh explained]]
+* [[How AuthP handles errors]]
 
 #### Setup
 * [[Setup Permissions]]
