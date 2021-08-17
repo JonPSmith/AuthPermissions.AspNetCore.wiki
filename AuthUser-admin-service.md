@@ -6,7 +6,12 @@ Here is a list of the various methods in the `IAuthUsersAdminService`, with exam
 
 ## List AuthP's users
 
-The `QueryAuthUsers(string dataKey = null)` will return an `IQueryable<AuthUser>` query. If the `datakey` is null, then the query will include all the `AuthUsers` in the AuthP's database. But if you provide a `datakey` it will only return the users in the multi-tenant that matches the `datakey`. This allows you to create an admin user who can only manage users within a specific multi-tenant group (see the `Index` method in [Example4's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) for an example of this approach). 
+The `IAuthUsersAdminService` service contains the method called `QueryAuthUsers(string dataKey = null)`. This method returns an `IQueryable<AuthUser>` query.
+
+1. If the `datakey` is null, then the query will include all the `AuthUsers` in the AuthP's database. 
+2. But if you provide a `datakey` it will only return the users in the multi-tenant that matches the `datakey`. 
+
+_NOTE: Option 2 allows you to create an admin user who can only manage users within a specific multi-tenant group (see the `Index` method in [Example4's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) for an example of this approach)._ 
 
 The `IQueryable<AuthUser>` query allows you to select the specific parts of the `AuthUser` and its relationships to display to the the admin user. In the Example4 application (which includes multi-tenant) I created a [`AuthUserDisplay` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Models/AuthUserDisplay.cs) which returned the user's info, roles and tenant name. The screenshot below shows this listing when logged in as the 'admin@4uInc.com', which is linked to the "4U Inc." tenant. 
 
@@ -14,8 +19,8 @@ The `IQueryable<AuthUser>` query allows you to select the specific parts of the 
 
 Things to point out in this screenshot:
 
-- It lists the email & username of each user
-- It lists all the Roles of each user
+- This example lists the email & username of each user
+- This example lists all the Roles of each user
 - Because Example4 is using hierarchical multi-tenant database I included the Tenant? column. It you hover / click the YES you get the full name of the tenant.
 
 As you can see, this list of users also contains links to further admin features which are described below. _NOTE: the admin links are only shown if your have the correct Role / Permissions._
