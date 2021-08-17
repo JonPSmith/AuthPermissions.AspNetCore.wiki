@@ -12,7 +12,7 @@ For these AuthP doesn't use exceptions, but uses the library called [GenericServ
   - If there were errors it returns a list of `ValidationResults`, which can be added to ASP.NET Core's `ModelState`.
 - Unlike exceptions the code can return multiple errors, which is better for the users.
 
-There is also a library called [`EfCore.GenericServices.AspNetCore`](https://github.com/JonPSmith/EfCore.GenericServices.AspNetCore) which can copy the errors in a `IStatusGeneric` result into ASP.NET Core's `ModelState`, turn it into a ASP.NET Core Web API HTTP 400 (validation error) response.
+There is also a library called [`EfCore.GenericServices.AspNetCore`](https://github.com/JonPSmith/EfCore.GenericServices.AspNetCore) which can copy the errors in a `IStatusGeneric` result into ASP.NET Core's `ModelState`, or for ASP.NET Core Web API applications the library can turn the status into a HTTP 400 (validation error) response.
 
 You can also turn the `IStatusGeneric` result into an exception by calling the extension method called `IfErrorsTurnToException`, e.g. 
 
