@@ -82,7 +82,37 @@ See the [[Bulk Load admin]] documentation for information on format of the data 
 
 ### User Admin
 
-The authentication provider's users are the master list of users and the AuthP's AuthUsers need to be in synced to authentication provider's users. The `RegisterAuthenticationProviderReader<TSync>` extension method allows you to provide a service (that implements the `ISyncAuthenticationUsers` interface ) that AuthP can use to 'sync' its AuthUsers with the authentication provider's users. See [AuthUser's admin sync service](!!!!) for more details on how this works.
+The authentication provider's users are the master list of users and the AuthP's AuthUsers need to be in synced to authentication provider's users. The `RegisterAuthenticationProviderReader<TSync>` extension method allows you to provide a service (that implements the `ISyncAuthenticationUsers` interface ) that AuthP can use to 'sync' its AuthUsers with the authentication provider's users. 
+
+The AuthP library contains a `ISyncAuthenticationUsers` for the Individual Account authentication provider, and its called [` SyncIndividualAccountUsers`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/SyncIndividualAccountUsers.cs), but it is also shown below.
+
+```c#
+public class SyncIndividualAccountUsers : ISyncAuthenticationUsers
+{
+    private readonly UserManager<IdentityUser> _userManager;
+
+    public SyncIndividualAccountUsers(UserManager<IdentityUser> userManager)
+    {
+        _userManager = userManager;
+    }
+
+    /// <summary>
+    /// This returns the userId, email and UserName of all the users
+    /// </summary>
+    /// <returns>collection of SyncAuthenticationUser</returns>
+    public async Task<IEnumerable<SyncAuthenticationUser>> GetAllActiveUserInfoAsync()
+    {
+        var xx =  _userManager.Users.ToList();
+
+        return await _userManager.Users
+            .Select(x => new SyncAuthenticationUser(x.Id, x.Email, x.UserName)).ToListAsync();
+    }
+}
+```
+
+If you are using a different authentication provider you need to create a service that implements the `ISyncAuthenticationUsers` and register the service using `RegisterAuthenticationProviderReader<TSync>` extension method. 
+
+See [AuthUser's admin sync service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-admin-service#synchronizing-the-authusers) for more details on how this works.
 
 ## SuperUser
 
