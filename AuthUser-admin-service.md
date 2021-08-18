@@ -54,7 +54,7 @@ Things to point out in this screenshot:
 - If the "Update all" button (bottom left) is clicked a method called `ApplySyncChangesAsync` is called, which automatically apply the required changes to the AuthP database (This is method is explained in the next section).
 - To manually make a change, then click the "Create" / "Update" / "Delete" button next to each difference.
 - To ignore a change, then click the "Ignore" button, which change the button to say "Ignored". This means this change entry will be ignored when the "Update all" button is clicked.  
-- The sync information finds any changes and in the Example4 implementation it uses BootStrap's bg-warning color to show any changes.
+- The sync information finds any differences and in the Example4 implementation I used the BootStrap's bg-warning color to show the differences.
 
 _NOTE: If the authentication UserName and Email are then same, then the sync code doesn't register a sync change if the AuthP's user has a different UserName. This allows you to provide useful UserNames in the AuthP users._  
 
