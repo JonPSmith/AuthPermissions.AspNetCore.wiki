@@ -24,6 +24,7 @@
 
 #### Admin
 * [[Roles admin service]]
-* [[Multi tenant admin service]]
 * [[AuthUser admin service]]
+   * [[Example AuthUserController]] 
+* [[Multi tenant admin service]]
 * [[Bulk Load admin service]]
