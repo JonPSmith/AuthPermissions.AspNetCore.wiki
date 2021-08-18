@@ -43,9 +43,9 @@ This Synchronization relies on getting a list of all the users registered with y
 
 The `IAuthRolesAdminService` service contains a method called `SyncAndShowChangesAsync`. This compares the authentication provider's users and the AuthP users and returns a list of `SyncAuthUserWithChange` classes which contains the differences. The screenshot is taken from Example4's AuthUser\SyncUsers page showing the three types of differences:
 
+- **Create:** New users have been added in the authentication provider list of users.
 - **Update:** Email or username has changed in the user in the authentication provider database.
-- **Add:** New users have been added in the authentication provider list of users.
-- **Remove:** The AuthP users have a user that is (no longer) in the authentication provider database.
+- **Delete:** The AuthP users have a user that is (no longer) in the authentication provider database.
 
 ![AuthUsers List](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/UserAdminSyncUserWithIgnore.png)
 
