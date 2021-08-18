@@ -35,6 +35,8 @@ Both methods return a `Task<IStatusGeneric<AuthUser>>` result. If there are no e
 
 In the [AuthUser explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-explained#keeping-the-authps-authusers-in-sync-with-the-authentication-providers-users) section authentication provider's users are the master list of users. This means AuthP' user admin doesn't have a 'create a new AuthUser' method, but it has two sync methods that works together to a) highlight differences between the authentication provider's users and the AuthP users, and b) a method to update the AuthP database based on the found differences.
 
+This Synchronization relies on getting a list of all the users registered with your authentication provider. This requires you to build a service that implements the `ISyncAuthenticationUsers` and registering that service with AuthP using the `RegisterAuthenticationProviderReader<TSync>` extension method. This is explained in the [Startup code -> User Admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Startup-code#user-admin) section.
+
 **NOTE: AuthP's sync code is very complex and building a front-end to use it is complex too. The Example4 application contains a complete implementation of the sync system. I recommend you study this to understand this example, and the extra class called [AuthUserChange class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/ExamplesCommonCode/CommonAdmin/AuthUserChange.cs), before building your own version.**
 
 ### Displaying the user differences
@@ -50,24 +52,26 @@ The `IAuthRolesAdminService` service contains a method called `SyncAndShowChange
 Things to point out in this screenshot:
 
 - If the "Update all" button (bottom left) is clicked a method called `ApplySyncChangesAsync` is called, which automatically apply the required changes to the AuthP database (This is method is explained in the next section).
-- To manually make a change, then click the "Edit this" button next to each difference.
-- To ignore a change, then click the "Ignore this" button. This will change the button to "Ignored" and clicking the "Update all" button will ignore this entry.  
+- To manually make a change, then click the "Create" / "Update" / "Delete" button next to each difference.
+- To ignore a change, then click the "Ignore" button, which change the button to say "Ignored". This means this change entry will be ignored when the "Update all" button is clicked.  
 - The sync information finds any changes and in the Example4 implementation it uses BootStrap's bg-warning color to show any changes.
 
-### Updating the AuthP's user from the sync differences
+_NOTE: If the authentication UserName and Email are then same, then the sync code doesn't register a sync change if the AuthP's user has a different UserName. This allows you to provide useful UserNames in the AuthP users._  
 
 When the "Update all" button is clicked the changes found by the `SyncAndShowChangesAsync` is sent back as a list of `SyncAuthUserWithChange` classes. Then the `ApplySyncChangesAsync` method is called, with the list of `SyncAuthUserWithChange` classes. The method then applies the changes in the `SyncAuthUserWithChange` classes to the AuthP user database and returns a message saying what it did.
 
-That's pretty simple, but it relies on ASP.NET Core to return the information needed.  
+That's simple to call, but getting the ASP.NET Core Controller / Pages is quite complex. I recommend you look at [[Example AuthUserController]] document where I describe how I implemented of the sync and manual editing of AuthUsers in the Example4 application.
 
-## Direct editing of a AuthUser
+### Manually editing users in the sync users display
 
-The `IAuthUsersAdminService` service contains the following method to alter an 'AuthUser`:
+As you saw in the sync users screenshot you can manually edit any user. The "Delete" button is obvious, the "Edit" could be an add or edit. By calling the 
 
-- `ChangeUserNameAndEmailAsync(AuthUser authUser, string userName, string email)`
+## Direct editing of an AuthUser
+
+The `IAuthUsersAdminService` service contains the following method to create /alter an 'AuthUser`:
+
+- `AddNewUserAsync(string userId, string email, string userName, List<string> roleNames, string tenantName = null)`
+- `UpdateUserAsync(string userId, string email, string userName, List<string> roleNames, string tenantName = null)`
 - `AddRoleToUser(AuthUser authUser, string roleName)`
 - `RemoveRoleToUser(AuthUser authUser, string roleName)`
-- `ChangeTenantToUserAsync(AuthUser authUser, string tenantFullName)`
 - `DeleteUserAsync(string userId)`
-
-
