@@ -37,7 +37,7 @@ In the [AuthUser explained](https://github.com/JonPSmith/AuthPermissions.AspNetC
 
 This Synchronization relies on getting a list of all the users registered with your authentication provider. This requires you to build a service that implements the `ISyncAuthenticationUsers` and registering that service with AuthP using the `RegisterAuthenticationProviderReader<TSync>` extension method. This is explained in the [Startup code -> User Admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Startup-code#user-admin) section.
 
-**NOTE: AuthP's sync code is very complex and building a front-end to use it is complex too. The Example4 application contains a complete implementation of the sync system. I recommend you study this to understand this example, and the extra class called [AuthUserChange class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/ExamplesCommonCode/CommonAdmin/AuthUserChange.cs), before building your own version.**
+**NOTE: AuthP's sync code is quite complex and building a front-end to use it is complex too. The Example4 application contains a complete implementation of the sync system. Therefore I have added the document [[Example AuthUserController]] where I explain what I did to make a useful AuthUsers admin page.**
 
 ### Displaying the user differences
 
@@ -60,7 +60,7 @@ _NOTE: If the authentication UserName and Email are then same, then the sync cod
 
 When the "Update all" button is clicked the changes found by the `SyncAndShowChangesAsync` is sent back as a list of `SyncAuthUserWithChange` classes. Then the `ApplySyncChangesAsync` method is called, with the list of `SyncAuthUserWithChange` classes. The method then applies the changes in the `SyncAuthUserWithChange` classes to the AuthP user database and returns a message saying what it did.
 
-That's simple to call, but getting the ASP.NET Core Controller / Pages is quite complex. I recommend you look at [[Example AuthUserController]] document where I describe how I implemented of the sync and manual editing of AuthUsers in the Example4 application.
+That's simple to call, but getting the ASP.NET Core Controller / Pages is quite complex. I recommend you look at [[Example AuthUserController]] document where I describe how I implemented the auth sync and manual editing of AuthUsers in the Example4 application. 
 
 ### Manually editing users in the sync users display
 
