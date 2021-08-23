@@ -18,5 +18,6 @@ The end result is you have a cleaner implementation of the Roles concept, and a 
 
 ## Additional resources
 
+- [Article covering Roles feature](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
 - [[Permissions explained]]
 - [[AuthUser explained]]
