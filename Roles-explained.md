@@ -9,7 +9,7 @@ The idea of using Roles started in ASP.NET MVC and is in ASP.NET Core. In ASP.NE
 
 ## AuthP's Roles - improving the implementation of the Roles concept
 
-The AuthP's library keeps the Roles concept for users, but provides a lower-level concept called [Permissions](!!!!) that manage what pages/WebAPIs can be accessed. The mapping from a user to Permissions is held in a database so that you can use AuthP's admin features:
+The AuthP's library keeps the Roles concept for users, but provides a lower-level concept called [Permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Permissions-explained) that manage what pages/WebAPIs can be accessed. The mapping from a user to Permissions is held in a database so that you can use AuthP's admin features:
 
 - Change what Permissions (i.e. what pages/WebAPI can be accessed) are in a AuthP's Role.
 - Change want AuthP's Roles a user has.
@@ -19,5 +19,6 @@ The end result is you have a cleaner implementation of the Roles concept, and a 
 ## Additional resources
 
 - [Article covering Roles feature](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
+- [Using Permissions to control access](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Using-Permissions)
 - [[Permissions explained]]
 - [[AuthUser explained]]
