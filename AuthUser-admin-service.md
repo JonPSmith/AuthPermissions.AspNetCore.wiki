@@ -1,6 +1,6 @@
 The AuthP library contains a [`IAuthUsersAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/IAuthUsersAdminService.cs) service that contains various admin features for managing AuthP's users. This page describes these admin features and give you some examples of how they might be used in an application.
 
-_NOTE: the code for the `AuthUsersAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthUsersAdminService.cs) and has plenty of comments. 
+_NOTE: the code for the `AuthUsersAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthUsersAdminService.cs) and has plenty of comments._
 
 There are two example implementations of the Roles admin:
 
@@ -9,7 +9,7 @@ There are two example implementations of the Roles admin:
 
 See [this section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Two-admin-examples#the-differences-between-the-two-examples) to see the differences the two examples.
 
-Here is a list of the various methods in the `IAuthUsersAdminService`, with example pages from [Example4's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs).
+Here is a list of the various methods in the `IAuthUsersAdminService`, with example pages from both Example1's and Example4's implementation of the user admin.
 
 ## List AuthP's users
 
@@ -26,7 +26,7 @@ The `IQueryable<AuthUser>` query allows you to select the specific parts of the 
 
 Things to point out in this screenshot:
 
-- Example1's List Users uses the same code, but doesn't show the tenant because Example1 doesn't use AuthP's multi-tenant feature. 
+- Example1's List Users uses the same code, but doesn't show the tenant because Example1 application doesn't use AuthP's multi-tenant feature. 
 - The Example4' example lists the email & username of each user
 - The Example4' example lists all the Roles of each user
 - Because Example4 is using hierarchical multi-tenant database I included the Tenant? column. It you hover / click the YES you get the full name of the tenant.
@@ -41,14 +41,13 @@ Both methods return a `Task<IStatusGeneric<AuthUser>>` result. If there are no e
 
 ## Synchronizing the AuthUsers
 
-In the [AuthUser explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-explained#keeping-the-authps-authusers-in-sync-with-the-authentication-providers-users) section authentication provider's users are the master list of users. This means AuthP' user admin doesn't have a 'create a new AuthUser' method, but it has two sync methods:
+In the [AuthUser explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-explained#keeping-the-authps-authusers-in-sync-with-the-authentication-providers-users) section authentication provider's users are the master list of users. This means AuthP' user admin doesn't have a 'create a new AuthUser' method, but a "sync user" feature.
 
-1. The `SyncAndShowChangesAsync` method that detects the differences between the authentication provider's users and the AuthP users and returns the recommended changes to make the AuthP's user match the authentication provider's users.
+This "sync user" feature has two sync methods in the `IAuthUsersAdminService` service, and a `ISyncAuthenticationUsers` that you need to register with AuthP on startup. There is a 
+
+1. The `SyncAndShowChangesAsync` method that detects the differences between the authentication provider's users (see point 3) and the AuthP users and returns the recommended changes to make the AuthP's user match the authentication provider's users.
 2. The `ApplySyncChangesAsync` method which can take the data from the `SyncAndShowChangesAsync` method and applies the recommended changes to the AuthP's Users.
-
-_NOTE: If the authentication UserName and Email are then same, then the sync code doesn't register a sync change if the AuthP's user has a different UserName. This allows you to provide useful UserNames in the AuthP users when the authentication provider doesn't have a useful username._  
-
-The `SyncAndShowChangesAsync` method relies on getting a list of all the users registered with your authentication provider. This requires you to build a service that implements the `ISyncAuthenticationUsers` and registering that service with AuthP using the `RegisterAuthenticationProviderReader<TSync>` extension method. This is explained in the [Startup code -> User Admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Startup-code#user-admin) section.
+3. The `SyncAndShowChangesAsync` method relies on getting a list of all the users registered with your authentication provider. This requires you to build a service that implements the `ISyncAuthenticationUsers` and registering that service with AuthP using the `RegisterAuthenticationProviderReader<TSync>` extension method. This is explained in the [Startup code -> User Admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Startup-code#user-admin) section.
 
 _NOTE: The AuthP library has a [`SyncIndividualAccountUsers`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/SyncIndividualAccountUsers.cs) for synchronizing with the Individual Account authentication provider._
 
@@ -57,6 +56,8 @@ The `IAuthRolesAdminService` service contains a method called `SyncAndShowChange
 - **Create:** New users have been added in the authentication provider list of users.
 - **Update:** Email or username has changed in the user in the authentication provider database.
 - **Delete:** The AuthP users have a user that is (no longer) in the authentication provider database
+
+_NOTE: If the authentication UserName and Email are then same, then the sync code doesn't register a sync change if the AuthP's user has a different UserName. This allows you to provide useful UserNames in the AuthP users when the authentication provider doesn't have a useful username._  
 
 ### Displaying the user differences - Example1
 
