@@ -7,6 +7,8 @@ There are two example implementations of the Roles admin:
 1. Example1's [Pages/AuthRoles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles) Razor Pages. _NOTE: You do not need to log in to access the admin services._
 2. Example4's [RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) and its views. _NOTE: You must log in as 'AppAdmin@g1.com' or 'Super@g1.com' to access all the admin features._
 
+See [this section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Two-admin-examples#the-differences-between-the-two-examples) to see the differences the two examples.
+
 ## Get a list of the roles
 
 The `QueryRoleToPermissions` returns an `IQueryable<RoleWithPermissionNamesDto>`, which you can use for showing the Roles, with the names of the Permission in that Role. Because is an `IQueryable` you can filter, page, etc. if you need to. 
@@ -50,9 +52,7 @@ Deleting a Role can effect a user so there are two methods:
   - If the `removeFromUsers` is true, then deletes the links from the deleted Role and to an `AuthUser`.
   - If the `removeFromUsers` is true, then it returns an error.
 
-In Example1's [Pages/AuthRoles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles) implementation ????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
-
-In the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) I use both of these method to provide information to the admin user who wants to delete a Role. The screenshot below is an example taken from Example4's `Roles\Delete` page.
+In Example1's [Pages/AuthRoles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles) implementation there is a simple "are you sure you want to delete this" page. But the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) I uses the `QueryUsersUsingThisRole` method to provide information to the admin user who wants to delete a Role. The screenshot below is an example taken from Example4's `Roles\Delete` page.
 
 ![Role Delete](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/RoleDelete.png)
 
