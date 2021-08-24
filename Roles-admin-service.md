@@ -1,8 +1,11 @@
 The AuthP library contains a [`IAuthRolesAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/IAuthRolesAdminService.cs) service that contains various admin features for managing AuthP's Roles. This page describes these admin features and give you some examples of how they might be used in an application.
 
-_NOTE: the code for the`AuthRolesAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) and has plenty of comments. Also the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) contains a fully working Roles admin methods / pages, but you have to log in as 'AppAdmin@g1.com' or 'Super@g1.com' to access all the features._
+_NOTE: the code for the`AuthRolesAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) and has plenty of comments._ 
 
-Here is a list of the various methods in the `IAuthRolesAdminService`, with example pages from [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs).
+There are two example implementations of the Roles admin:
+
+1. Example1's [Pages/AuthRoles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles) Razor Pages. _NOTE: You do not need to log in to access the admin services._
+2. Example4's [RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) and its views. _NOTE: You must log in as 'AppAdmin@g1.com' or 'Super@g1.com' to access all the admin features._
 
 ## Get a list of the roles
 
@@ -27,7 +30,7 @@ Add and update are very similar so they are described together. The two methods 
 - `UpdateRoleToPermissionsAsync(string roleName, 
        IEnumerable<string> permissionNames, string description = null)`
 
-The screenshot below is an example taken from Example4's `Roles\Edit` page.
+The screenshot below is an example taken from Example4's `Roles\Edit` page (Example1 version is the same).
 
 ![Role Edit](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/RoleEdit.png)
 
@@ -46,6 +49,8 @@ Deleting a Role can effect a user so there are two methods:
 - `DeleteRoleAsync(string roleName, bool removeFromUsers)`: This deletes the Role with the given `roleName`. It contains a check if any `AuthUsers` are using that 'RoleName` and: 
   - If the `removeFromUsers` is true, then deletes the links from the deleted Role and to an `AuthUser`.
   - If the `removeFromUsers` is true, then it returns an error.
+
+In Example1's [Pages/AuthRoles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles) implementation 
 
 In the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) I use both of these method to provide information to the admin user who wants to delete a Role. The screenshot below is an example taken from Example4's `Roles\Delete` page.
 
