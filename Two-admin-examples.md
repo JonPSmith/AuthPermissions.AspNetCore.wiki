@@ -2,8 +2,8 @@ The AuthP library contains three admin services: one for Roles, one for multi-te
 
 To help you in building these admin pages the [AuthP's repo](https://github.com/JonPSmith/AuthPermissions.AspNetCore/) contains two example admin implementations.
 
-1. [Example1's](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts) admin pages: this provides the basic eight admin features you need.
-2. [Example4's](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.MvcWebApp.IndividualAccounts) admin pages: this adds an three extra admin features, and an improvement to Role Delete feature.
+1. [Example1's](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts) admin pages: this provides the basic eight admin features you need. _NOTE: You do not need to log in to access the admin services._
+2. [Example4's](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.MvcWebApp.IndividualAccounts) admin pages. _NOTE: You must log in as 'AppAdmin@g1.com' or 'Super@g1.com' to access all the admin features._
 
 _NOTE: Both examples use Some of the ASP.NET Core classes in the [ExamplesCommonCode/CommonAdmin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/ExamplesCommonCode/CommonAdmin) project / folder._
 
