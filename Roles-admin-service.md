@@ -27,9 +27,9 @@ Things to point out in this screenshot:
 
 Add and update are very similar so they are described together. The two methods are
 
-- `CreateRoleToPermissionsAsync(string roleName, 
-       IEnumerable<string> permissionNames, string description = null)`
 - `UpdateRoleToPermissionsAsync(string roleName, 
+       IEnumerable<string> permissionNames, string description = null)`
+- `CreateRoleToPermissionsAsync(string roleName, 
        IEnumerable<string> permissionNames, string description = null)`
 
 The screenshot below is an example taken from Example4's `Roles\Edit` page (Example1's version is the same).
@@ -40,8 +40,9 @@ Things to point out in this screenshot:
 
 - You can edit the Role's Description.
 - You add/remove the Permissions in the Role by toggling the Select / Selected by clicking on the button to the right of the Permission information.
+- The "Add Role" works the same way as the Edit, but you need to provide a RoleName and call the `CreateRoleToPermissionsAsync` method instead of `UpdateRoleToPermissionsAsync`
 
-_NOTE: Add Role can be implemented in the same way as the edit Role feature, but you must provide a new, unique RoleName._
+_NOTE: The selecting / deselecting of each Permission is done by a JavaScript method called `TogglePermissionSelect`. This method is in the wwwroot/js/site.js file in both Example1 and Example4._
 
 ## Delete a Role 
 
