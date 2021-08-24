@@ -39,3 +39,8 @@ Two other differences
 - Example1 is a ASP.NET Core Razor Pages application, while the Example4 application uses ASP.NET Core MVC.
 - Example4, with is a multi-tenant application, handles tenant setup for the user, while Example1 isn't a multi-tenant application so the tenant setup is left out (but it wouldn't be hard to add that)
 
+# Additional resources
+
+- [[Roles admin service]]
+- [[AuthUser admin service]]
+- [[Multi tenant admin service]]
