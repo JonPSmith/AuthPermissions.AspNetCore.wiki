@@ -9,6 +9,8 @@ _NOTE: Both examples use Some of the ASP.NET Core classes in the [ExamplesCommon
 
 **SUMMARY: The Example1's admin pages is the easiest to build, while the Example4's admin pages has some useful extra features.**
 
+# The differences between the two examples
+
 The table below shows the differences between the two examples:
 
 | Roles | In? | Notes |
