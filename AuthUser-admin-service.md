@@ -69,7 +69,7 @@ If the admin person clicks the "Apply sync changes", then the recommended change
 
 ### Displaying the user differences - Example4
 
-Example4's "Sync Users" display has some useful extra features, like manual Create / Update / Delete and an "ignore" button. This makes the implementation a lot more complicated and needs extra JavaScript code (see end of the [AuthUsers/SyncUsers.cshtml view](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Views/AuthUsers/SyncUsers.cshtml). You will find a diagram of how the various parts work together to make this work. 
+Example4's "Sync Users" display has some useful extra features, like manual Create / Update / Delete and an "ignore" button. This makes the implementation a lot more complicated and needs extra JavaScript code (see end of the [AuthUsers/SyncUsers.cshtml view](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Views/AuthUsers/SyncUsers.cshtml)). You will find a diagram of how the various parts work together to make this work. 
 
 The screenshot below is taken from Example4's AuthUser\SyncUsers page showing the three types of differences:
 
