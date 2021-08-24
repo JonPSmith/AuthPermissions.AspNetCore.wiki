@@ -11,7 +11,7 @@ There are two example implementations of the Roles admin:
 
 The `QueryRoleToPermissions` returns an `IQueryable<RoleWithPermissionNamesDto>`, which you can use for showing the Roles, with the names of the Permission in that Role. Because is an `IQueryable` you can filter, page, etc. if you need to. 
 
-The method is good for putting up 'Role Admin' page in your application. The `Index` method / View in the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs). This lists all the roles, but also provides create, update and delete control over these roles - see the screenshot below from Example4's `Roles\Index` page.
+The method is good for putting up 'Role Admin' page in your application. The `Index` method / View in the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs). This lists all the roles, but also provides create, update and delete control over these roles - see the screenshot below from Example4's `Roles\Index` page (Example1's version is the same).
 
 ![List Roles with admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListRoles.png)
 
@@ -30,7 +30,7 @@ Add and update are very similar so they are described together. The two methods 
 - `UpdateRoleToPermissionsAsync(string roleName, 
        IEnumerable<string> permissionNames, string description = null)`
 
-The screenshot below is an example taken from Example4's `Roles\Edit` page (Example1 version is the same).
+The screenshot below is an example taken from Example4's `Roles\Edit` page (Example1's version is the same).
 
 ![Role Edit](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/RoleEdit.png)
 
