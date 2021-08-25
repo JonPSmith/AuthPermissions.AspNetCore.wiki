@@ -43,7 +43,7 @@ You need to select a database type where AuthP can store its information. At the
 
 This method takes in a connection string to a SQL Server database where the AuthP entities are stored.  
 
-_NOTE: The AuthP code is designed to be part of the database that the application to reduce the number databases your application needs. It has its own EF Core migration table so that it can be migrated without effecting other parts of the database._
+_NOTE: The AuthP code is designed to be share a database that other parts of the application uses, e.g. your own EF Core database, the Individual Account database, and so on. This works because the AuthP's database has its own named EF Core migration history table so that it can be migrated without effecting other parts of the database. This reduces the number databases your application needs._
 
 #### 2. `UsingInMemoryDatabase`
 
