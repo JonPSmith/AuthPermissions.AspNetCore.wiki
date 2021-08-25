@@ -20,7 +20,7 @@ This is a ASP.NET Core Razor Pages application using the Individual Accounts aut
 
 - A very simple example of using AuthP's authorization Roles and AuthUsers
 - A comparison between ASP.NET Core authorization with AuthP's authorization
-- A standard admin of Auth Users.
+- A standard admin of AuthP's Roles and Users.
 
 ### Example2.WebApiWithToken.IndividualAccounts
 
