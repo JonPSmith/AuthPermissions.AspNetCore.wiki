@@ -10,6 +10,36 @@ The AuthP library is fairly complex and to help you the the documentation is bro
 - **Usage:** which explains how to use the AuthP features to enhance your application.
 - **Admin:** which covers the services used to manage Roles, AuthUsers, and Tenants.
 
+## Example code in this repo
+
 The AuthPermissions.AspNetCore repo contains the following example of using AuthP with ASP.NET Core applications listed below. All of them can be run and show a HOME page describes what the application does (apart from the WebAPI example, which shows the Swagger display).
 
-_And don't forget there are links to various articles that explain one part of the AuthP library in a step-by-step fashion._
+### Example1.RazorPages.IndividualAccounts
+
+This is a ASP.NET Core Razor Pages application using the Individual Accounts authentication provider with Cookie authentication. Look at this example for:
+
+- A very simple example of using AuthP's authorization Roles and AuthUsers
+- A comparison between ASP.NET Core authorization with AuthP's authorization
+- A standard admin of Auth Users.
+
+### Example2.WebApiWithToken.IndividualAccounts
+
+This is a ASP.NET Core WebAPI application using the Individual Accounts authentication provider with JWT Token authentication. Look at this example for:
+
+- An example of using AuthP to create a JWT Token for you.
+- An example of using AuthP's JWT refresh feature.
+
+_NOTE: When running this example and you want to login you must run one of the authentication login WebAPIs and then copy the just the JWT Token string in into Swagger's Authorize box. Also, the default lifetime of the JWT Token is 5 minutes, so you wll get logged out quickly (this is done to check the AuthP's JWT refresh feature)._
+
+### Example3 - not built yet
+
+This example shows how AuthP would work with [Azure Active Directory](https://docs.microsoft.com/en-us/azure/active-directory/fundamentals/active-directory-whatis) as the authentication provider.
+
+### Example4.MvcWebApp.IndividualAccounts
+
+This is a ASP.NET Core MVC application using the Individual Accounts authentication provider with Cookie authentication.
+Look at this example for:
+
+- A more substantial application with lots of Permissions, Roles, Tenants and Users.
+- how to use AuthP to create a hierarchical multi-tenant system.
+- How the AuthP' admin code can be used to control Roles, Users and Tenants.
