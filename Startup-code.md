@@ -143,8 +143,6 @@ The final extension method in the AuthP setup register all the services and, opt
 
 This assumes that the AuthP's database has already been created/migrated. This means it will work for ASP.NET Core deployments that runs multiple instances of the application (known as _scale out_ in Azure).
 
-If you have included Bulk Load extension methods in your configuration you must set the `addRolesUsersOnStartup` parameter in the `SetupAspNetCorePart` method to `true` (defaults to `false`) for get Bulk Load data added to the AuthP's database. _NOTE: This will not work if the deployment runs multiple instances of the application._
-
 ### 2. `SetupAspNetCoreAndDatabase` extension method
 
 This method will apply a migration to the AuthP database on startup, and then seeds the AuthP database with any Bulk Load (if provided).
