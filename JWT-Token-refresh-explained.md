@@ -1,7 +1,8 @@
 ASP.NET Core supports JSON Web Token (JWT) Bearer Token (shortened to 'JWT Token') for authentication (see [this Microsoft docs](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/)). JWT Tokens works well with ASP.NET Core WebAPI systems and Microservices. But JWT Tokens have a couple of security concerns:
 
-1. JWT Tokens, by default, live for a long time otherwise the user would need to log in again. This means if a hacker gets a copy of your JWT Token then they can access the application as if they are you.
-2. Any data in the JWT Token are, by default, not encrypted.
+1. JWT Tokens need to be live for a long time otherwise the user would be need to log in again and again. This means if a hacker gets a copy of your JWT Token then they can access the application as if they are you.
+2. There is no "log out" with a normal JWT Token - it will be valid until it lifetime is has run out.
+3. Any data in the JWT Token are, by default, not encrypted.
 
 ## 1. A solution to the long lifetime of the JWT Token
 
