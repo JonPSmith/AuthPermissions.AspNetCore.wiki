@@ -1,6 +1,6 @@
-#### Articles
-* [Article covering Roles feature](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
-
+#### Articles / Videos
+* [Article: Roles/Permissions](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
+* [Video: JWT Token refresh](https://www.youtube.com/watch?v=DtfNUHgwKyU)
 
 #### Concepts
 * [[Permissions explained]]
