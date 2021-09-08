@@ -4,7 +4,7 @@ If you are new to the AuthP then make sure to have had a look at the [Readme fil
 
 The AuthP library is fairly complex and to help you the the documentation is broken up in to the following topics as shown in the sidebar.
 
-- **Articles:** which introduce different features in the AuthP library.
+- **Articles / Videos:** which introduce different features in the AuthP library.
 - **Concepts:** which explains the various parts of the AuthP library.
 - **Setup:** which shows how to set up the AuthP in your application.
 - **Usage:** which explains how to use the AuthP features to enhance your application.
