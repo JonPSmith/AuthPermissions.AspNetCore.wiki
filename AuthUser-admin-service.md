@@ -2,7 +2,7 @@ The AuthP library contains a [`IAuthUsersAdminService`](https://github.com/JonPS
 
 _NOTE: the code for the `AuthUsersAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthUsersAdminService.cs) and has plenty of comments._
 
-There are two example implementations of the Roles admin:
+There are two example implementations of the AuthP's users admin:
 
 1. Example1's [Pages/AuthUsers](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthUsers) Razor Pages. _NOTE: You do not need to log in to access the admin services._
 2. Example4's [AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) and its views. _NOTE: You must log in as 'AppAdmin@g1.com' or 'Super@g1.com' to access all the admin features._
