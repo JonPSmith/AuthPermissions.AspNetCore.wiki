@@ -13,6 +13,8 @@ _NOTE: Both examples use Some of the ASP.NET Core classes in the [ExamplesCommon
 
 The table below shows the differences between the two examples:
 
+### Roles
+
 | Roles | In? | Notes |
 | --- | --- | --- |
 | List | 1 and 4 |  |
@@ -21,6 +23,8 @@ The table below shows the differences between the two examples:
 | Delete | 1 and 4 | See Note 1 |
 
 _NOTE 1: In the Example4 version of Delete, if the Role is used by any users the Delete confirm page a) tells what users are affected and, b) you have to add the Role name as confirmation._
+
+### AuthP's users
 
 | Users | In? |  Notes  |
 | --- | --- | --- |
@@ -32,17 +36,18 @@ _NOTE 1: In the Example4 version of Delete, if the Role is used by any users the
 | Sync\Update | 4 only | See Note 3 |
 | Sync\Delete| 4 only | See Note 3 |
 
-
 _NOTE 2: The Example4 version of the "user sync" feature has a "Ignore" button that will mark recommended change to be ignored._  
 _NOTE 3: The Example4 version of the "user sync" feature allows a recommended change to be manually created / updated / deleted. This is especially useful for applications where the users change a lot, e.g. SaaS multi-tenant systems._
 
-Two other differences
+### Tenants
 
-- Example1 is a ASP.NET Core Razor Pages application, while the Example4 application uses ASP.NET Core MVC.
-- Example4, with is a multi-tenant application, handles tenant setup for the user, while Example1 isn't a multi-tenant application so the tenant setup is left out (but it wouldn't be hard to add that)
+Only shown in Example 4
+
+
+_NOTE: The other difference is that Example1 is a ASP.NET Core Razor Pages application, while the Example4 application uses ASP.NET Core MVC._
 
 # Additional resources
 
 - [[Roles admin service]]
 - [[AuthUser admin service]]
-- [[Multi tenant admin service]]
+- [[Multi-tenant admin service]]
