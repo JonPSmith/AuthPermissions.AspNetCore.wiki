@@ -88,7 +88,7 @@ public class YourDbContext : DbContext, IDataKeyFilter
 Where the `MarkWithDataKeyIfNeeded` extension method will fill in the entity's `DataKey` property if
 
 1. The entity is being created
-2. The entity has the `IDataKeyFilter` interface assigned to it
+2. The entity has the `IDataKeyFilterReadWrite` interface assigned to it
 3. The entity's `DataKey` is null (this test allows a higher level to set a DataKey that is not its own, say to add stock to a shop lower in the hierarchy).
 
 Here is an example the `MarkWithDataKeyIfNeeded` extension method
@@ -99,8 +99,11 @@ public static void MarkWithDataKeyIfNeeded(this DbContext context, string access
     foreach (var entityEntry in context.ChangeTracker.Entries()
         .Where(e => e.State == EntityState.Added))
     {
-        if (entityEntry.Entity is IDataKeyFilter {DataKey: null} hasDataKey)
-            hasDataKey = accessKey;
+        var hasDataKey = entityEntry.Entity as IDataKeyFilterReadWrite;
+        if (hasDataKey != null && hasDataKey.DataKey == null)
+            // If the entity has a DataKey it will only update it if its null
+            // This allow for the code to define the DataKey on creation
+            hasDataKey.DataKey = accessKey;
     }
 }
 ```
