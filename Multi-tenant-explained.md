@@ -36,10 +36,13 @@ If the application using the `HierarchicalTenant` multi-tenant setting, then one
      
 Company1 and Company2 in this hierarchical setup are completely separate, but within each company users with a higher level can see data in the lower levels, e.g. a user linked to the "Company1" tenant can see all the data in Company!, while a user with a tenant of "Company1 -> West Coast" can only see the "West Coast", "West Coast -> SanFran shop1", and "West Coast -> SanFran shop2".
 
-## DataKey and EF Core's Global Query Filters
+## Understanding AuthP's `Tenant` class does
 
-The AuthP library provides a way to associate a `Tenant` to a AuthP user. This provides a unique string for each tenant, which I call the `DataKey`. This is turned into a ASP.NET Core user's claim, which in turn is injected into your application's DbContext. This allows you to use EF Core's [Global Query Filters](https://docs.microsoft.com/en-us/ef/core/querying/filters) so that the user can only access data that has the same DataKey value as the user's DataKey.
+The [`Tenant` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/DataLayer/Classes/Tenant.cs) contains information that defines the multi-tenant data. To create a new `Tenant` you have to provide a unique name e.g., "Company XYZ", and once created the method `GetTenantDataKey()` will return a unique string, known as the `DataKey`. This `DataKey` is what defines the unique 'slice' of your applications data.
 
+Once an AuthP user has a `Tenant` class linked to it, then the AuthP's will automatically add a DataKey claim to the ASP.NET Core user. This allows you to send the DataKey claim value you application's DbContext via the AuthP `IGetDataKeyFromUser` service (see [`GetDataKeyFromUser` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs)) to filter your various entity classes using EF Core's [Global Query Filters](https://docs.microsoft.com/en-us/ef/core/querying/filters). How you do that is explained in the [[creating a multi-tenant app]] documentation.
+
+_NOTE: If user hasn't got a `Tenant` class linked to it, then that user can't access any of the multi-tenant data._
 
 ## Additional resources
 
