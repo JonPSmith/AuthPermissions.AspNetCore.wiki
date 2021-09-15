@@ -40,9 +40,14 @@ Company1 and Company2 in this hierarchical setup are completely separate, but wi
 
 The [`Tenant` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/DataLayer/Classes/Tenant.cs) contains information that defines the multi-tenant data. To create a new `Tenant` you have to provide a unique name e.g., "Company XYZ", and once created the method `GetTenantDataKey()` will return a unique string, known as the `DataKey`. This `DataKey` is what defines the unique 'slice' of your applications data.
 
-Once an AuthP user has a `Tenant` class linked to it, then the AuthP's will automatically add a DataKey claim to the ASP.NET Core user. This allows you to send the DataKey claim value you application's DbContext via the AuthP `IGetDataKeyFromUser` service (see [`GetDataKeyFromUser` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs)) to filter your various entity classes using EF Core's [Global Query Filters](https://docs.microsoft.com/en-us/ef/core/querying/filters). How you do that is explained in the [[creating a multi-tenant app]] documentation.
+Once an AuthP user has a `Tenant` class linked to it, then the AuthP's will automatically add a DataKey claim to the ASP.NET Core user. This allows you to send the DataKey claim value to your application's DbContext via the AuthP `IGetDataKeyFromUser` service (see [`GetDataKeyFromUser` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs)) to filter your various entity classes using EF Core's [Global Query Filters](https://docs.microsoft.com/en-us/ef/core/querying/filters). How you do that is explained in the [[creating a multi-tenant app]] documentation.
 
 _NOTE: If user hasn't got a `Tenant` class linked to it, then that user can't access any of the multi-tenant data._
+
+There are two examples of multi-tenant applications you can run:
+
+- [Example3](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.MvcWebApp.IndividualAccounts), which implements a single-level multi-tenant application.
+- [Example4](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.MvcWebApp.IndividualAccounts), which implements a hierarchical multi-tenant application.
 
 ## Additional resources
 
