@@ -5,6 +5,8 @@ The AuthP's provides two types of multi-tenant database:
 - `SingleLevel`: This means each tenant is completely separate from other tenants. This is the typical way most multi-tenant databases are arranged.
 - `HierarchicalTenant`: This means each tenant can create sub-tenants which allows a manager the access the sub-tenants data. This is useful if you need a groups sub-tenants into groups so that they can be managed as one, e.g. managing the stock across a specific geographical area.
 
+_NOTE: I would **strongly** recommend [Microsoft's documentation about multi-tenant systems](https://docs.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns). This article covers all the different approaches to multi-tenant applications, including a [comparison of each approaches](https://docs.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns#i-tenancy-models-compared)._
+
 ## Defining multi-tenant structure
 
 The multi-tenant part of AuthP is handled by creating a `Tenant` for each different grouping of data. 
@@ -34,10 +36,9 @@ If the application using the `HierarchicalTenant` multi-tenant setting, then one
      
 Company1 and Company2 in this hierarchical setup are completely separate, but within each company users with a higher level can see data in the lower levels, e.g. a user linked to the "Company1" tenant can see all the data in Company!, while a user with a tenant of "Company1 -> West Coast" can only see the "West Coast", "West Coast -> SanFran shop1", and "West Coast -> SanFran shop2".
 
-## Linking a user to a specific `Tenant`
+## DataKey and EF Core's Global Query Filters
 
-Each user can have a `Tenant` added to their `AuthUser` entry. This means there are a one-to-many relationship between a `Tenant` and an `AuthUser` (NOTE: a `AuthUser`, by default doesn't have a `Tenant` and won't create a DataKey claim).
-
+The AuthP library provides a way to associate a `Tenant` to a AuthP user. This provides a unique string for each tenant, which I call the `DataKey`. This is turned into a ASP.NET Core user's claim, which in turn is injected into your application's DbContext. This allows you to use EF Core's [Global Query Filters](https://docs.microsoft.com/en-us/ef/core/querying/filters) so that the user can only access data that has the same DataKey value as the user's DataKey.
 
 
 ## Additional resources
