@@ -19,8 +19,8 @@ This section lists the things you need to do to create an application DbContext 
 
 Before listing the steps there are two example multi-tenant applications in the AuthP repo which can be run. These provide an excellent code base to inspect and learn from.
 
-- Example3 implements a single level multi-tenant application. You can find the application entity classes, EF Core DbContext and Example3' implemented `ITenantChangeService` service in the [Example3.InvoiceCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.InvoiceCode).
-- Example4 implements a hierarchical multi-tenant application. You can find the application entity classes, EF Core DbContext and Example4' implemented `ITenantChangeService` service in the [Example4.ShopCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.ShopCode).
+- Example3 implements a single level multi-tenant application. You can find the application entity classes, EF Core DbContext and implemented `ITenantChangeService` service in the [Example3.InvoiceCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.InvoiceCode).
+- Example4 implements a hierarchical multi-tenant application. You can find the application entity classes, EF Core DbContext and implemented `ITenantChangeService` service in the [Example4.ShopCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.ShopCode).
 
 ## 1. Inject the `IGetDataKeyFromUser` service into your application DbContext
 
@@ -31,10 +31,12 @@ public class YourDbContext : DbContext, IDataKeyFilter
 {
     public string DataKey { get; }
 
-    public YourDbContext (DbContextOptions<YourDbContext > options, IGetDataKeyFromUser dataKeyFilter)
+    public YourDbContext (DbContextOptions<YourDbContext> options, 
+        IGetDataKeyFromUser dataKeyFilter)
         : base(options)
     {
-        // The DataKey is null when: no one is logged in, its a background service, or user hasn't got an assigned tenant
+        // The DataKey is null when: no one is logged in, its a background service, 
+        // or user hasn't got an assigned tenant.
         // In these cases its best to set the data key that doesn't match any possible DataKey 
          DataKey = dataKeyFilter?.DataKey ?? "stop any user without a DataKey to access the data"; 
     }
@@ -48,8 +50,8 @@ public class YourDbContext : DbContext, IDataKeyFilter
 
 You need to configure a global query filter on all the entities that hold tenant's DataKey. You could do this by calling `HasQueryFilter` Fluent API method in your configuration, but I recommend you automate this. 
 
-- If its a **single-level multi-tenant** system the user's DataKey much exactly match the DataKey in the multi-tenant entities. (have a look at the code inside the `OnModelCreating` method of the [InvoicesDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoicesDbContext.cs) used in Example3's single level multi-tenant system.
-- If its a **hierarchical multi-tenant** system the DataKey in the multi-tenant entities must `StartWith` the user's DataKey. (Have a look at code inside the `OnModelCreating` method of the [RetailDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailDbContext.cs) used in Example4's hierarchical multi-tenant system.)
+- If its a **single-level multi-tenant** system the user's DataKey much **exactly match** the DataKey in the multi-tenant entities. (have a look at the code inside the `OnModelCreating` method of the [InvoicesDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoicesDbContext.cs) used in Example3's single level multi-tenant system.
+- If its a **hierarchical multi-tenant** system the DataKey in the multi-tenant entities must **`StartWith`** the user's DataKey. (Have a look at code inside the `OnModelCreating` method of the [RetailDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailDbContext.cs) used in Example4's hierarchical multi-tenant system.)
 
 ### 3. Add an interface to all entities that hold tenant data
 
@@ -121,7 +123,7 @@ var status = ShopSale.CreateSellAndUpdateStock(dto.NumBought, stockToBuy, null);
 ...context.SaveChanges();
 ```
 
-And the `ShopSale` constructor looks like this (notice the last line of code.
+And the `ShopSale` constructor looks like this (notice the last line of code where the DataKey is set from the stock DataKey).
 
 ```c#
  private ShopSale(int numSoldReturned, string returnReason, ShopStock foundStock)
