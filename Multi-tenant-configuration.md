@@ -59,3 +59,10 @@ The last four method (create, update, delete and move) return a string - null me
 The transaction isolation level is `Serializable` because with hierarchical Tenants there can be lots of updates applied to the database.
 
 As shown at the start you must register your implementation of the `ITenantChangeService` interface via the `RegisterTenantChangeService<ITenantChangeService>()` AuthP extension method. 
+
+# Additional resources
+
+- [[Creating a multi-tenant app]]
+- [Single level Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Single-level-Multi-Tenant)
+- [Hierarchical Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant)
+
