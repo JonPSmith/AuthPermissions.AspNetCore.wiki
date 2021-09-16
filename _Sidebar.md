@@ -27,4 +27,4 @@
 * [[Two admin examples]]
 * [[Roles admin service]]
 * [[AuthUser admin service]]
-* [[Single level Multi Tenant]]
+* [[Single level Multi-Tenant]]
