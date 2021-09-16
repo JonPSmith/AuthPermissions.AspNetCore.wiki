@@ -28,3 +28,4 @@
 * [[Roles admin service]]
 * [[AuthUser admin service]]
 * [[Single level Multi-Tenant]]
+* [[Hierarchical Multi-Tenant]]
