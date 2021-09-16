@@ -1,28 +1,28 @@
-This page gives an overview of what you need to do to use AuthP's multi-tenant to build a multi-tenant application.
+AuthP's Multi-Tenant feature manages the Multi-Tenant structure and DataKeys for you to implement a multi-tenant application. This document lists what the AuthP library provides and then defines what you need to set up your multi-tenant DbContext.
 
-## 1. Turn on AuthP's multi-tenant feature
+## What AuthP Multi-Tenant feature provides
 
-This is explained in [[Multi tenant configuration]].
+Once you have configure the multi-tenant AuthP features (see [[Multi-Tenant configuration]]) the following features are available:
 
-## 2. Create AuthP `Tenant` 
+- You can create, update, delete a AuthP `Tenant` (see [Single level Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Single-level-Multi-Tenant) or [Hierarchical Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant) documentation.
+- Once you have added a AuthP `Tenant` to an AuthP user, then a `DataKey` claim will be added to the ASP.NET Core user (works for Cookie or JWT Token authentication).
+- AuthP registers the service [`IGetDataKeyFromUser`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs) which will provide you with the `DataKey` form the user (null if not logged in, or the AuthP user doesn't have a Tenant linked to it).
+- Your AuthP multi-tenant configuration will have registered your implementation of of the  (see [Multi-Tenant configuration -> Implement the ITenantChangeService](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-configuration#3-implement-the-itenantchangeservice-interface-an-register-it-with-authp) for how to do that) which will apply any AuthP Tenant create, update, delete or hierarchical tenant move to the application's data. 
 
-You need to create a AuthP `Tenant` (see [[Multi tenant admin service]]) for each group of data. Each tenant contains a method called `GetTenantDataKey` that returns a string used in EF Core's [query filter](https://docs.microsoft.com/en-us/ef/core/querying/filters) to only show data in the specific AuthP `Tenant`.
+From this place you are ready to set up your multi-tenant application DbContext
 
-_NOTE: if you are using AuthP's `HierarchicalTenant`, then tenants can link to a 'parent' `Tenant` - see [[Multi tenant explained]]._
+_NOTE: Typically you won't implement the `ITenantChangeService` until you have set up your application DbContext, but you need this service before you code can work with AuthP's Tenant DataKeys._
 
-## 3. Assign a AuthP `Tenant` to a `AuthUser`
+## How to build a multi-tenant application DbContext
 
-When a user logs in AuthP is set up to add a DataKey claim to the logged-in user. This is automatic if you are using the authentication cookie approach, or by AuthP's `ITokenBuilder` service that can create the JWT Token for you.
+This section lists the things you need to do to create an application DbContext that can filter the EF Core classes/tables so that only data that has the same `DataKey` as the logged in user is available to the user. 
 
-_NOTE: an AuthP DataKey starts with dot and then a numeric value, e.g. ".123". Hierarchical tenants may have extra dot+number, e.g. ".123.333.231"._
+Before listing the steps there are two example multi-tenant applications in the AuthP repo which can be run. These provide an excellent code base to inspect and learn from.
 
-## 4. Extract the DataKey from the current user 
+- Example3 implements a single level multi-tenant application. You can find the application entity classes, EF Core DbContext and Example3' implemented `ITenantChangeService` service in the [Example3.InvoiceCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.InvoiceCode).
+- Example4 implements a hierarchical multi-tenant application. You can find the application entity classes, EF Core DbContext and Example4' implemented `ITenantChangeService` service in the [Example4.ShopCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.ShopCode).
 
-You need to extract the DataKey claim from the ASP.NET Core user. The AuthP library provides a scoped service called [GetDataKeyFilterFromUser](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFilterFromUser.cs) that  capture the `ClaimsPrincipal` of the currently logged in user and extract the DataKey claim. AuthP registers the against the `IDataKeyFilter` interface.
-
-_NOTE: You can create your own service to extract the DataKey if you want, just use a different interface so that it doesn't clash with the `IDataKeyFilter` interface service._
-
-## 5. Inject the `IDataKeyFilter` service into your application DbContext
+## 1. Inject the `IGetDataKeyFromUser` service into your application DbContext
 
 You need to provide a second parameter to the constructor in your application DbContext, as shown in the code below.
 
@@ -31,43 +31,47 @@ public class YourDbContext : DbContext, IDataKeyFilter
 {
     public string DataKey { get; }
 
-    public YourDbContext (DbContextOptions<YourDbContext > options, IDataKeyFilter dataKeyFilter)
+    public YourDbContext (DbContextOptions<YourDbContext > options, IGetDataKeyFromUser dataKeyFilter)
         : base(options)
     {
-        DataKey = dataKeyFilter?.DataKey ?? "."; 
+        // The DataKey is null when: no one is logged in, its a background service, or user hasn't got an assigned tenant
+        // In these cases its best to set the data key that doesn't match any possible DataKey 
+         DataKey = dataKeyFilter?.DataKey ?? "stop any user without a DataKey to access the data"; 
     }
 
     // rest of code left out.
 }
 ```
 
-_NOTE: You have two options on what to do if the DataKey is null (null means a) no logged in, b) background service call, or c) user hasn't got an assigned tenant):_
 
-1. Set the DataKey to ".", which will means all the multi-data can be seen (good for admin, but watch out for 'no logged in' user).
-2. Set the DataKey to a string NOT starting with ".", e.g. "NoAccess". Then no multi-tenant data will be seen by any EF Core query.
-
-## 6. Add EF Core global query filters to each entity
+### 2. Add EF Core global query filters to each entity
 
 You need to configure a global query filter on all the entities that hold tenant's DataKey. You could do this by calling `HasQueryFilter` Fluent API method in your configuration, but I recommend you automate this. 
 
-- If its a **single-level multi-tenant** system the user's DataKey much exactly match the DataKey in the multi-tenant entities.
-- If its a **hierarchical multi-tenant** system the DataKey in the multi-tenant entities must startwith the user's DataKey. (Have a look at code inside the `OnModelCreating` method of the [RetailDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailDbContext.cs) used in Example4's hierarchical multi-tenant system.)
+- If its a **single-level multi-tenant** system the user's DataKey much exactly match the DataKey in the multi-tenant entities. (have a look at the code inside the `OnModelCreating` method of the [InvoicesDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoicesDbContext.cs) used in Example3's single level multi-tenant system.
+- If its a **hierarchical multi-tenant** system the DataKey in the multi-tenant entities must `StartWith` the user's DataKey. (Have a look at code inside the `OnModelCreating` method of the [RetailDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailDbContext.cs) used in Example4's hierarchical multi-tenant system.)
 
-## 7. Add an interface to all entities that hold tenant data
+### 3. Add an interface to all entities that hold tenant data
 
-Assuming you are using the automated configuration, each entities that hold tenant data should have an interface to say they have a DayaKey. AuthP provides the `IDataKeyFilter` interface, which will work.
+Assuming you are using the automated configuration, each entities that hold tenant data should have an interface to say they have a DataKey. AuthP provides two types of interfaces (but you can create your own)
 
-## 8. Setting the DataKey when you create a new tenant data entity
+- `IDataKeyFilterReadWrite`, which assumes you are setting the DataKey by overriding the DbContext's `SaveChanges` / `SaveChangesAsync` when a new entity is add to the database (see section 3.1 below). Example3 uses this approach.
+- `IDataKeyFilterReadOnly`, which assumes the DataKey value is taken from a local tenant class in your application database. This local tenant will be updated by the implemented `ITenantChangeService` service and new entities take the DataKey from the local tenant class. Example4 uses this approach. 
 
-You have a few options:
 
-1. Your entity constructor uses the `ITenantPartsToExport` interface to add information from the user's Tenant when a new entity if created. See [RetailOutlet](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreClasses/RetailOutlet.cs) entity class from the Example4 code as an example.
-2. You override the `SaveChanges` / `SaveChangesAsync` methods in your application's DbContext to set a newly created entity's DataKey from the current user's DataKey claim.  An example of this approach is shown below.
+### 3. Setting the DataKey in a new tenant data entity
+
+The two main options are: 
+
+#### 3.1 The `SaveChanges` / `SaveChangesAsync` methods adds the DataKey 
+
+For this to work you have to override the DbContext's `SaveChanges` / `SaveChangesAsync` and a method updates the `DataKey` for every newly added entity classes. The example code shown comes from Example3' 
+
 
 ```c#
-public class YourDbContext : DbContext, IDataKeyFilter
+public class InvoicesDbContext : DbContext, IDataKeyFilterReadOnly
 {
-    public string DataKey { get; }
+    public string DataKey { get; } //setting of the DataKey has been left out
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
@@ -75,23 +79,16 @@ public class YourDbContext : DbContext, IDataKeyFilter
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
-    public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, 
+    public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess,
         CancellationToken cancellationToken = default(CancellationToken))
     {
         this.MarkWithDataKeyIfNeeded(DataKey);
         return await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
     }
-
     /// other code left out
 ``` 
 
-Where the `MarkWithDataKeyIfNeeded` extension method will fill in the entity's `DataKey` property if
-
-1. The entity is being created
-2. The entity has the `IDataKeyFilterReadWrite` interface assigned to it
-3. The entity's `DataKey` is null (this test allows a higher level to set a DataKey that is not its own, say to add stock to a shop lower in the hierarchy).
-
-Here is an example the `MarkWithDataKeyIfNeeded` extension method
+Here is an example the `MarkWithDataKeyIfNeeded` extension method taken from Example3.
 
 ```c#
 public static void MarkWithDataKeyIfNeeded(this DbContext context, string accessKey)
@@ -99,6 +96,8 @@ public static void MarkWithDataKeyIfNeeded(this DbContext context, string access
     foreach (var entityEntry in context.ChangeTracker.Entries()
         .Where(e => e.State == EntityState.Added))
     {
+        // This is a newly added entity, so see if it has a DataKey and the DataKey is null,
+        // then we will apply the DataKey provided by the user. 
         var hasDataKey = entityEntry.Entity as IDataKeyFilterReadWrite;
         if (hasDataKey != null && hasDataKey.DataKey == null)
             // If the entity has a DataKey it will only update it if its null
@@ -106,8 +105,41 @@ public static void MarkWithDataKeyIfNeeded(this DbContext context, string access
             hasDataKey.DataKey = accessKey;
     }
 }
+
 ```
 
+### 3.2 Taking a DataKey value from a local tenant class
 
+In the Example4 application there is a `RetailOutlet` entity class, which is created (via the `ITenantChangeService` service) when a new AuthP tenant is created. Then the other classes, `ShopStock` and `ShopSale` have links back to the `RetailOutlet` entity class.
 
+So, when some stock is sold the code looks like this
+
+```c#
+var stockToBuy = service.ReadSingle<ShopStock>(dto.ShopStockId);
+var status = ShopSale.CreateSellAndUpdateStock(dto.NumBought, stockToBuy, null);
+...context.Add(status.Result);
+...context.SaveChanges();
+```
+
+And the `ShopSale` constructor looks like this (notice the last line of code.
+
+```c#
+ private ShopSale(int numSoldReturned, string returnReason, ShopStock foundStock)
+{
+    if (numSoldReturned == 0) throw new ArgumentException("cannot be zero", nameof(numSoldReturned));
+    if (numSoldReturned < 0 && returnReason == null) 
+        throw new ArgumentException("cannot be null if its a return", nameof(returnReason));
+
+    NumSoldReturned = numSoldReturned;
+    ReturnReason = returnReason;
+    StockItem = foundStock;
+    DataKey = foundStock.DataKey;
+}
+```
+
+# Additional resources
+
+- [[Multi-Tenant configuration]]
+- [Single level Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Single-level-Multi-Tenant)
+- [Hierarchical Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant)
 
