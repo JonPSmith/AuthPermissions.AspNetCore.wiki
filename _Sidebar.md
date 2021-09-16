@@ -24,7 +24,7 @@
 * [[Unit Test your AuthP app]]
 
 #### Admin
-* [[Two admin examples]]
+* [[Three admin examples]]
 * [[Roles admin service]]
 * [[AuthUser admin service]]
 * [[Single level Multi-Tenant]]
