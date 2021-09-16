@@ -44,6 +44,8 @@ The digram below shows how this works.
 
 ## 3. Implement the `ITenantChangeService` interface an register it with AuthP
 
+_NOTE: There are two useful examples of Implementations of the `ITenantChangeService`. The [Example3's `InvoiceTenantChangeService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs) and [Example4' `RetailTenantChangeService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailTenantChangeService.cs) which provide a good starting point._ 
+
 The [`ITenantChangeService` interface](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/ITenantChangeService.cs) contains five methods. they are:
 
 - `DbContext GetNewInstanceOfAppContext(SqlConnection sqlConnection)`: this must create a valid instance of your application's DbContext from a `SqlConnection`. Note that you should provide null for the `IGetDataKeyFromUser` parameter in your application's DbContext constructor (see [[Creating a multi tenant app]] for more on this).
