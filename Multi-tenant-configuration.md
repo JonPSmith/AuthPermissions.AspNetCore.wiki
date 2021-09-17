@@ -26,7 +26,7 @@ By default AuthP's multi-tenant feature is not activated and you turn it on you 
 - `TenantTypes.SingleLevel` where each tenant is completely separate from other tenants
 - `TenantTypes.HierarchicalTenant` where each tenant can create sub-tenants
 
-Setting `TenantType` property will cause AuthP to registers the [https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs) against the `IGetDataKeyFilterFromUser` interface - see [[Creating a multi-tenant app]] for how you can use this service. 
+Setting `TenantType` property will cause AuthP to registers the [GetDataKeyFromUser](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs) against the `IGetDataKeyFilterFromUser` interface - see [[Creating a multi-tenant app]] for how you can use this service. 
 
 ## 2. Setting the `AppConnectionString` property
 
