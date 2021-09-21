@@ -50,7 +50,7 @@ The [`ITenantChangeService` interface](https://github.com/JonPSmith/AuthPermissi
 
 - `DbContext GetNewInstanceOfAppContext(SqlConnection sqlConnection)`: this must create a valid instance of your application's DbContext from a `SqlConnection`. Note that you should provide null for the `IGetDataKeyFromUser` parameter in your application's DbContext constructor (see [[Creating a multi tenant app]] for more on this).
 - `Task<string> CreateNewTenantAsync(DbContext appTransactionContext, string dataKey, int tenantId, string fullTenantName)`, which is called when a new AuthP tenant is created.
-- Task<string> HandleUpdateNameAsync(DbContext appTransactionContext, string dataKey, int tenantId, string fullTenantName)`, which is called if the AuthP tenant's FullName has been updated.
+- `Task<string> HandleUpdateNameAsync(DbContext appTransactionContext, string dataKey, int tenantId, string fullTenantName)`, which is called if the AuthP tenant's FullName has been updated.
 - `Task<string> HandleTenantDeleteAsync(DbContext appTransactionContext, string dataKey, int tenantId, string fullTenantName)`, which is called when an AuthP tenant is deleted.
 - `Task<string> MoveHierarchicalTenantDataAsync(DbContext appTransactionContext, string oldDataKey, string newDataKey, int tenantId, string newFullTenantName)`, which is called when a hierarchical Tenant is moved inside the hierarchy.
 
