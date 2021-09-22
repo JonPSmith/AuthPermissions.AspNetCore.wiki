@@ -1,3 +1,9 @@
+A multi-tenant application provides a way to deliver a service to multiple companies (known as _tenants_) with the minimum of hosting costs. It does this by storing each tenant's data using a _tenant key_ (this is known as the DataKey in the AuthP library) and only that tenant can access its data. See the diagram below for an example of how this works.
+
+![BasicMultiTenantArchitecture](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/BasicMultiTenantArchitecture.png)
+
+## The multi-tenant AuthP library parts 
+
 The AuthP library contains a entity class called `Tenant`, which can be used for defining a _DataKey_ in a multi-tenant database. Its the job of the `Tenant` to define the name on the tenant, which is stored in the `TenantFullName` property and a string `DataKey` for each tenant.
 
 The AuthP's provides two types of multi-tenant database:
