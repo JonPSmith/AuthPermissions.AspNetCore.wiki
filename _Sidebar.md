@@ -1,6 +1,7 @@
 #### Articles / Videos
 * [Article: Roles/Permissions](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
 * [Video: JWT Token refresh](https://www.youtube.com/watch?v=DtfNUHgwKyU)
+* [Video: Multi-tenant apps](https://www.youtube.com/watch?v=-3hPnGFhY7E)
 
 #### Concepts
 * [[Permissions explained]]
