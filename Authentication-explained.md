@@ -18,13 +18,13 @@ How AuthP links to an authentication provider depends on whether you are storing
 AuthP library has built-in link to the following ASP.NET Core authentication providers
 
 - Individual Accounts authentication provider via the `IndividualAccountsAuthentication()` extension method. This _just works_ and needs little extra code from you.
-- Azure AD authentication provider via the `IndividualAccountsAuthentication(...some data here...)` extension method. This has some settings and options (see [[Authentication setup]] about the options) that you need to set up (NOTE: I found setting up the Azure AD wasn't that simple)
+- Azure AD authentication provider via the `IndividualAccountsAuthentication(...some data here...)` extension method. This has some settings and options (see [[Setup Authentication]] about the options) that you need to set up (NOTE: I found setting up the Azure AD wasn't that simple)
 
 ### What happens if I want to use AuthP with another authentication provider?
 
-Over time I might add links to other ASP.NET Core authentication providers, but if your authentication provider uses OpenId (which most do), then you can copy how AuthP's Azure AD link to authentication provider, as all the external authentication providers follow the same pattern. I cover this in the [[Authentication setup]].
+Over time I might add links to other ASP.NET Core authentication providers, but if your authentication provider uses OpenId (which most do), then you can copy how AuthP's Azure AD link to authentication provider, as all the external authentication providers follow the same pattern. I cover this in the [[Setup Authentication]].
 
 # Next steps
 
-- [[Authentication setup]]
+- [[Setup Authentication]]
 
