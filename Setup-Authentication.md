@@ -92,7 +92,7 @@ As you can see from the `SetupOpenAzureAdOpenId` that the default claims from Az
 - The `Name` claim wasn't set, so I added that claim as ASP.NET Core shows that name when you are signed in.
 - If the logging-in user is known to AuthP, then it will add the `Permissions` and optional `DataKey` claims.
 
-_NOTE: The code would have been much simpler if I didn't need to remove / replace the `NameIdentifier` - see [this article](https://joonasw.net/view/adding-custom-claims-aspnet-core-2) for a simpler way.
+_NOTE: The code would have been much simpler if I didn't need to remove / replace the `NameIdentifier` - see [this article](https://joonasw.net/view/adding-custom-claims-aspnet-core-2) for a simpler way._
 
 You also tell AuthP that you are handling the authentication provider by adding the `ManualSetupOfAuthentication()` when registering AuthP, otherwise AuthP will error saying a authentication provider hasn't be linked.
 
@@ -102,7 +102,7 @@ It's very unlikely you want to sync to authentication providers like Google, Twi
 
 ### 3. Finding the UserId from your external authentication provider when you are using [[Bulk Loading]]
 
-Again, I don't think you need this as you can get the UserId of the user you want to be the first Admin user and add it to the ['UserId` parameter in `DefineUserWithRolesTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/SetupCode/DefineUserWithRolesTenant.cs)
+Again, I don't think you need this as you can get the UserId of the user you want to be the first Admin user and add it to the [`UserId` parameter in `DefineUserWithRolesTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/SetupCode/DefineUserWithRolesTenant.cs)
 
 
 # Additional resources
