@@ -4,6 +4,7 @@
 * [Video: Multi-tenant apps](https://www.youtube.com/watch?v=-3hPnGFhY7E)
 
 #### Concepts
+* [[Authentication explained]]
 * [[Permissions explained]]
 * [[Roles explained]]
 * [[AuthUser explained]]
@@ -14,6 +15,7 @@
 
 #### Setup
 * [[Setup Permissions]]
+* [[Setup Authentication]]
 * [[Startup code]]
 * [[JWT Token configuration]]
 * [[Multi tenant configuration]]
