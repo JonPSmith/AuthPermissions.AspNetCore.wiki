@@ -4,8 +4,8 @@ Here is a simple example of what registering the AuthP library would look like, 
 
 ```c#
 services.RegisterAuthPermissions<Example4Permissions>()
-    .UsingEfCoreSqlServer(Configuration.GetConnectionString("DefaultConnection")) 
     .IndividualAccountsAuthentication()
+    .UsingEfCoreSqlServer(Configuration.GetConnectionString("DefaultConnection")) 
     .RegisterAuthenticationProviderReader<SyncIndividualAccountUsers>()
     .IndividualAccountsAddSuperUser()
     .SetupAspNetCorePart();
