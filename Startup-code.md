@@ -5,6 +5,7 @@ Here is a simple example of what registering the AuthP library would look like, 
 ```c#
 services.RegisterAuthPermissions<Example4Permissions>()
     .UsingEfCoreSqlServer(Configuration.GetConnectionString("DefaultConnection")) 
+    .IndividualAccountsAuthentication()
     .RegisterAuthenticationProviderReader<SyncIndividualAccountUsers>()
     .IndividualAccountsAddSuperUser()
     .SetupAspNetCorePart();
@@ -16,7 +17,8 @@ The AuthP library has lots of options and the table below shows the various grou
 
 | Group | Method |  Needed? |
 | --- | --- | --- |
-| Configure | `RegisterAuthPermissions<TEnum>` | Required, first. |
+| Configure | `RegisterAuthPermissions<TEnum>` | Required, first |
+| Authentication | `IndividualAccountsAuthentication`<br>`AzureAdAuthentication`<br>`ManualSetupOfAuthentication` | Required, second |
 | Database | `UsingEfCoreSqlServer`<br>`UsingInMemoryDatabase` | One required |
 | Bulk Load | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
 | User Admin | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
@@ -34,6 +36,13 @@ _NOTE: This method will throw an exception you Permissions the enum has the `: u
 2. You can set the AuthP's options. At the moment there are
     1. Setting up AuthP's JWT Token, and optional JWT refresh value (see [[JWT Token configuration]]).
     2. Setting up AuthP's multi-tenant feature (see [[Multi tenant configuration]] for the options).
+
+### Authentication 
+
+This tells AuthP what authentication provider(s) you are using. For the Individual User Accounts and Azure Active Directory authentication providers AuthP has built-in versions that adds the AuthP claims to the cookie. For other authentication providers you need to write your own code to add the AuthP claims to the cookie.
+
+See [[Setup Authentication]] for more information.
+
 
 ### Database
 
