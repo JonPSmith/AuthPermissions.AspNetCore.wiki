@@ -3,7 +3,7 @@ ASP.NET Core breaks up the handling of logged-in users into two parts:
 1. **Authentication**, which holds a list of valid users, say by email, and their credentials, such as a password, so that when they log in it can confirm that someone is who they says they are. It also manages where the logged-in users details are held, e.g. Cookie or JWT Token. 
 2. **Authorization**, which uses the logged-in users details to define what features that user can access within the application.
 
-The AuthP library relies on the various authentication providers in ASP.NET Core. These authentication providers break down into ?? types
+The AuthP library relies on the various authentication providers in ASP.NET Core. These authentication providers break down into two types:
 
 - **Local authentication providers**: ASP.NET Core has a [Individual User Accounts](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/individual) authentication providers which holds user's email and password using a database and handles the login/validation of users. This approach has been around for many years and provides a simple solution. _NOTE: you can create your own version of this local authentication provider - see [this article](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity-custom-storage-providers)._
 - **External authentication providers**: These work by providing an external service that holds the user's definition (e.g. email and credentials) and checks that the user that is logging is valid. These typically use OAuth2 and/or OpenId ([see this article to explain these terms](https://chsakell.com/2019/03/11/asp-net-core-identity-series-oauth-2-0-openid-connect-identityserver/)). There are many of these such as
