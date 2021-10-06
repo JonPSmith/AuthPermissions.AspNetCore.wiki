@@ -1,12 +1,22 @@
-This document tells you how to register which authentication provider (or providers) that you are linking to. This consists of three parts:
+This document tells you how to register which authentication provider (or providers) where AuthP should add new claims when the a user logs in. Currently there are two build-in adapters in AuthP:
 
-1. REQUIRED: Registering your authentication provider you are using with AuthP.
+- `IndividualAccountsAuthentication`, which handles the Individual User Accounts authentication provider
+- `AzureAdAuthentication`, which handles the Azure Active Directory (shortened to _Azure AD_)
+
+There is also a `ManualSetupOfAuthentication` extension method which says you have build your own adapter to add the AuthP's claims to the cookie. I cover how to build you own adapter at the end of this document.
+
+_NOTE: AuthP's [JWT Token approach](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/JWT-Token-configuration) works with ANY authentication provider as long as it creates a `NameIdentifier` claim holding the UserId. However you still need to register the your authentication provider because AuthP will throw an error if a authentication provider isn't registered. You can use the `ManualSetupOfAuthentication` extension method to say you are handling this yourself._
+
+The next sections define AuthP's built-in methods for different authentication provider, ending on how you would build an adapter to an OpenID / OAuth2 authentication provider.
+ 
+
+### The three parts of linking AuthP 
+
+There are up to three parts to linking to an authentication provider as shown below. Each description of an adapter includes information on the relevant parts.
+
+1. REQUIRED: Registering your authentication provider you are using with AuthP. Built-in adapters adds the AuthP's claims into the authentication cookie.
 2. OPTIONAL: A way to sync AuthP's list of users against the authentication provider's list of users. This is explained in [AuthUser admin service > Synchronizing the AuthUsers](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-admin-service#synchronizing-the-authusers).
-3. OPTIONAL: A way to find the UserId from the authentication provider when you are using [[Bulk Loading]]. This is useful for the Individual User Accounts authentication provider as you need to register at least one admin user so that you can log in when deploying the application for the first time, otherwise you don't have a way to access the admin code in your app.
-
-_NOTE: If you are using AuthP's [JWT Token approach](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/JWT-Token-configuration), then you still need to register the your authentication provider because AuthP will throw an error if a authentication provider isn't registered. You can use the `ManualSetupOfAuthentication` extension method to say you are handling this yourself._
-
-The next sections define AuthP's built-in methods for different authentication provider, with a a section at the end on how you would link to an OpenID / OAuth2 authentication provider.
+3. OPTIONAL: Service that implements the `IFindUserInfoService` interface - only used for Individual User Accounts when you are using [[Bulk Loading]]. 
 
 ## Individual User Accounts authentication provider
 
@@ -27,6 +37,8 @@ The Individual Accounts authentication provider allows new users to register wit
 You register using the `RegisterAuthenticationProviderReader<SyncIndividualAccountUsers>()` method / type.
 
 ### 3. Finding the UserId from the authentication provider when you are using [[Bulk Loading]]
+
+This is useful for the Individual User Accounts authentication provider when you are using [[Bulk Loading]]. That's because you need to register at least one admin user so that you can log in when deploying the application for the first time, otherwise you don't have a way to access the admin code in your app.
 
 AuthP contains a class called [`IndividualAccountUserLookup`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/IndividualAccountUserLookup.cs) which provides the Email-to-UserId lookup on the Individual Account users. This allows you to add users to the Individual Accounts database and then read their UserId / Email so that you can link the Individual Accounts database users with the AuthP users being loaded via [[Bulk loading]].
 
