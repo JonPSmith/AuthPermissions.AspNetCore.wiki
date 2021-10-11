@@ -36,6 +36,8 @@ The Individual Accounts authentication provider allows new users to register wit
 
 You register using the `RegisterAuthenticationProviderReader<SyncIndividualAccountUsers>()` method / type.
 
+_NOTE: If you customize the `IdentityUser`, then you can't use the built-in `SyncIndividualAccountUsers`, but you need to create a class that inherits the `ISyncAuthenticationUsers` and uses the `UserManager<TCustomIdentityUser>`._
+
 ### 3. Finding the UserId from the authentication provider when you are using [[Bulk Loading]]
 
 This is useful for the Individual User Accounts authentication provider when you are using [[Bulk Loading]]. That's because you need to register at least one admin user so that you can log in when deploying the application for the first time, otherwise you don't have a way to access the admin code in your app.
@@ -43,6 +45,19 @@ This is useful for the Individual User Accounts authentication provider when you
 AuthP contains a class called [`IndividualAccountUserLookup`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/IndividualAccountUserLookup.cs) which provides the Email-to-UserId lookup on the Individual Account users. This allows you to add users to the Individual Accounts database and then read their UserId / Email so that you can link the Individual Accounts database users with the AuthP users being loaded via [[Bulk loading]].
 
 You register using the `RegisterFindUserInfoService<IndividualAccountUserLookup>()` method / type.
+
+_NOTE: If you customize the `IdentityUser`, then you can't use the built-in `IndividualAccountUserLookup`, but you need to create a class that inherits the `IFindUserInfoService` and uses the `UserManager<TCustomIdentityUser>`._
+
+### NOTE: How to handle Individual Account with a custom `IdentityUser`
+
+You can [customize the `IdentityUser`](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/customize-identity-model) used in the Individual User Accounts authentication provider. If you do this you need to: 
+
+- REQUIRED: Use the `IndividualAccountsAuthentication<TCustomIdentityUser>` extension method instead of the normal `IndividualAccountsAuthentication()` to register the Individual User Accounts authentication provider. Where the `TCustomIdentityUser` class inherits `IdentityUser` class.
+- OPTIONAL: Use `AddSuperUserToIndividualAccounts<TCustomIdentityUser>` extension method instead of the normal `AddSuperUserToIndividualAccounts()` to to add a SuperUser to the Individual Accounts database.
+
+There are also two classes in the [ExamplesCommonCode.DemoSetupCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/ExamplesCommonCode/DemoSetupCode) that need the use of `UserManager<TUser>` changing too - see [HostedServiceAddAspNetUsers](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/ExamplesCommonCode/DemoSetupCode/HostedServiceAddAspNetUsers.cs) and [AspNetUserExtension](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/ExamplesCommonCode/DemoSetupCode/AspNetUserExtension.cs). 
+
+_See also comments at the end of the  [Sync Individual Accounts users](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Authentication#2-sync-individual-accounts-users-with-authps-users) and [Finding the UserId from the authentication provider](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Authentication#3-finding-the-userid-from-the-authentication-provider-when-you-are-using-bulk-loading) about rewriting these services._
 
 ## Azure Active Directory (Azure AD) authentication provider
 
