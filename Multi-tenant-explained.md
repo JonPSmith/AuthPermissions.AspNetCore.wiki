@@ -42,6 +42,13 @@ If the application using the `HierarchicalTenant` multi-tenant setting, then one
      
 Company1 and Company2 in this hierarchical setup are completely separate, but within each company users with a higher level can see data in the lower levels, e.g. a user linked to the "Company1" tenant can see all the data in Company!, while a user with a tenant of "Company1 -> West Coast" can only see the "West Coast", "West Coast -> SanFran shop1", and "West Coast -> SanFran shop2".
 
+## The concept of an "Tenant Admin" user
+
+When building a multi-tenant application its useful to define a user to manage the users within a tenant. This type of user is referred to as a _tenant admin_ user. The AuthP library has two features to make this work:
+
+- If a tenant admin user [Lists the AuthP's users](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-admin-service#list-authps-users), then they will only see users with have a matching DataKey of the tenant admin. This also work with hierarchical Multi-Tenant as it knows about  the different levels, which means you can have an tenant admin user for "West Coast" and a different admin user for "East Coast" etc. 
+- When defining your AuthP's Permissions you can then as ["advanced permissions"](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#filtering-out-advanced-permissions). This allows you [filter out advanced permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-admin-service#list-the-permissions-in-your-application) when a tenant admin accesses the permissions. 
+
 ## Understanding AuthP's `Tenant` class does
 
 The [`Tenant` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/DataLayer/Classes/Tenant.cs) contains information that defines the multi-tenant data. To create a new `Tenant` you have to provide a unique name e.g., "Company XYZ", and once created the method `GetTenantDataKey()` will return a unique string, known as the `DataKey`. This `DataKey` is what defines the unique 'slice' of your applications data.
