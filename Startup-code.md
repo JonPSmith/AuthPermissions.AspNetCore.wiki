@@ -160,4 +160,4 @@ _NOTE: This will not work if the deployment multiple instances of the applicatio
 
 ### 3. `SetupForUnitTestingAsync` extension method
 
-This is used for unit testing - see the [[Unit Testing AuthP app]] page for more on how to unit test applications that use AuthP.
+This is used for unit testing - see the [[Unit Test your AuthP app]] page for more on how to unit test applications that use AuthP.
