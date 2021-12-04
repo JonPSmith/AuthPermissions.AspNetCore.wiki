@@ -28,6 +28,13 @@ public enum Example4Permissions : ushort
     EmployeeRead = 30,
 
     //other Permissions left out… 
+
+    //Setting the AutoGenerateFilter to true in the display allows we can exclude this permissions
+    //to admin users who aren't allowed alter this permissions
+    //Useful for multi-tenant applications where you can set up company-level admin users
+    [Display(GroupName = "SuperAdmin", Name = "AccessAll", 
+        Description = "This allows the user to access every feature", AutoGenerateFilter = true)]
+    AccessAll = ushort.MaxValue,
 }
 ```
 
@@ -35,6 +42,7 @@ Here are some details about the format of an Enum when working with the AuthP li
 
 - Each Enum member is given a number rather than letting C# set a number. That's because you don't want to have the value of an Enum change if you add new Enum member before existing Enum members.
 - The `Display` attribute to each Enum member provides extra information to help the admin user when creating or changing a AuthP Role.
+- Enum members with the `AutoGenerateFilter = true` setting in `Display` attribute are known as [_advanced Permissions_](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#filtering-out-advanced-permissions). These can advanced Permissions be filtered out when showing the Permissions. 
 
 _NOTE: You will find a more detailed list of rules / characteristics for the Permissions Enums found in [[Setup Permissions]]._
 
