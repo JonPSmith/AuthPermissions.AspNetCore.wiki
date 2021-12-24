@@ -67,7 +67,7 @@ The two main options are:
 
 #### 3.1 The `SaveChanges` / `SaveChangesAsync` methods adds the DataKey 
 
-For this to work you have to override the DbContext's `SaveChanges` / `SaveChangesAsync` and a method updates the `DataKey` for every newly added entity classes. The example code shown comes from Example3' 
+This is the normal approach and requires you to override the DbContext's `SaveChanges` / `SaveChangesAsync` and a method updates the `DataKey` for every newly added entity classes, or use EF Core's [SaveChanges interceptor](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors#savechanges-interception). The example code shown comes from Example3' 
 
 
 ```c#
@@ -110,7 +110,9 @@ public static void MarkWithDataKeyIfNeeded(this DbContext context, string access
 
 ```
 
-### 3.2 Taking a DataKey value from a local tenant class
+#### 3.2 Taking a DataKey value from a local tenant class
+
+_This isn't a normal approach, but I added it as a possible approach in case its useful. However I don't think it would work with a tenant that had lots of entity classes that aren't linked to each other._
 
 In the Example4 application there is a `RetailOutlet` entity class, which is created (via the `ITenantChangeService` service) when a new AuthP tenant is created. Then the other classes, `ShopStock` and `ShopSale` have links back to the `RetailOutlet` entity class.
 
