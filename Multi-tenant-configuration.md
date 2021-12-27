@@ -32,15 +32,15 @@ Setting `TenantType` property will cause AuthP to registers the [GetDataKeyFromU
 
 Changes to a AuthP `Tenant` also effects the your application data, so a create, update, delete or hierarchical tenant move requires changes in your application data. To do this the AuthP has to work with your implementation of the `ITenantChangeService` to update both the AuthP DbContext and your application DbContext within a SQL transaction. This means if an error occurs in either DbContext, then any changes already applied can be rolled back.
 
+The digram below shows the steps that the AuthP takes to ensure that the AuthP database and your your application data are in sync.
+
+![How Tenant Change Service Works](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/HowTenantChangeServiceWorks.png)
+
 To make this work you need to:
 
 1. Your application DbContext and the AuthP DbContext must reside in the same database. This is possible because the AuthP DbContext sets a non-standard [migration history table name](https://docs.microsoft.com/en-us/ef/core/managing-schemas/migrations/history-table) which means AuthP migration and your application DbContext migrations can be applied separately.
 2. It needs the connection string to this database. I have chosen that you provide the connection string of your application DbContext, which means that AuthP can check that the AuthP connection string matches the application DbContext connection string.
 3. You need to create a class that implements the `ITenantChangeService` interface (see next section).
-
-The digram below shows how this works.
-
-![How Tenant Change Service Works](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/HowTenantChangeServiceWorks.png)
 
 ## 3. Implement the `ITenantChangeService` interface an register it with AuthP
 
