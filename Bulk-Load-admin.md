@@ -81,15 +81,26 @@ In the case that you are using an authentication provider that uses a local data
 This process is needed with ASP.NET Core individual users account provider and AuthP has created classes to handle this. The code below shows the registration of the AuthP library, when using individual users account authentication provider.
 
 ```c#
-services.RegisterAuthPermissions<Example1Permissions>()
+services.RegisterAuthPermissions<Example3Permissions>(options =>
+    {
+        options.TenantType = TenantTypes.SingleLevel;
+        options.AppConnectionString = connectionString;
+        options.PathToFolderToLock = _env.WebRootPath;
+    })
     .UsingEfCoreSqlServer(connectionString)
     .IndividualAccountsAuthentication()
     .AddRolesPermissionsIfEmpty(AppAuthSetupData.RolesDefinition)
     .AddAuthUsersIfEmpty(AppAuthSetupData.UsersWithRolesDefinition) 
     .RegisterFindUserInfoService<IndividualAccountUserLookup>() //Register individual users account IFindUserInfoService class
     .AddSuperUserToIndividualAccounts() // Adds a user using data in the appsettings.json file
-    //... rest of the registration left out
+    .SetupAspNetCoreAndDatabase(options =>
+    {
+        //Migrate/create the individual users account database
+        options.RegisterServiceToRunInJob<StartupServiceMigrateAnyDbContext<ApplicationDbContext>>();
+    });
 ```
+
+NOTE: You MUST use the `SetupAspNetCoreAndDatabase` when using this bulk load approach, as it has to update the database before the application starts. If you want to migrate / seed in your CI/CD pipeline, then you should build a application that will execute the code in the [BulkLoadOnStartup](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/SetupCode/BulkLoadOnStartup.cs) class after the various databases have been created / migrated.
 
 ## Additional resources
 
