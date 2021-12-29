@@ -29,9 +29,9 @@ public enum Example4Permissions : ushort
 
     //other Permissions left out… 
 
-    //Setting the AutoGenerateFilter to true in the display allows we can exclude this permissions
-    //to admin users who aren't allowed alter this permissions
-    //Useful for multi-tenant applications where you can set up company-level admin users
+    //Useful for setting up an SuperAdmin user
+    //Setting the AutoGenerateFilter to true in the display makes any Role with this enum member 
+    //is hidden from tenant users.
     [Display(GroupName = "SuperAdmin", Name = "AccessAll", 
         Description = "This allows the user to access every feature", AutoGenerateFilter = true)]
     AccessAll = ushort.MaxValue,
