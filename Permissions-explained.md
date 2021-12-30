@@ -42,7 +42,7 @@ Here are some details about the format of an Enum when working with the AuthP li
 
 - Each Enum member is given a number rather than letting C# set a number. That's because you don't want to have the value of an Enum change if you add new Enum member before existing Enum members.
 - The `Display` attribute to each Enum member provides extra information to help the admin user when creating or changing a AuthP Role.
-- Enum members with the `AutoGenerateFilter = true` setting in `Display` attribute are known as [_advanced Permissions_](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#filtering-out-advanced-permissions). These can advanced Permissions be filtered out when showing the Permissions. 
+- Enum members with the `AutoGenerateFilter = true` setting in `Display` attribute are known as [_advanced Permissions_](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#advanced-permissions). Advanced Permissions tell AuthP that any Role containing a advanced Permission shouldn't be available to multi-tenant users, i.e. a user linked to a tenant. 
 
 _NOTE: You will find a more detailed list of rules / characteristics for the Permissions Enums found in [[Setup Permissions]]._
 
