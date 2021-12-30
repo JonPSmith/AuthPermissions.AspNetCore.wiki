@@ -35,7 +35,7 @@ public void ConfigureServices(IServiceCollection services)
 
 In this case the `SetupAspNetCoreAndDatabase` will execute an migration of the AuthP's database on the startup of the application.
 
-_NOTE: This example comes from the older `Startup` class approach. If you want to see an example of how you would get the connection string and the `WebRootPath` in a Net6' 'Program' class approach, then have a look at the ['Program' class](https://github.com/JonPSmith/RunStartupMethodsSequentially/blob/main/WebSiteRunSequentially/Program.cs#L11L13) with the connection / `WebRootPath` lines highlighted.
+_NOTE: This example comes from the older `Startup` class approach. If you want to see an example of how you would get the connection string and the `WebRootPath` in a Net6' 'Program' class approach, then have a look at the ['Program' class](https://github.com/JonPSmith/RunStartupMethodsSequentially/blob/main/WebSiteRunSequentially/Program.cs#L11L13) with the connection / `WebRootPath` lines highlighted._
 
 #### Telling AuthP you aren't running multiple instances
 
@@ -88,7 +88,7 @@ services.RegisterAuthPermissions<Example3Permissions>(options =>
     });
 ```
 
-_NOTE: This runs 6 startup services: the four manually added in the `SetupAspNetCoreAndDatabase` options, plus the migration of the AuthP DbContext and the running of the bulk load services that sets up the example Roles, Tenants and AuthP users._ 
+_NOTE: This runs 6 startup services: the four you can see being added manually via the `SetupAspNetCoreAndDatabase` options, plus the migration of the AuthP DbContext and the running of the bulk load setup service that seeds the database with the example Roles, Tenants and AuthP users._ 
 
 ### Getting your startup services run in the correct order
 
@@ -96,7 +96,7 @@ Some startup services have to be run in a certain order, for instance if you wis
 
 Within the AuthP the built-in services the `OrderNum` is as follows
 
-- `StartupServiceMigrateAnyDbContext<TContext>` has an `OrderNum` of -10, so should run first. _NOTE: there may be multiple services using the startup service, but they shouldn't interfere with each other.
+- `StartupServiceMigrateAnyDbContext<TContext>` has an `OrderNum` of -10, so should run first. _NOTE: there may be multiple services using the startup service, but they shouldn't interfere with each other._
 - `StartupServiceMigrateAuthPDatabase` has an `OrderNum` of -5. This runs after any other migration, but before any bulk load startup services.
 - `StartupServiceIndividualAccountsAddSuperUser<TIdentityUser>` has an `OrderNum` of -1.  This must be after migrations, but after adding demo users.
 - `StartupServiceBulkLoadAuthPInfo` has an `OrderNum` of 0, so it runs after the `StartupServiceMigrateAuthPDatabase` startup service.
