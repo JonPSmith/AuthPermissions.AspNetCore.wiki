@@ -16,7 +16,7 @@ There are up to three parts to linking to an authentication provider as shown be
 
 1. REQUIRED: Registering your authentication provider you are using with AuthP. Built-in adapters adds the AuthP's claims into the authentication cookie.
 2. OPTIONAL: A way to sync AuthP's list of users against the authentication provider's list of users. This is explained in [AuthUser admin service > Synchronizing the AuthUsers](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-admin-service#synchronizing-the-authusers).
-3. OPTIONAL: Service that implements the `IFindUserInfoService` interface - only used for Individual User Accounts when you are using [[Bulk Loading]]. 
+3. OPTIONAL: Service that implements the `IFindUserInfoService` interface - only used for Individual User Accounts when you are using [Bulk Loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin). 
 
 ## Individual User Accounts authentication provider
 
@@ -38,11 +38,11 @@ You register using the `RegisterAuthenticationProviderReader<SyncIndividualAccou
 
 _NOTE: If you customize the `IdentityUser`, then you can't use the built-in `SyncIndividualAccountUsers`, but you need to create a class that inherits the `ISyncAuthenticationUsers` and uses the `UserManager<CustomIdentityUser>` - see section later._
 
-### 3. Finding the UserId from the authentication provider when you are using [[Bulk Loading]]
+### 3. Finding the UserId from the authentication provider when you are using [Bulk Loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin)
 
-This is useful for the Individual User Accounts authentication provider when you are using [[Bulk Loading]]. That's because you need to register at least one admin user so that you can log in when deploying the application for the first time, otherwise you don't have a way to access the admin code in your app.
+This is useful for the Individual User Accounts authentication provider when you are using [Bulk Loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin). That's because you need to register at least one admin user so that you can log in when deploying the application for the first time, otherwise you don't have a way to access the admin code in your app.
 
-AuthP contains a class called [`IndividualAccountUserLookup`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/IndividualAccountUserLookup.cs) which provides the Email-to-UserId lookup on the Individual Account users. This allows you to add users to the Individual Accounts database and then read their UserId / Email so that you can link the Individual Accounts database users with the AuthP users being loaded via [[Bulk loading]].
+AuthP contains a class called [`IndividualAccountUserLookup`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/IndividualAccountUserLookup.cs) which provides the Email-to-UserId lookup on the Individual Account users. This allows you to add users to the Individual Accounts database and then read their UserId / Email so that you can link the Individual Accounts database users with the AuthP users being loaded via [Bulk loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin).
 
 You register using the `RegisterFindUserInfoService<IndividualAccountUserLookup>()` method / type.
 
@@ -98,7 +98,7 @@ This uses the [Microsoft.Identity.Client](https://www.nuget.org/packages/Microso
 
 You register using the `RegisterAuthenticationProviderReader<SyncAzureAdUsers>()` method, with the [`SyncAzureAdUsers` service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example5.MvcWebApp.AzureAdB2C/AzureAdCode/SyncAzureAdUsers.cs) found in Example5.
 
-### 3. Finding the UserId from the authentication provider for [[Bulk Loading]]
+### 3. Finding the UserId from the authentication provider for [Bulk Loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin)
 
 This feature isn't really useful with Azure AD because you can obtain the UserId of a Azure AD user either via the Azure Portal or PowerShell.
 
@@ -133,7 +133,7 @@ You also tell AuthP that you are handling the authentication provider by adding 
 
 It's very unlikely you want to sync to authentication providers like Google, Twitter etc. If you need to build this you follow the  [`ISyncAuthenticationUsers`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/ISyncAuthenticationUsers.cs) interface.
 
-### 3. Finding the UserId from your external authentication provider when you are using [[Bulk Loading]]
+### 3. Finding the UserId from your external authentication provider when you are using [Bulk Loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin)
 
 Again, I don't think you need this as you can get the UserId of the user you want to be the first Admin user and add it to the [`UserId` parameter in `DefineUserWithRolesTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/SetupCode/DefineUserWithRolesTenant.cs)
 
@@ -141,5 +141,5 @@ Again, I don't think you need this as you can get the UserId of the user you wan
 # Additional resources
 
 - [[Authentication explained]]
-- [[Bulk Loading]]
+- [[Bulk Load admin]]
 
