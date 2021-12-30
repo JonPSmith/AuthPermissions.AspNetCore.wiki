@@ -18,6 +18,7 @@
 * [[Setup Permissions]]
 * [[Setup Authentication]]
 * [[Startup code]]
+   - [[SetupAspNetCoreAndDatabase]]
 * [[JWT Token configuration]]
 * [[Multi tenant configuration]]
 
