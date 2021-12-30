@@ -154,9 +154,9 @@ This assumes that the AuthP's database has already been created/migrated. This m
 
 ### 2. `SetupAspNetCoreAndDatabase` extension method
 
-This method will apply a migration to the AuthP database on startup, and then seeds the AuthP database with any Bulk Load (if provided).
+This method will apply a migration to the AuthP database on startup, and then seeds the AuthP database with any Bulk Load. To handle the situation where your application is running multiple instances it makes sure any migrations etc. are run inside a lock on a global resource, such as a database. That way it can ensure that the various accesses to the database aren't run at the same time. 
 
-_NOTE: This will not work if the deployment multiple instances of the application._
+The `SetupAspNetCoreAndDatabase` has a number of parts to it and it has its own [[SetupAspNetCoreAndDatabase]] page. Please go to that page for more details on how to use the `SetupAspNetCoreAndDatabase` extension method.
 
 ### 3. `SetupForUnitTestingAsync` extension method
 
