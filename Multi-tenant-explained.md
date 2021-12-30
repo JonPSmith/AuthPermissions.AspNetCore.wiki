@@ -47,13 +47,20 @@ Company1 and Company2 in this hierarchical setup are completely separate, but wi
 When building a multi-tenant application its useful to define a user to manage the users within a tenant. This type of user is referred to as a _tenant admin_ user. The AuthP library has two features to make this work:
 
 - If a tenant admin user [Lists the AuthP's users](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-admin-service#list-authps-users), then they will only see users with have a matching DataKey of the tenant admin. This also work with hierarchical Multi-Tenant as it knows about  the different levels, which means you can have an tenant admin user for "West Coast" and a different admin user for "East Coast" etc. 
-- When defining your AuthP's Permissions you can then as ["advanced permissions"](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#filtering-out-advanced-permissions). This allows you [filter out advanced permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-admin-service#list-the-permissions-in-your-application) when a tenant admin accesses the permissions. 
+- In multi-tenant applications the Role's `RoleType` comes into action.
+   - Roles with a `RoleType` of `HiddenFromTenant` contain [advanced permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#advanced-permissions) and mustn't be used in a tenant user, so they aren't visible to an tenant user.
+   - Roles with a `RoleType` of `TenantAutoAdd` can be linked to a Tenant (zero to many), which cause that Role to automatically added to every user in that tenant.
+   - Roles with a `RoleType` of `TenantAdminAdd` can be linked to a Tenant (zero to many), which allows the tenant admin user to assign that Role to a user in their tenant.
+
+These Role Types are designed to allow to have different versions of your application, e.g. Free, Pro, Enterprise, by adding `TenantAutoAdd` and/or  `TenantAdminAdd` type Roles to Tenant to give them extra features. Read the Part 3 article in the series "Building ASP.NET Core and EF Core multi-tenant apps" for more on versioning your multi-tenant application.
 
 ## Understanding AuthP's `Tenant` class does
 
 The [`Tenant` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/DataLayer/Classes/Tenant.cs) contains information that defines the multi-tenant data. To create a new `Tenant` you have to provide a unique name e.g., "Company XYZ", and once created the method `GetTenantDataKey()` will return a unique string, known as the `DataKey`. This `DataKey` is what defines the unique 'slice' of your applications data.
 
 Once an AuthP user has a `Tenant` class linked to it, then the AuthP's will automatically add a DataKey claim to the ASP.NET Core user. This allows you to send the DataKey claim value to your application's DbContext via the AuthP `IGetDataKeyFromUser` service (see [`GetDataKeyFromUser` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs)) to filter your various entity classes using EF Core's [Global Query Filters](https://docs.microsoft.com/en-us/ef/core/querying/filters). How you do that is explained in the [[creating a multi-tenant app]] documentation.
+
+The `Tenant` class also has a many-to-many link called `TenantRoles` to AuthP's Roles. This allows tenant 
 
 _NOTE: If user hasn't got a `Tenant` class linked to it, then that user can't access any of the multi-tenant data._
 
