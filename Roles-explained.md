@@ -33,7 +33,9 @@ NOTES:
 | TenantAutoAdd | Visible  | Assigned always | Role can be linked to Tenants, and every user in the tenant will automatically gain that Role
 | TenantAdminAdd | Visible  | Assignable | Role can be linked to Tenants, and can be added to a tenant user by an admin user |
 
-A Role's `RoleType` is manually set, but if the permissions in a Roel contain any [advanced permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#advanced-permissions) the `RoleType` will be forced to `HiddenFromTenant`.
+A Role's `RoleType` is manually set, but if the permissions in a Role contain any [advanced permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#advanced-permissions) the `RoleType` will be forced to `HiddenFromTenant`.
+
+The Roles with the `RoleType` of `TenantAutoAdd` and `TenantAdminAdd` are referred to a _tenant roles_, because they are only used in multi-tenant application. These tenant roles are linked to AuthP's `Tenant` class via a many-to-many relationship. 
 
 ## Additional resources
 
