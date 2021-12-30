@@ -12,6 +12,7 @@ Some years ago I designed a large application using this Roles/Permissions appro
 - **Feature groups grow over time**: This means we need a way to add new feature easily
 - **Don't delete Obsolete feature parts**: If a feature part is obsolete, then don't delete it as its number could be reused, which could cause problems.
 - **Adding extra info helps your admin staff**: Just a name, like `SalesRead` can be ambiguous, so more data is needed.
+- **Advance Permissions**: Permissions protecting features that multi-tenant user shouldn't have access to should be defined as an [Advance Permissions]().
 - **You need a SuperAdmin override**: When you are setting up a new application you need an SuperAdmin override to access anything so that they can set up normal admin users.
 
 The next section describes the various approaches used in the AuthP library that come from the above observations. 
@@ -120,20 +121,15 @@ HiddenPermission = 2_000,
 
 _NOTE: You can use hidden Permission members in unit tests, including in the bulk loading of Roles, but you can't add a hidden Permission member to an existing application using the normal AuthP admin tools._
 
-### Filtering out advanced Permissions
+### Advanced Permissions
 
-For multi-tenant systems you might want an admin role to just manage the users in the specific tenant. AuthP's admin code can users by their DataKey, but you might want to remove some Permission members from a tenant-level admin person. By adding `AutoGenerateFilter = true` to the `Display` attribute that Permission member the permission display won't show that member.
+Advanced Permissions are permissions where the `[Display]` attribute contains `AutoGenerateFilter = true` and are used in multi-tenant systems to define a permission should NOT be available to a multi-tenant user. For instance, the ability to create, update or delete a Role would all be an advanced Permission, as tenant users aren't allowed to change Roles as Roles are used across all the tenants.
 
-The code below allows a tenant-level admin user to only see the `TenantList` Permission, but not the `TenantCreate` or `TenantUpdate` Permissions.
+When an admin user (or bulk load) creates or changes a Role it will set the Role's `RoleType` to `HiddenFromTenant` if any of the permission in that role is an advanced Permission. _NOTE: The admin user can manually set the Role's `RoleType` to `HiddenFromTenant` too._
+
+The code below shows a permission with the `AutoGenerateFilter = true` set in the `[Display]` attribute.
 
 ```c#
-//42_000 - tenant admin
-[Display(GroupName = "TenantAdmin", Name = "Read Tenants", 
-    Description = "Can list Tenants")]
-TenantList = 42_000,
-[Display(GroupName = "TenantAdmin", Name = "Create new Tenant", 
-    Description = "Can create new Tenants", AutoGenerateFilter = true)]
-TenantCreate = 42_001,
 [Display(GroupName = "TenantAdmin", Name = "Alter existing Tenants", 
     Description = "Can update or move a Tenant", AutoGenerateFilter = true)]
 TenantUpdate = 42_001,
