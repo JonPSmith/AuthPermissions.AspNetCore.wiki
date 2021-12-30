@@ -16,6 +16,25 @@ The AuthP's library keeps the Roles concept for users, but provides a lower-leve
 
 The end result is you have a cleaner implementation of the Roles concept, and a more manageable pages/WebAPI scheme.
 
+## Different types of Roles for multi-tenant applications
+
+If you are using AuthP's [multi-tenant features](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained), then there are different Role types. Here is a list of the types and what they do:
+
+NOTES: 
+ - _app-users_ means users not linked to a tenant 
+ - _tenant-users_ means users linked to a tenant.
+ - _Assignable_ means the Role can be added to user type
+ - _Visible_ means the admin user can see it but it not suitable for app-users
+
+| Role Type | app-users | tenant-users | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| Normal | Assignable | Assignable | Normal Roles used by anyone |
+| HiddenFromTenant | Assignable | NOT visible | Role contains [advanced permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#advanced-permissions) and aren't seen / assignable to tenant users |
+| TenantAutoAdd | Visible  | Assigned always | Role can be linked to Tenants, and every user in the tenant will automatically gain that Role
+| TenantAdminAdd | Visible  | Assignable | Role can be linked to Tenants, and can be added to a tenant user by an admin user |
+
+A Role's `RoleType` is manually set, but if the permissions in a Roel contain any [advanced permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#advanced-permissions) the `RoleType` will be forced to `HiddenFromTenant`.
+
 ## Additional resources
 
 - [Article covering Roles feature](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
