@@ -12,7 +12,7 @@ Some years ago I designed a large application using this Roles/Permissions appro
 - **Feature groups grow over time**: This means we need a way to add new feature easily
 - **Don't delete Obsolete feature parts**: If a feature part is obsolete, then don't delete it as its number could be reused, which could cause problems.
 - **Adding extra info helps your admin staff**: Just a name, like `SalesRead` can be ambiguous, so more data is needed.
-- **Advance Permissions**: Permissions protecting features that multi-tenant user shouldn't have access to should be defined as an [Advance Permissions]().
+- **Advance Permissions**: Permissions protecting features that multi-tenant user shouldn't have access to should be defined as an [Advance Permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#advanced-permissions).
 - **You need a SuperAdmin override**: When you are setting up a new application you need an SuperAdmin override to access anything so that they can set up normal admin users.
 
 The next section describes the various approaches used in the AuthP library that come from the above observations. 
