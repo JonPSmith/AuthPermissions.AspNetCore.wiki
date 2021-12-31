@@ -3,12 +3,15 @@ Like all ASP.NET Core libraries the AuthP library has to be registered as a serv
 Here is a simple example of what registering the AuthP library would look like, but there are lots of different extension methods and configurations.
 
 ```c#
-services.RegisterAuthPermissions<Example4Permissions>()
-    .IndividualAccountsAuthentication()
+services.RegisterAuthPermissions<YourPermissions>(options =>
+    {
+        options.PathToFolderToLock = _env.WebRootPath;
+    })
     .UsingEfCoreSqlServer(Configuration.GetConnectionString("DefaultConnection")) 
+    .IndividualAccountsAuthentication()
     .RegisterAuthenticationProviderReader<SyncIndividualAccountUsers>()
     .IndividualAccountsAddSuperUser()
-    .SetupAspNetCorePart();
+    .SetupAspNetCoreAndDatabase();
 ```
 
 ## A list of the AuthP's extensions and what you can use
@@ -23,7 +26,7 @@ The AuthP library has lots of options and the table below shows the various grou
 | Bulk Load | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
 | User Admin | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
 | SuperUser | `AddSuperUserToIndividualAccounts` | Optional |
-| Finalize | `SetupAspNetCorePart`<br>`SetupAspNetCoreAndDatabase`<br>`SetupForUnitTestingAsync` |  One required, last |
+| Finalize | `SetupAspNetCoreAndDatabase`<br>`SetupAspNetCorePart`<br>`SetupForUnitTestingAsync` |  One required, last |
 
 The following sections explains each Group in more detail.
 
