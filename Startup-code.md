@@ -148,15 +148,15 @@ _NOTE: There is a small security issue in that if someone changes the SuperUser 
 
 The final extension method in the AuthP setup register all the services and, optionally, run some migration/seeding on startup of the ASP.NET Core. There are three options to chose from:
 
-### 1. `SetupAspNetCorePart` extension method
-
-This assumes that the AuthP's database has already been created/migrated. This means it will work for ASP.NET Core deployments that runs multiple instances of the application (known as _scale out_ in Azure).
-
-### 2. `SetupAspNetCoreAndDatabase` extension method
+### 1. `SetupAspNetCoreAndDatabase` extension method
 
 This method will apply a migration to the AuthP database on startup, and then seeds the AuthP database with any Bulk Load. To handle the situation where your application is running multiple instances it makes sure any migrations etc. are run inside a lock on a global resource, such as a database. That way it can ensure that the various accesses to the database aren't run at the same time. 
 
 The `SetupAspNetCoreAndDatabase` has a number of parts to it and it has its own [[SetupAspNetCoreAndDatabase]] page. Please go to that page for more details on how to use the `SetupAspNetCoreAndDatabase` extension method.
+
+### 2. `SetupAspNetCorePart` extension method
+
+This assumes that any databases has already been created/migrated, especially the AuthP's DbContext. Note: this approach doesn't support [Bulk loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin).
 
 ### 3. `SetupForUnitTestingAsync` extension method
 
