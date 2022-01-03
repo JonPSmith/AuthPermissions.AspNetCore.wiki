@@ -37,6 +37,15 @@ A Role's `RoleType` is manually set, but if the permissions in a Role contain an
 
 The Roles with the `RoleType` of `TenantAutoAdd` and `TenantAdminAdd` are referred to a _tenant roles_, because they are only used in multi-tenant application. These tenant roles are linked to AuthP's `Tenant` class via a many-to-many relationship. 
 
+### Why would I use these different Roles?
+
+The different types of Roles allows you to use two features in an multi-tenant application:
+
+- Because the Roles containing advanced permissions (that is permissions that control features that only your admin staff should be allowed to use) are hidden from tenant users, you can allow a [tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#the-concept-of-an-tenant-admin-user) to manage what their tenant users are allowed to access.
+- The Roles with a `RoleType` of`TenantAutoAdd` and `TenantAdminAdd` can allow you to have extra Roles added to a tenant. This means you can offer different versions of your application, e.g. Free, Pro, Enterprise, with different prices for each. 
+
+_NOTE: See articles Part 2 and 3 in the "Building ASP.NET Core and EF Core multi-tenant apps" series, which explains the extra tenant user extra features such as inviting a user to join their tenant, and setting up a new tenant using versioning._
+
 ## Additional resources
 
 - [Article covering Roles feature](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
