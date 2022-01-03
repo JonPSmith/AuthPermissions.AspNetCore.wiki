@@ -1,10 +1,6 @@
 ### Welcome to the AuthPermissions.AspNetCore (referred to as AuthP) library documentation.
 
----
-
-**IMPORTANT: Version 2 of the AuthP library is out, but I haven't updated the docs yet. Please look at the [Migrate Version 1 to Version 2 document](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/UpdateToVersion2.md) to see the changes.**
-
----
+_NOTE: The documentation has been updated to Version 2 of the AuthP library._
 
 If you are new to the AuthP then make sure to have had a look at the [Readme file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/README.md) which gives an overview of what the library, and the [Roadmap discussions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/discussions/2) for future plans and limitations.
 
@@ -44,6 +40,8 @@ _NOTE: When running this example and you want to login you must run one of the a
 This is a ASP.NET Core MVC application using the Individual Accounts authentication provider with Cookie authentication. Look at this example for:
 
 - How to use AuthP to create a single-level multi-tenant system.
+- How to use [tenant Roles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications) to offer different versions of your application, e.g. Free, Pro, Enterprise, to offer to your users.
+- Ways to move the administrator of the users in an tenant to a local [tenant admin user](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#the-concept-of-an-tenant-admin-user).
 - Demo of changing the look and feel of an app when a tenant logs in.
 
 ### Example4 - Hierarchical multi-tenant application
