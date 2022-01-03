@@ -12,7 +12,6 @@
 * [[Multi tenant explained]]
 * [[JWT Token refresh explained]]
 * [[How AuthP handles errors]]
-* [[Version 1 Limitations]]
 
 #### Setup
 * [[Setup Permissions]]
