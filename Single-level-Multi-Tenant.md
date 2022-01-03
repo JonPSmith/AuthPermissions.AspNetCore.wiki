@@ -18,9 +18,19 @@ var status = await _authTenantAdmin.AddSingleTenantAsync(input.TenantName);
 
 A successful call to the `AddSingleTenantAsync` method will also call the `CreateNewTenantAsync` method in the your implementation of the `ITenantChangeService` interface (see [Example3' `ITenantChangeService` implementation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs)). This allows your own application data to create a local tenant entity with the tenant name, which can be useful if you want to show the tenant name in your app.
 
+If you want to use tenant Roles (see [this section in the docs](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications) which explains tenant Roles), then you have to provide the extra parameter `tenantRoleNames` to the `AddSingleTenantAsync` method, e.g.
+
+```c#
+var status = await _authTenantAdmin.AddSingleTenantAsync(input.TenantName, input.TenantRolesName);
+```
+
+To make this work you need to use the tenant Admin method called `GetRoleNamesForTenantsAsync`, which provide the tenant Roles. 
+
+You can see this in [Example3's TenantController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/TenantController.cs) with action method called `Create`.
+
 ### Adding / changing a Tenant to an AuthP user
 
-AuthP'  [`IAuthUsersAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/IAuthUsersAdminService.cs) contains code to edit an AuthP user, which includes adding / changing / removing a tenant to a user. The screenshot below come from Example3' [`AuthUsersController`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) and shows a dropdown box for selecting the AuthP tenant for a user.
+AuthP's [`IAuthUsersAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/IAuthUsersAdminService.cs) contains code to edit an AuthP user, which includes adding / changing / removing a tenant to a user. The screenshot below come from Example3' [`AuthUsersController`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) and shows a dropdown box for selecting the AuthP tenant for a user.
 
 ![AddChangeUsersTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/AddChangeUsersTenant.png)
 
@@ -34,11 +44,19 @@ There are three method for obtaining AuthP Tenants data:
 - `GetTenantViaIdAsync(int tenantId)`, which returns an `IStatusGeneric<Tenant>` result. If the status is valid, then it returns the `Tenant` with the given `tenantId`. This is useful for getting information to show prior to an update or delete.
 - The `IAuthUsersAdminService` service has a `GetAllTenantNamesAsync()` method which returns a `List<string>` result. This is useful for create dropdown lists as shown in the screenshot above.
 
-### Updating the Tenant name
+### Updating the Tenant
 
-If you need to change the name of the tenant, then you can use the tenant admin `UpdateTenantNameAsync(int tenantId, string newTenantName)` method. This returns a status.
+There are two parts of a tenant that you can change:
 
-A successful call to the `UpdateTenantNameAsync` method will also call the `HandleUpdateNameAsync` method in the your implementation of the `ITenantChangeService` interface (see [Example3' `ITenantChangeService` implementation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs)). This allows your own application data to update any a local tenant entity with the tenant name change. 
+#### Change the name of the tenant
+
+For this you use the `UpdateTenantNameAsync(int tenantId, string newTenantName)` method, which returns a status. Calling the `UpdateTenantNameAsync` method will also call the `HandleUpdateNameAsync` method in the your implementation of the `ITenantChangeService` interface (see [Example3' `ITenantChangeService` implementation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs)). This allows your own application data to update any a local tenant entity with the tenant name change. 
+
+#### Changing the tenant Roles in the tenant, 
+
+For this you use the `UpdateTenantRolesAsync(int tenantId, List<string> newTenantRoleNames)` method, which also returns a status, but it doesn't call your `ITenantChangeService`, as the change is only in the AuthP's database.
+
+If you are using the `UpdateTenantRolesAsync` you will find the tenant admin method called `GetRoleNamesForTenantsAsync`, as this will provide you with the tenant Roles that can be added to a tenant.
 
 ### Deleting a tenant
 
