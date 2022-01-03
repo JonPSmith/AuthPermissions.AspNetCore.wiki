@@ -39,6 +39,20 @@ Sometime you to need to find a user via a string, say for showing data about a s
 
 Both methods return a `Task<IStatusGeneric<AuthUser>>` result. If there are no errors (such as can't find the user), then you get the `AuthUser` with its `UserRoles` and `UserTenant`. 
 
+## Updating a AuthUser
+
+While you can't create a AuthUser directly (see next section why that is) you can update an existing user. You do this using the AuthUser admin method called `UpdateUserAsync`. This method has parameter for UserId to find the user to change, plus multiple parameters to update the user's Email, Name, Role, and Tenant (Tenant is optional). You can see an example of using this method in [Example's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs). The screenshot below shows this in action.
+
+![Update AuthUser](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/AddChangeUsersTenant.png)
+
+_NOTE: To provide the list of Roles that a AuthUser can have you should call the `GetRoleNamesForUsersAsync` method which returns a list of the RoleNames that can be applied to an AuthUser. If your application uses AuthP's multi-tenant feature you must provide the logged in user's userId to the `GetRoleNamesForUsersAsync` method call, because the Roles a user can have can depend on the [tenant Roles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications)._
+
+#### In multi-tenant applications which use the [tenant admin concept](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#the-concept-of-an-tenant-admin-user)
+
+If you use the tenant admin concept in your multi-tenant application then the main job the tenant admin user can do is edit the AuthUser's Roles (and nothing else). This allows the tenant admin to change what features a user in their tenant can access. Because of the various [changes to the Roles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications) added by version 2 of this library this is now a safe feature to give to a tenant admin user (by 'safe' I mean only Roles that are suitable for user in their tenant are available to them).
+
+_NOTE: See articles Part 2 and 3 in the "Building ASP.NET Core and EF Core multi-tenant apps" series, which provide various tenant user extra features such as inviting a user to join their tenant, and setting up a new tenant for a new user._  
+
 ## Synchronizing the AuthUsers
 
 In the [AuthUser explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-explained#keeping-the-authps-authusers-in-sync-with-the-authentication-providers-users) section authentication provider's users are the master list of users. This means AuthP' user admin doesn't have a 'create a new AuthUser' method, but a "sync user" feature.
