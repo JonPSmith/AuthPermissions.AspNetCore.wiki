@@ -1,36 +1,67 @@
 The AuthP library contains a [`IAuthRolesAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/IAuthRolesAdminService.cs) service that contains various admin features for managing AuthP's Roles. This page describes these admin features and give you some examples of how they might be used in an application.
 
-_NOTE: the code for the`AuthRolesAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) and has plenty of comments._ 
+_NOTE: the code for the `AuthRolesAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) and has plenty of comments._ 
 
-There are two example implementations of the Roles admin:
+How Roles are used depends on whether your application is using AuthP's [multi-tenant feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained). Multi-tenant applications uses the Role's `RoleType` parameter to provide - see [this section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications) of the [[Roles Explained]] document which explains the different type of Roles.
 
-1. Example1's [Pages/AuthRoles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles) Razor Pages. _NOTE: You do not need to log in to access the admin services._
-2. Example4's [RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) and its views. _NOTE: You must log in as 'AppAdmin@g1.com' or 'Super@g1.com' to access all the admin features._
+NOTE: A multi-tenant application doesn't have to use multi-tenant Roles feature. In the AuthP repo there are two examples of multi-tenant applications: Example3 (single-level multi-tenant) and Example4 (hierarchical multi-tenant). Only Example uses the full suite of the multi-tenant Roles feature. 
 
-See [this section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Two-admin-examples#the-differences-between-the-two-examples) to see the differences the two examples.
+There are two example implementations of the Roles admin. The first isn't a multi-tenant application, while the second is using AuthP's multi-tenant feature:
+
+1. Example1's [Pages/AuthRoles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles) Razor Pages, which isn't a multi-tenant application. _NOTE: You do not need to log in to access the admin services._
+2. Example3's [RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) and its views, which is a multi-tenant application. _NOTE: You must log in as 'AppAdmin@g1.com' to access all the admin features, and as 'admin@4uInc.com' to see what an tenant admin can do._
+
+All the methods come from an instance of the [`IAuthRolesAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/IAuthRolesAdminService.cs) provided by DI.
 
 ## Get a list of the roles
 
-The `QueryRoleToPermissions` returns an `IQueryable<RoleWithPermissionNamesDto>`, which you can use for showing the Roles, with the names of the Permission in that Role. Because is an `IQueryable` you can filter, page, etc. if you need to. 
+The `QueryRoleToPermissions` method returns an `IQueryable<RoleWithPermissionNamesDto>`, which you can use for showing the Roles, with the names of the Permission in that Role. Because is an `IQueryable` you can filter, page, etc. if you need to.
 
-The method is good for putting up 'Role Admin' page in your application. The `Index` method / View in the [Example4's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs). This lists all the roles, but also provides create, update and delete control over these roles - see the screenshot below from Example4's `Roles\Index` page (Example1's version is the same).
+### Not using multi-tenant Roles feature. 
 
-![List Roles with admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListRoles.png)
+If your application isn't a multi-tenant application, or you don't want to use the  you can call the `QueryRoleToPermissions` method without a parameter - see this example from Example1's [ListRoles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles/ListRoles.cshtml.cs) Page.
+
+```c#
+AuthRolesList = await
+    _authRolesAdmin.QueryRoleToPermissions().ToListAsync();
+```
+
+And the output would look like this (Note the black "Permission1 , Permission2" is a tool tip shown by hovering / clicking the '#Permissions' column for a Role you want to see.
+
+![List Roles with admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/LisrRoleSimple.png)
+
+### Using multi-tenant Roles feature. 
+
+If you want to display in any multi-tenant application you MUST provide the UserId of the logged in user. That's because the Roles can differ between tenants. The `QueryRoleToPermissions` uses the UserId to work out a) if the user is an app user (no tenant), in which case you can see all the Roles, or b) if the user is a tenant user it will only show the Roles available in the user's tenant. The code below was taken from [Example3's RolesController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/RolesController.cs) and it provides the UserId of the logged in user.
+
+```c#
+var userId = User.GetUserIdFromUser();
+var permissionDisplay = await
+    _authRolesAdmin.QueryRoleToPermissions(userId)
+        .OrderBy(x => x.RoleType)  
+        .ToListAsync();
+```
+
+The the screenshot below is from Example3's `Roles\Index` page. The big change is the addition of a RoleType column to the display 
+
+![List Roles with admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListRolesMultiTenant.png)
 
 Things to point out in this screenshot:
 
-- There is a 'Create new Role` button top left.
-- There are a 'Edit' and 'Delete' link on  the right of each Role.
+- If you are the app admin a Create new Role` button is shown (tenant admin user's aren't allowed to create a Role.
+- There are a 'Edit' and 'Delete' link on  the right of each Role if you are the app admin. Again tenant admin user's aren't allowed to Edit or Delete Roles.
 - If you hover / click the '#Permissions' column for a Role it will show you a tool tip with a list of the Permissions in the Role.
 
 ## Add/Update a Role
 
-Add and update are very similar so they are described together. The two methods are
+Add and update are very similar so they are described together. The two methods are:
 
 - `UpdateRoleToPermissionsAsync(string roleName, 
        IEnumerable<string> permissionNames, string description = null)`
 - `CreateRoleToPermissionsAsync(string roleName, 
        IEnumerable<string> permissionNames, string description = null)`
+
+_NOTE: Tenant admin user aren't allowed to create or update a Role._
 
 The screenshot below is an example taken from Example4's `Roles\Edit` page (Example1's version is the same).
 
@@ -39,6 +70,7 @@ The screenshot below is an example taken from Example4's `Roles\Edit` page (Exam
 Things to point out in this screenshot:
 
 - You can edit the Role's Description.
+- If your application is using the multi-tenant `RoleType` feature then a RoleType dropdown will be shown on an create or update.
 - You add/remove the Permissions in the Role by toggling the Select / Selected by clicking on the button to the right of the Permission information.
 - The "Add Role" works the same way as the Edit, but you need to provide a RoleName and call the `CreateRoleToPermissionsAsync` method instead of `UpdateRoleToPermissionsAsync`
 
@@ -68,10 +100,10 @@ Sometimes it useful to list the Permissions in your application, and the `GetPer
 
 The screenshot below is an example taken from Example4's `Roles\ListPermissions` page.
 
-![Role Delete](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListPermissions.png)
+![List Permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListPermissions.png)
 
 # Additional resources
 
 - [[Permissions explained]]
 - [[Setup Permissions]]
-- [[Bulk Load admin service]]
+- [[Bulk Load admin]]
