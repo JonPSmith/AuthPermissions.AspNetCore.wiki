@@ -98,8 +98,10 @@ Within the AuthP the built-in services the `OrderNum` is as follows
 
 - `StartupServiceMigrateAnyDbContext<TContext>` has an `OrderNum` of -10, so should run first. _NOTE: there may be multiple services using the startup service, but they shouldn't interfere with each other._
 - `StartupServiceMigrateAuthPDatabase` has an `OrderNum` of -5. This runs after any other migration, but before any bulk load startup services.
-- `StartupServiceIndividualAccountsAddSuperUser<TIdentityUser>` has an `OrderNum` of -1.  This must be after migrations, but after adding demo users.
+- `StartupServiceIndividualAccountsAddSuperUser<TIdentityUser>` has an `OrderNum` of -1.  This must be after migrations, and after the adding demo users startup service
 - `StartupServiceBulkLoadAuthPInfo` has an `OrderNum` of 0, so it runs after the `StartupServiceMigrateAuthPDatabase` startup service.
+
+_NOTE: I have left out some of the startup services that are used to set up demo data, such as `StartupServicesIndividualAccountsAddDemoUsers` from this list._
 
 So, if you are using the generic `StartupServiceMigrateAnyDbContext<TContext>` to migrate your database (which has an `OrderNum` of -10), then your seed database startup service can have a `OrderNum` of 0 (default value) and will be run after the migration.
 
