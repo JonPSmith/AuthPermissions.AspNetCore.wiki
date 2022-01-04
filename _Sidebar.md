@@ -1,4 +1,8 @@
 #### Articles / Videos
+
+* Multi-tenant series:
+   * [DataKey and the database](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part1-the-database/)
+   * three more to come
 * [Article: Roles/Permissions](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
 * [Video: JWT Token refresh](https://www.youtube.com/watch?v=DtfNUHgwKyU)
 * [Video: Multi-tenant apps](https://www.youtube.com/watch?v=-3hPnGFhY7E)
