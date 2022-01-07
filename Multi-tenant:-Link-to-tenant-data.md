@@ -15,7 +15,7 @@ To use the link to tenant data feature you need to:
 
 _NOTE: Example3 uses the link to tenant data feature and provides an excellent example of how you might add this feature to your own application._
 
-## Turn on the feature
+## Turn on the feature during registration 
 
 You must set the `AuthPermissionOptions`'s `LinkToTenantType` property to `LinkToTenantTypes.OnlyAppUsers`. This turns on the feature.
 
@@ -28,6 +28,21 @@ services.RegisterAuthPermissions<Example3Permissions>(options =>
         options.PathToFolderToLock = _env.WebRootPath;
     })
     // ... other registration code left out
+```
+
+You also have to add a section called "AccessTenantData" in your appsetting.json file (or Azure override of the settings). This must contain a named value called "EncryptionKey", which will be used when encrypting the the data inside the linking data cookie. _NOTE: There is another named value called "NumHoursBeforeCookieTimesOut" that can be set too - if not set the default is 10 hours.
+
+```json
+"AccessTenantData": {
+  "EncryptionKey": "your-Encryption-key-at-least 16 characters"
+},
+```
+
+You then have to configure that section into the `AccessTenantDataOptions` class. The code below will achieve that.  
+
+```c#
+services.Configure<AccessTenantDataOptions>(
+   _configuration.GetSection(AccessTenantDataOptions.AppSettingsSection));
 ```
 
 ## Add `ILinkToTenantDataService` to your admin feature 
