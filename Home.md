@@ -42,6 +42,7 @@ This is a ASP.NET Core MVC application using the Individual Accounts authenticat
 - How to use AuthP to create a single-level multi-tenant system.
 - How to use [tenant Roles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications) to offer different versions of your application, e.g. Free, Pro, Enterprise, to offer to your users.
 - Ways to move the administrator of the users in an tenant to a local [tenant admin user](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#the-concept-of-an-tenant-admin-user).
+- Providing customer support users to link to a tenant's data to diagnose tenant user's problems. 
 - Demo of changing the look and feel of an app when a tenant logs in.
 
 ### Example4 - Hierarchical multi-tenant application
