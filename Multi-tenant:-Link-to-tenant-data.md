@@ -125,4 +125,12 @@ This figure below shows the customer support user with email "AppSupport@g1.com`
 
 ![ListTenantsCustomerSupportAccessData](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/AccessingTenantData.png)
 
-## 3. Set up a AuthP customer support user 
+## 3. Set up a AuthP user to access a tenant's data
+
+Any app-level (i.e. user not linked to a tenant) can use the link to tenant data as long as they have the correct Roles / Permissions to start and stop methods in the `ILinkToTenantDataService` service. Having said that its useful for the user linking to the tenant's data also has the Roles / Permissions that the tenant users have, so that the user can use the tenant's features, otherwise linking to the data isn't very useful. 
+
+If you have a small team, you might add access to the tenant features to the _App Admin_ users. In larger applications, where you need dedicated customer support team you could set up a _customer support_ user which access to _some_ of the AuthP admin services, but maybe not admin features that could break things, plus the tenant features. 
+
+For instance in the Example3 application I created 
+
+- A Role called "App Support", with Permissions that are read-only views or Roles, Tenants and Users, plus the permission to satrt / stop linking to a tenant's data.
