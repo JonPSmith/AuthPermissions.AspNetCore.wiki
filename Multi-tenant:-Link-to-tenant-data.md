@@ -1,16 +1,16 @@
-Version 2.2.0 and above contain a feature called _link to tenant data_ that allows a user to obtain the `DataKey` of a tenant and make that `DataKey` adds or replaces the user's `DataKey` while the user is _linked_. A linked user can now access the other tenant's data. 
+Version 2.2.0 and above of the AuthP library contain a feature called _link to tenant data_ that allows a suitably approved user to obtain the `DataKey` of a tenant and make that `DataKey` adds or replaces the user's `DataKey` while the user is _linked_. A linked user can now access the other tenant's data. 
 
 The main use of this feature is to allow an _app user_ (see [definition of an app user](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications) in the NOTE) to get access to tenant's data. Typically a _customer support_ user would use this feature to help tenant users who have problems, where seeing the data and features in the same way as the tenant user.
 
-_NOTE: There is also second usage in hierarchical multi-tenant applications where users at a higher level can link to the data in one of the layer below them. But at this time I am not going to describe this use jet. 
+_NOTE: There is also second usage in hierarchical multi-tenant applications where users at a higher level can link to the data in one of the layer below them. But at this time I am not going to describe this use at the moment._
 
 To use the link to tenant data feature you need to:
 
 1. Turn on the feature during the registration of the AuthP library.
 2. Add features to your application:
-   - Code to start linking to a tenant's data
-   - Code to stop linking to a tenant's data
-   - Code to tell the user is linked to a tenant
+   1. Code to start linking to a tenant's data
+   2. Code to stop linking to a tenant's data
+   3. Code to tell the user is linked to a tenant
 3. Set up a AuthP _customer support_ user. 
 
 _NOTE: Example3 uses the link to tenant data feature and provides an excellent example of how you might add this feature to your own application._
@@ -39,7 +39,7 @@ services.RegisterAuthPermissions<Example3Permissions>(options =>
 
 ## 2. Add Link to tenant data feature to your application
 
-### Start linking to a tenant's data
+### 2i. Start linking to a tenant's data
 
 You need to add commands to turn on the data linking, with the tenantId of the tenant you want to link to, and another to turn off the linking when the user has finished, or they log out.
 
@@ -64,7 +64,7 @@ public async Task<IActionResult> StartAccess([FromServices] ILinkToTenantDataSer
 ```
 
 
-### Stop linking to a tenant's data
+### 2ii. Stop linking to a tenant's data
 
 You also need a way to stop linking to a tenant's data. The [`ILinkToTenantDataService`'s](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/AccessTenantData/ILinkToTenantDataService.cs) method for that is called `StopLinkingToTenant`. The action code below shows what this would look like.
 
@@ -82,7 +82,7 @@ public IActionResult StopAccess([FromServices] ILinkToTenantDataService service,
 
 _NOTE: the `gotoHome` is used when someone logs out - see the next section.
 
-### Code to tell the user is linked to a tenant
+### 2iii. Code to tell the user is linked to a tenant
 
 The user needs to know that they are linked to a tenant's data, especially if their Roles allow them to create, update or delete data in that tenant (see next section on this). There is a method called `GetNameOfLinkedTenant`, which returns the name of the tenant the user is linked to, or null if the user isn't linked to the tenant's data. You can use this to tell the user if they are linked.
 
@@ -131,6 +131,12 @@ Any app-level (i.e. user not linked to a tenant) can use the link to tenant data
 
 If you have a small team, you might add access to the tenant features to the _App Admin_ users. In larger applications, where you need dedicated customer support team you could set up a _customer support_ user which access to _some_ of the AuthP admin services, but maybe not admin features that could break things, plus the tenant features. 
 
-For instance in the Example3 application I created 
+For instance in the Example3 application I created a user called "AppSupport@g1.com" which had the following Roles / Permission 
 
-- A Role called "App Support", with Permissions that are read-only views or Roles, Tenants and Users, plus the permission to satrt / stop linking to a tenant's data.
+- A Role called "App Support", with Permissions that are read-only views or Roles, Tenants and Users, plus the Permission to start / stop linking to a tenant's data.
+- Added the "Tenant User" Role, which allows the user to use the features that the tenant user's have. This means the "AppSupport@g1.com" user can access all the features that a tenant user would use.
+
+# Additional resources
+
+- [[Multi tenant explained]]
+- [[Roles explained]] 
