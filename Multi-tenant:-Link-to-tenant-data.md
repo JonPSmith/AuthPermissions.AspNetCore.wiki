@@ -80,7 +80,7 @@ public IActionResult StopAccess([FromServices] ILinkToTenantDataService service,
 }
 ```
 
-_NOTE: the `gotoHome` is used when someone logs out - see the next section.
+_NOTE: the `gotoHome` is used when someone logs out - see the next section._
 
 ### 2iii. Code to tell the user is linked to a tenant
 
@@ -121,7 +121,7 @@ NOTE: For this to work you need to add the code `@inject ILinkToTenantDataServic
 Note the code that detects that a) the user is linking to a tenant's data AND b) that user has logged out. In that case it calls the StopAccess action with `gotoHome` set to `true`. This will stop the linking on log out. 
 
 
-This figure below shows the customer support user with email "AppSupport@g1.com` logged in and is linked to the 4U Inc. tenant data.
+This figure below shows the customer support user with email "AppSupport@g1.com` logged in and is linked to the 4U Inc. tenant data. Note the "be careful..." banner and the "Stop Linking" button.
 
 ![ListTenantsCustomerSupportAccessData](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/AccessingTenantData.png)
 
