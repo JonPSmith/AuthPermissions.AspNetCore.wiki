@@ -2,6 +2,7 @@
 
 * Multi-tenant articles:
    * [Setting up the database](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part1-the-database/)
+   * [Admin: adding users and tenants](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part2-administration/)
    * three more to come
 * [Article: Roles/Permissions](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
 * [Video: JWT Token refresh](https://www.youtube.com/watch?v=DtfNUHgwKyU)
