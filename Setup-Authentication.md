@@ -18,7 +18,7 @@ There are up to three parts to linking to an authentication provider as shown be
 2. OPTIONAL: A way to sync AuthP's list of users against the authentication provider's list of users. This is explained in [AuthUser admin service > Synchronizing the AuthUsers](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-admin-service#synchronizing-the-authusers).
 3. OPTIONAL: Service that implements the `IFindUserInfoService` interface - only used for Individual User Accounts when you are using [Bulk Loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin). 
 
-## Individual User Accounts authentication provider
+## Individual Users Account authentication provider
 
 ### 1. Registering the Individual User Accounts authentication provider
 
