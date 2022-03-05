@@ -23,6 +23,7 @@ The AuthP library has lots of options and the table below shows the various grou
 | Configure | `RegisterAuthPermissions<TEnum>` | Required, first |
 | Authentication | `IndividualAccountsAuthentication`<br>`AzureAdAuthentication`<br>`ManualSetupOfAuthentication` | Required, second |
 | Database | `UsingEfCoreSqlServer`<br>`UsingInMemoryDatabase` | One required |
+| Extra features | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent` | Optional |
 | Bulk Load | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
 | User Admin | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
 | SuperUser | `AddSuperUserToIndividualAccounts` | Optional |
@@ -62,6 +63,34 @@ _NOTE: The AuthP code is designed to be share a database that other parts of the
 This creates a SQLite in-memory database. On startup the database will be created, and when the application closed the database will be disposed.
 
 An in-memory database is there mainly for unit testing your application. The Bulk load methods are also useful for seeding the database at the start of a unit test.
+
+### Extra features
+
+There several options that provide extra features when using the AuthP library
+
+#### 1. `RegisterAddClaimToUser`
+
+You can add extra claim(s) to a user by added the `RegisterAddClaimToUser<TClaimsAdder>` extension method when registering the AuthP library. The `RegisterAddClaimToUser<TClaimsAdder>` method registers your claim builder service, which must implement the [`IClaimsAdder` interface](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/IClaimsAdder.cs), to the .NET DI. Whenever AuthP's `ClaimsCalculator` is called your registered claim builder(s) will be run and any claims will be added to the logged-in user.
+
+_NOTE: See sections 2 and 3 in the article called [Advanced techniques around ASP.NET Core Users and their claims](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/) to explain why and how you might add extra claims to your application._
+
+Here is the registering of two claims in the `Example3` application.
+
+```c#
+services.RegisterAuthPermissions<Example3Permissions>(options =>
+   //... other parts left out
+   .RegisterAddClaimToUser<AddTenantNameClaim>()
+   .RegisterAddClaimToUser<AddRefreshEveryMinuteClaim>()
+   //... etc.
+```
+
+_NOTE: Be aware - if you register your claim builder using the `RegisterAddClaimToUser` method, then you must ensure the service isn't registered to .NET DI in your other code. If you do then you will add two claims with the same name, which can cause problems (and is inefficient too)._
+
+#### 2. `IRegisterStateChangeEvent`
+
+Version 2.3.0 added the ability to register service that can use EF Core's [events](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/events) to detect a change to the AuthP database. This allows to trigger other code on such a change. In Example4 application a "detect change" service called [`RegisterTenantDataKeyChangeService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/RefreshUsersClaims/RegisterTenantDataKeyChangeService.cs) which detect a change to a DataKey. You can read why and how this is useful in [this section](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/#4-refreshing-the-logged-in-users-claims-on-an-event) of the article called "Advanced techniques around ASP.NET Core Users and their claims".
+
+_NOTE: There is no AuthP extension method to register your "detect change" service, so you need to manually register the service to the .NET DI provider._
 
 ### Bulk Load
 
