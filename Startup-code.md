@@ -22,10 +22,10 @@ The AuthP library has lots of options and the table below shows the various grou
 | --- | --- | --- |
 | [Configure](#Configure) | `RegisterAuthPermissions<TEnum>` | Required, first |
 | [Authentication](#Authentication) | `IndividualAccountsAuthentication`<br>`AzureAdAuthentication`<br>`ManualSetupOfAuthentication` | Required, second |
-| [Database])(#Database) | `UsingEfCoreSqlServer`<br>`UsingInMemoryDatabase` | One required |
-| [Extra features](#Extra features) | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent` | Optional |
-| [Bulk Load](#Bulk Load) | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
-| [User Admin](#User Admin) | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
+| [Database](#Database) | `UsingEfCoreSqlServer`<br>`UsingInMemoryDatabase` | One required |
+| [Extra features](#Extra-features) | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent` | Optional |
+| [Bulk Load](#Bulk-Load) | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
+| [User Admin](#User-Admin) | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
 | [SuperUser](#SuperUser) | `AddSuperUserToIndividualAccounts` | Optional |
 | [Finalize](#Finalize) | `SetupAspNetCoreAndDatabase`<br>`SetupAspNetCorePart`<br>`SetupForUnitTestingAsync` |  One required, last |
 
