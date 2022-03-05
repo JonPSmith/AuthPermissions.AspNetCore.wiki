@@ -43,10 +43,16 @@ _NOTE: This method will throw an exception you Permissions the enum has the `: u
 
 ### Authentication 
 
-This tells AuthP what authentication provider(s) you are using. For the Individual User Accounts and Azure Active Directory authentication providers AuthP has built-in versions that adds the AuthP claims to the cookie. For other authentication providers you need to write your own code to add the AuthP claims to the cookie.
+The AuthP library relies on the ASP.NET Core authentication handlers for managing the registration and login of a user. To use an ASP.NET Core authentication handler you need to connect to the authentication handler's login, so that the AuthP can add claims containing the AuthP permissions and if your application is multi-tenant, then it will also provide a DataKey for users linked to a AuthP tenant.
 
-See [[Setup Authentication]] for more information.
+The AuthP library currently has support for:
 
+- The [individual users account](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Authentication#individual-users-account-authentication-provider) authentication handler, using the `IndividualAccountsAuthentication` extension method.
+- The [Azure Active Directory](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Authentication#azure-active-directory-azure-ad-authentication-provider) (Azure AD) authentication handler, using the `AzureAdAuthentication` extension method. 
+
+_NOTE: A more detailed description of how to link to an ASP.NET Core authentication handler can be  found in the [[Setup Authentication]] document._
+
+But if you want to use a different ASP.NET Core authentication handler, then you need to create a link into the authentication handler's login process, which is described in the [this section](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/#1-adding-extra-claims-on-to-authentication-handlers-on-login) in the article called "Advanced techniques around ASP.NET Core Users and their claims".
 
 ### Database
 
@@ -72,7 +78,7 @@ There several options that provide extra features when using the AuthP library
 
 You can add extra claim(s) to a user by added the `RegisterAddClaimToUser<TClaimsAdder>` extension method when registering the AuthP library. The `RegisterAddClaimToUser<TClaimsAdder>` method registers your claim builder service, which must implement the [`IClaimsAdder` interface](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/IClaimsAdder.cs), to the .NET DI. Whenever AuthP's `ClaimsCalculator` is called your registered claim builder(s) will be run and any claims will be added to the logged-in user.
 
-_NOTE: See sections 2 and 3 in the article called [Advanced techniques around ASP.NET Core Users and their claims](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/) to explain why and how you might add extra claims to your application._
+_NOTE: See sections 2 and 3 in the article called [](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/) to explain why and how you might add extra claims to your application._
 
 Here is the registering of two claims in the `Example3` application.
 
