@@ -2,9 +2,9 @@ The AuthP library contains a [`IAuthRolesAdminService`](https://github.com/JonPS
 
 _NOTE: the code for the `AuthRolesAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) and has plenty of comments._ 
 
-How Roles are used depends on whether your application is using AuthP's [multi-tenant feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained). Multi-tenant applications uses the Role's `RoleType` parameter to provide - see [this section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications) of the [[Roles Explained]] document which explains the different type of Roles.
+How Roles are used depends on whether your application is using AuthP's [multi-tenant feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained). Multi-tenant applications can use the Role's `RoleType` parameter to provide versioning of your multi-tenant applications - see the article [Multi-tenant apps with different versions can increase your profits](https://www.thereformedprogrammer.net/multi-tenant-apps-with-different-versions-can-increase-your-profits/) for more on this.
 
-NOTE: A multi-tenant application doesn't have to use multi-tenant Roles feature. In the AuthP repo there are two examples of multi-tenant applications: Example3 (single-level multi-tenant) and Example4 (hierarchical multi-tenant). Only Example uses the full suite of the multi-tenant Roles feature. 
+NOTE: A multi-tenant application doesn't have to use multi-tenant Roles feature. In the AuthP repo there are two examples of multi-tenant applications: Example3 (single-level multi-tenant) and Example4 (hierarchical multi-tenant). Only Example3 uses the full suite of the multi-tenant Roles feature. see [this section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications) of the [[Roles Explained]] document which explains the different type of Roles.
 
 There are two example implementations of the Roles admin. The first isn't a multi-tenant application, while the second is using AuthP's multi-tenant feature:
 
@@ -61,20 +61,28 @@ Add and update are very similar so they are described together. The two methods 
 - `CreateRoleToPermissionsAsync(string roleName, 
        IEnumerable<string> permissionNames, string description = null)`
 
-_NOTE: Tenant admin user aren't allowed to create or update a Role._
+**NOTE: Tenant admin user aren't allowed to create or update a Role.** Only app admin users are allowed to create / update Roles.
 
-The screenshot below is an example taken from Example4's `Roles\Edit` page (Example1's version is the same).
+The display shown depends on whether you are using using multi-tenant roles or not.
+
+### Not using multi-tenant roles
+
+In this case you don't need to set or display the RoleType. The screenshot below is taken from Example4, which doesn't use RoleTypes, and doesn't show the RoleType  `Roles\Edit` page (non-tenant applications would be the same).
 
 ![Role Edit](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/RoleEdit.png)
 
-Things to point out in this screenshot:
+### Using tenant roles
 
-- You can edit the Role's Description.
-- If your application is using the multi-tenant `RoleType` feature then a RoleType dropdown will be shown on an create or update.
-- You add/remove the Permissions in the Role by toggling the Select / Selected by clicking on the button to the right of the Permission information.
-- The "Add Role" works the same way as the Edit, but you need to provide a RoleName and call the `CreateRoleToPermissionsAsync` method instead of `UpdateRoleToPermissionsAsync`
+Tenant Roles allow you to provide different versions of  [Multi-tenant apps with different versions can increase your profits](https://www.thereformedprogrammer.net/multi-tenant-apps-with-different-versions-can-increase-your-profits/). The screenshot below is taken from Example3, which uses tenant roles, so it a) displays the Role's `RoleType`, and b) allows you to change the Role's `RoleType`.
 
-_NOTE: The selecting / deselecting of each Permission is done by a JavaScript method called `TogglePermissionSelect`. This method is in the wwwroot/js/site.js file in both Example1 and Example4._
+![Tenant Role Edit](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/RoleEditTenant.png)
+
+If your application uses tenant roles, then a few things are different:
+
+- When you create a new Role, you can set its `RoleType` (see [Roles explained -> different Role types](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications)).
+- You can change the `RoleType` of a Role, but there are restrictions - see [this table](https://github.com/JonPSmith/AuthPermissions.AspNetCore/issues/13#issuecomment-1042713484) which defines what you can and can't do.
+
+_NOTE: The selecting / deselecting of each Permission is done by a JavaScript method called `TogglePermissionSelect`. This method is in the wwwroot/js/site.js file in Example 1, 3, 4, and 5._
 
 ## Delete a Role 
 
