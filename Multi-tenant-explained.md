@@ -75,7 +75,7 @@ _NOTE: You should look out for Azure's [SQL Server Elastic Pools](https://docs.m
 
 The implement of the sharding feature needed to work with the original shared database organisation, so the hybrid database arrangement is possible and useful. It lets you to group tenants that don't have a lot of data / usage in a single database while tenants with high data / usage can be placed in its own database.
 
-_NOTE: There is a tenant admin command that will move a tenant in a shared database to its own database, and the reverse (own database to shared database), but the part you have to write to implement this is complex._ 
+_NOTE: There is a tenant admin command that will move a tenant in a shared database to its own database, and the reverse (that is, own database tenant to shared database), but the part you have to write to implement this is complex._ 
 
 ## The concept of an "Tenant Admin" user
 
