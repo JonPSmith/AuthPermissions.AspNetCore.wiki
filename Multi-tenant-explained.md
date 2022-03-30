@@ -101,10 +101,13 @@ _NOTE: If user hasn't got a `Tenant` class linked to it, then that user can't ac
 
 There are two examples of multi-tenant applications you can run:
 
-- [Example3](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.MvcWebApp.IndividualAccounts), which implements a single-level multi-tenant application.
-- [Example4](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.MvcWebApp.IndividualAccounts), which implements a hierarchical multi-tenant application.
+- [Example3](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.MvcWebApp.IndividualAccounts), which implements a single-level multi-tenant application in a shared database.
+- [Example4](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.MvcWebApp.IndividualAccounts), which implements a hierarchical multi-tenant application in a shared database.
+- [Example6](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example6.MvcWebApp.Sharding), which implements a single-level multi-tenant application in a hybrid database arrangement with three databases. 
 
 ## Additional resources
 
 - [[Multi tenant configuration]]
 - [[Creating a multi-tenant app]]
+- [Admin -> Single-level Multi-Tenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Single-level-Multi-Tenant)
+- [Admin -> Hierarchical Multi-Tenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant)
