@@ -27,7 +27,7 @@
    - [[SetupAspNetCoreAndDatabase]]
 * [[JWT Token configuration]]
 * [[Multi tenant configuration]]
-   - [[Building Tenant change service]]
+   - [[Building a tenant change service]]
 
 #### Usage
 * [[Using Permissions]]
