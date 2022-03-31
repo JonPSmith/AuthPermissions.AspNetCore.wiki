@@ -60,7 +60,7 @@ builder.Services.RegisterAuthPermissions<Example3Permissions>(options =>
     //rest of AuthP registering left out
 ```
 
-The writing of a tenant change service is quite complex and is covered in the [[Building Tenant change service]].
+The writing of a tenant change service is quite complex and is covered in the [[Building a tenant change service]].
 
 # Additional resources
 
