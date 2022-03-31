@@ -43,7 +43,24 @@ builder.Services.RegisterAuthPermissions<Example3Permissions>(options =>
     //rest of AuthP registering left out
 ```
 
+## 2. Registering your tenant change service
 
+When you want to create, update, delete etc. a tenant the AuthP library provides the code / services to update the tenant's admin information, but its very likely that something should change something in the tenant database. Therefore, if you are using any of multi-tenant features you must create a class that follows the `ITenantChangeService` and register that class to using the `RegisterTenantChangeService<T>` register method.
+
+This example taken from Example3 shows the use of the `RegisterTenantChangeService<T>` method.
+
+```c#
+builder.Services.RegisterAuthPermissions<Example3Permissions>(options =>
+    {
+        options.TenantType = TenantTypes.SingleLevel;
+        //other options left out
+    })
+    .UsingEfCoreSqlServer(connectionString)
+    .RegisterTenantChangeService<InvoiceTenantChangeService>()
+    //rest of AuthP registering left out
+```
+
+The writing of a tenant change service is quite complex and is covered in the [[Building Tenant change service]].
 
 # Additional resources
 
