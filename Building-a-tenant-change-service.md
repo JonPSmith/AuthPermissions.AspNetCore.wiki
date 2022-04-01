@@ -28,11 +28,14 @@ There are six multi-tenant types implementation of the `ITenantChangeService` (N
 
 The `ITenantChangeService` has methods to cover all these six multi-tenant types, but you only need to implement the methods that your type needs. See each method and when it is called and what it has to do.
 
-### Constructor of the tenant change service
+### Constructor of the tenant change service - used in all six multi-tenant types
 
-You 
+This will provide you with a tenant DbContext to access your tenant data. There are two options
 
-### `CreateNewTenantAsync` - used in all six multi-tenant types
+- For the "one database" types you can inject your tenant DbContext to use in this service. This service won't have the correct DataKey, so you will use the `IgnoreQueryFilters` method and then use a where clause to select the correct tenant data.
+- For the "many databases" types you should inject the `DbContextOptions<YourTenantDbContext>`. Using this and the DataKey found in the method's properties you can then create a tenant DbContext to use.
+
+### `CreateNewTenantAsync` 
 
 This is called on the creation of a new tenant. Its job is to set up any tenant data you need added to the tenant DbContext, for instance in Example3 the tenant DbContext has a entity called `CompanyTenant` which is used to display the name of the tenant.
 
