@@ -4,10 +4,11 @@ AuthP's Multi-Tenant feature manages the Multi-Tenant structure and DataKeys for
 
 Once you have configure the multi-tenant AuthP features (see [[Multi-Tenant configuration]]) the following features are available:
 
-- You can create, update, delete a AuthP `Tenant` (see [Single level Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Single-level-Multi-Tenant) or [Hierarchical Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant) documentation.
+- You can create, update, delete a AuthP `Tenant` (see [Single level Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Single-level-Multi-Tenant) or [Hierarchical Multi-Tenant admin](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant) documentation).
 - Once you have added a AuthP `Tenant` to an AuthP user, then a `DataKey` claim will be added to the ASP.NET Core user (works for Cookie or JWT Token authentication).
 - AuthP registers the service [`IGetDataKeyFromUser`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/GetDataKeyFromUser.cs) which will provide you with the `DataKey` form the user (null if not logged in, or the AuthP user doesn't have a Tenant linked to it).
-- Your AuthP multi-tenant configuration will have registered your implementation of of the  (see [Multi-Tenant configuration -> Implement the ITenantChangeService](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-configuration#3-implement-the-itenantchangeservice-interface-an-register-it-with-authp) for how to do that) which will apply any AuthP Tenant create, update, delete or hierarchical tenant move to the application's data. 
+- You need to create a _tenant change service_ which must implement the [`ITenantChangeService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/ITenantChangeService.cs) - see the [Multi tenant configuration -> Building a tenant change service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Building-a-tenant-change-service) on how to do that.
+- Your AuthP multi-tenant configuration will have registered your implementation of the (see [Multi-Tenant configuration -> Implement the ITenantChangeService](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-configuration#2-registering-your-tenant-change-service) for how to do that) which will apply any AuthP Tenant create, update, delete or hierarchical tenant move to the application's data. 
 
 From this place you are ready to set up your multi-tenant application DbContext
 
@@ -19,12 +20,13 @@ This section lists the things you need to do to create an application DbContext 
 
 Before listing the steps there are two example multi-tenant applications in the AuthP repo which can be run. These provide an excellent code base to inspect and learn from.
 
-- Example3 implements a single level multi-tenant application. You can find the application entity classes, EF Core DbContext and implemented `ITenantChangeService` service in the [Example3.InvoiceCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.InvoiceCode).
-- Example4 implements a hierarchical multi-tenant application. You can find the application entity classes, EF Core DbContext and implemented `ITenantChangeService` service in the [Example4.ShopCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.ShopCode).
+- Example3 implements a single level multi-tenant application. You can find the tenant data application entity classes, EF Core DbContext and implemented `ITenantChangeService` service in the [Example3.InvoiceCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.InvoiceCode).
+- Example4 implements a hierarchical multi-tenant application. You can find the tenant data application entity classes, EF Core DbContext and implemented `ITenantChangeService` service in the [Example4.ShopCode project](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.ShopCode).
+- Example6 implements a single level multi-tenant application using a hybrid database arrangement. You can find the tenant data application entity classes, EF Core DbContext and implemented `ITenantChangeService` service in the [Example6.SingleLevelShardingproject](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example6.SingleLevelSharding).
 
 ## 1. Inject the `IGetDataKeyFromUser` service into your application DbContext
 
-You need to provide a second parameter to the constructor in your application DbContext, as shown in the code below.
+You need to provide a second parameter to the constructor in your application DbContext, as shown in the example code below.
 
 ```c#
 public class YourDbContext : DbContext, IDataKeyFilter
@@ -45,6 +47,7 @@ public class YourDbContext : DbContext, IDataKeyFilter
 }
 ```
 
+The multiple-database arrangement (i.e. the `AddSharding` member is added to the `TenantType` in the options) you need both the DataKey and a connection string. See the [`ShardingSingleDbContext`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingSingleDbContext.cs) for how this is done.
 
 ### 2. Add EF Core global query filters to each entity
 
@@ -52,6 +55,7 @@ You need to configure a global query filter on all the entities that hold tenant
 
 - If its a **single-level multi-tenant** system the user's DataKey much **exactly match** the DataKey in the multi-tenant entities. (have a look at the code inside the `OnModelCreating` method of the [InvoicesDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoicesDbContext.cs) used in Example3's single level multi-tenant system.
 - If its a **hierarchical multi-tenant** system the DataKey in the multi-tenant entities must **`StartWith`** the user's DataKey. (Have a look at code inside the `OnModelCreating` method of the [RetailDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailDbContext.cs) used in Example4's hierarchical multi-tenant system.)
+- If its a **single-level multi-tenant with `AsSharding`** system the user's DataKey much **exactly match** the DataKey in the multi-tenant entities, or if the tenant has its own database it has a special string that turns of the query filter. (have a look at the code inside the `OnModelCreating` method of the [ShardingSingleDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingSingleDbContext.cs) used in Example6's single level multi-tenant system with sharding and its call to the `AddSingleTenantShardingQueryFilter`.
 
 ### 3. Add an interface to all entities that hold tenant data
 
@@ -140,6 +144,12 @@ And the `ShopSale` constructor looks like this (notice the last line of code whe
     DataKey = foundStock.DataKey;
 }
 ```
+
+#### 4. Many-databases needs a Connection string
+
+If you added the `AddSharding` to the setting of the `TenantType`, then you need to supply both the DataKey and a connection string. This done via the a service within the AuthP that matched the [`IGetShardingDataFromUser`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/GetDataKeyCode/IGetShardingDataFromUser.cs). The connection string is applied the tenant DbContext constructor using EF Core's `SetConnectionString` method - see [`ShardingSingleDbContext`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingSingleDbContext.cs) for an example of this.
+
+
 
 # Additional resources
 
