@@ -17,13 +17,13 @@ below shows how translations within the AuthP DbContext and the tenant data DbCo
 
 There are six multi-tenant types implementation of the `ITenantChangeService` (NOTE: The last two are referred as _hybrid_). They are:
 
-| `TenantType`       | num databases  | num tenants per db | NOTES |
+| `TenantType`       | num databases  | num tenants per db | Example change service |
 | ------------------ | -------------- | --------------- | ------------- |
-| SingleLevel        | one database   | many            | |
-| HierarchicalTenant | one database   | many            | |
-| SingleLevel        | many databases | one (Sharding)  |  |
+| SingleLevel        | one database   | many            | see [InvoiceTenantChangeService](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs) |
+| HierarchicalTenant | one database   | many            | see [RetailTenantChangeService](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailTenantChangeService.cs) |
+| SingleLevel        | many databases | one (Sharding)  | see [ShardingSingleDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingSingleDbContext.cs) |
 | HierarchicalTenant | many databases | one (Sharding)  |  |
-| SingleLevel        | many databases | many & one (Hybrid) | |
+| SingleLevel        | many databases | many & one (Hybrid) | see [ShardingSingleDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingSingleDbContext.cs) |
 | HierarchicalTenant | many databases | many & one (Hybrid) | |
 
 The `ITenantChangeService` has methods to cover all these six multi-tenant types, but you only need to implement the methods that your type needs. See each method and when it is called and what it has to do.
