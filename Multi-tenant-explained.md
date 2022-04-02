@@ -47,7 +47,7 @@ Company1 and Company2 in this hierarchical setup are completely separate, but wi
 
 _NOTE: All of a hierarchical tenant's data MUST be in the same database._
 
-## 2. Defining the three multi-tenant database arrangement
+## 2. Defining the three multi-tenant database arrangements
 
 In version 3 of the AuthP library the [`TenantTypes`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/SetupCode/TenantTypes.cs) enum gains a `AddSharding` flag. This allows you to upgrade to using multiple databases to store tenant data. The diagram below defines three database arrangements with a summary of their Pros/Cons.
 
