@@ -41,7 +41,7 @@ This is called on the creation of a new tenant. Its job is to set up any tenant 
 
 NOTES:
 
-- For the _many databases_ multi-tenant types you you should migrate the database if it hasn't been used yet.
+- For the _many databases_ multi-tenant types you should migrate the database if it hasn't been used yet. See [ShardingSingleDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingSingleDbContext.cs) example.
 - If the AuthP's Tenant's `HasOwnDb` is true, then its worth checking that there's other tenant data in the database
 
 ### `SingleTenantUpdateNameAsync` - used when the `TenantType` has the SingleLevel member set
@@ -67,6 +67,11 @@ This moves a tenant to a new level in the hierarchical data - see this section f
 ### `MoveToDifferentDatabaseAsync` - used when using the hybrid approach
 
 This moves the data in one database to another database. Usually you do this to change a tenant from "many per db" to "one per db". This is very complex and you might not want to provide this feature - see the [ShardingTenantChangeService](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingTenantChangeService.cs) tenant change service with implements this, but on a simple database.
+
+NOTES:
+
+- You should migrate the database if the database hasn't been used yet. See [ShardingSingleDbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingSingleDbContext.cs) example.
+- If the AuthP's Tenant's `HasOwnDb` is true, then its worth checking that there's other tenant data in the database
 
 # Additional resources
 
