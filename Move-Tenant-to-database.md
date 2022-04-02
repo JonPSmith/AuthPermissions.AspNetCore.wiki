@@ -1,4 +1,4 @@
-There is only one extra Tenant Admin command when you are using the many-databases structure (e.g. when the `TenantType` property in the AuthP options has the `AddSharding on) is the `MoveToDifferentDatabaseAsync`. This method does two things:
+There is only one extra Tenant Admin command when you are using many-databases structure (e.g. when the `TenantType` property in the AuthP options has the `AddSharding member added) is the `MoveToDifferentDatabaseAsync`. This method does two things:
 
 - It can move the tenant's data to another database, defined by the connection string names.
 - It can change the tenant's `HasOwnDb` property, which will change whether the tenant has its own database or not. Note the you can just changed the `HasOwnDb` property.
