@@ -1,6 +1,6 @@
 ### Welcome to the AuthPermissions.AspNetCore (referred to as AuthP) library documentation.
 
-_NOTE: The documentation has been updated to Version 2.3.0 of the AuthP library._
+_NOTE: The documentation has been updated to Version 3.0.0 of the AuthP library._
 
 If you are new to the AuthP then make sure to have had a look at the [Readme file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/README.md) which gives an overview of what the library, and the [Roadmap discussions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/discussions/2) for future plans and limitations.
 
@@ -58,3 +58,11 @@ This is a ASP.NET Core MVC application using the Individual Accounts authenticat
 This is a ASP.NET Core MVC application using the Azure AD authentication provider with Cookie authentication. Look at this example for:
 
 - How to use Azure AD authentication with the AuthP library.
+
+### Example6 - Single level multi-tenant application using sharding
+
+This is a ASP.NET Core MVC application demonstrating how to spread your tenants over many database - see [this section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangement) on using many database. Look at this example for:
+
+- Get a list of the databases that you can add / move tenants to - Example6 has 3 and assumes you have localdb on your development computer.
+- Create / move a tenant so that it has its own database. This will make querying that tenant's data.  
+
