@@ -1,6 +1,5 @@
 #### Articles / Videos
 
-* [Add / refresh user's claims](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/)
 * Multi-tenant articles:
    * [1. Setting up the database](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part1-the-database/)
    * [2. Admin: adding users and tenants](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part2-administration/)
