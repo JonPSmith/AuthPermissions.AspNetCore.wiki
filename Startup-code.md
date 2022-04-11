@@ -22,7 +22,7 @@ The AuthP library has lots of options and the table below shows the various grou
 | --- | --- | --- |
 | [Configure](#Configure) | `RegisterAuthPermissions<TEnum>` | Required, first |
 | [Authentication](#Authentication) | `IndividualAccountsAuthentication`<br>`AzureAdAuthentication`<br>`ManualSetupOfAuthentication` | Required, second |
-| [Database](#Database) | `UsingEfCoreSqlServer`<br>`UsingInMemoryDatabase` | One required |
+| [Database](#Database) | `UsingEfCoreSqlServer`<br>`UsingEfCorePostgres`<br>`UsingInMemoryDatabase` | Only one required |
 | [Extra features](#Extra-features) | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent` | Optional |
 | [Bulk Load](#Bulk-Load) | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
 | [User Admin](#User-Admin) | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
@@ -64,7 +64,13 @@ This method takes in a connection string to a SQL Server database where the Auth
 
 _NOTE: The AuthP code is designed to be share a database that other parts of the application uses, e.g. your own EF Core database, the Individual Account database, and so on. This works because the AuthP's database has its own named EF Core migration history table so that it can be migrated without effecting other parts of the database. This reduces the number databases your application needs._
 
-#### 2. `UsingInMemoryDatabase`
+#### 2. `UsingEfCorePostgres`
+
+This method takes in a connection string to a Postgres database where the AuthP entities are stored.  
+
+_NOTE: Like the `UsingEfCoreSqlServer` version, the Postgres database can be shared with tenat data._
+
+#### 3. `UsingInMemoryDatabase`
 
 This creates a SQLite in-memory database. On startup the database will be created, and when the application closed the database will be disposed.
 
