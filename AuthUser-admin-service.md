@@ -41,11 +41,24 @@ Both methods return a `Task<IStatusGeneric<AuthUser>>` result. If there are no e
 
 ## Updating a AuthUser
 
-While you can't create a AuthUser directly (see next section why that is) you can update an existing user. You do this using the AuthUser admin method called `UpdateUserAsync`. This method has parameter for UserId to find the user to change, plus multiple parameters to update the user's Email, Name, Role, and Tenant (Tenant is optional). You can see an example of using this method in [Example's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs). The screenshot below shows this in action.
+While you can't create a AuthUser directly (see next section why that is) you can update an existing user. You do this using the AuthUser admin method called `UpdateUserAsync`. This method has parameter for UserId to find the user to change, plus multiple parameters to update the user's Email, Name, Role, and TenantName.
+
+In AuthP version 3.2.0 allows you to select the properties you want to change, for instance if you want to just update the Roles you would use this call:
+
+```c#
+var status = await _authUsersAdmin.UpdateUserAsync(change.UserId, roleNames: newRoleName);
+```
+
+This works because any parameter that is null will keep the current setting. The only odd parameter settings are:
+
+- `roleNames` - to remove all the roles you have to return a list with a single roleName of "< none >" (defined in the `CommonConstants.EmptyTenantName` constant).
+- `tenantName` - to remove a tenant from the user you have to return the string "< none >" (defined in the `CommonConstants.EmptyTenantName` constant).
+
+You can see an example of using this method in [Example's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) and [Example's TenantAdminController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/TenantAdminController.cs). The screenshot below shows this in action.
 
 ![Update AuthUser](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/AddChangeUsersTenant.png)
 
-_NOTE: To provide the list of Roles that a AuthUser can have you should call the `GetRoleNamesForUsersAsync` method which returns a list of the RoleNames that can be applied to an AuthUser. If your application uses AuthP's multi-tenant feature you must provide the logged in user's userId to the `GetRoleNamesForUsersAsync` method call, because the Roles a user can have can depend on the [tenant Roles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications)._
+_NOTE: To provide the list of Roles that a AuthUser can have you should call the `GetRoleNamesForUsersAsync` method which returns a list of the RoleNames (and a "< none >") that can be applied to an AuthUser. If your application uses AuthP's multi-tenant feature you must provide the logged in user's userId to the `GetRoleNamesForUsersAsync` method call, because the Roles a user can have can depend on the [tenant Roles](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Roles-explained#different-types-of-roles-for-multi-tenant-applications)._
 
 #### In multi-tenant applications which use the [tenant admin concept](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#the-concept-of-an-tenant-admin-user)
 
