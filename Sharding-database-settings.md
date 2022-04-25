@@ -3,7 +3,7 @@ When the `AddSharding` enum member is added to the AuthP's option's `TenantType`
 1. Getting the database **server** from the appsettings file (overridden in Azure)
 2. Getting the database **name** from the shardingsettings.json file. 
 
-_Note: A detailed overview of this design was used can be found in issue #29._ 
+_Note: A detailed overview of this design was used can be found in [issue #29](https://github.com/JonPSmith/AuthPermissions.AspNetCore/issues/29)._ 
 
 
 ## 1. Getting the database server
