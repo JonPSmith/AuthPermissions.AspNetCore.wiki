@@ -111,9 +111,12 @@ When using AuthP's sharding feature a service called [`ShardingConnections`](htt
 You might want to alter this code for some reason, e.g. supporting other types of databases such as MySQL. In this case you can create your own implementation of the `IShardingConnections` interface and use the `ReplaceShardingConnections<T>` method, e.g. 
 
 ```c#
-services.RegisterAuthPermissions<MyPermissions>(...)
-.ReplaceShardingConnections<MyDifferentSharingService>()
-//... other registration methods left out
+services.RegisterAuthPermissions<MyPermissions>(
+{
+    options.TenantType = TenantTypes.SingleLevel | TenantTypes.AddSharding;
+}
+    .ReplaceShardingConnections<MyDifferentSharingService>()
+    //... other registration methods left out
 ```
 
 
