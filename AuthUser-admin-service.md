@@ -2,14 +2,12 @@ The AuthP library contains a [`IAuthUsersAdminService`](https://github.com/JonPS
 
 _NOTE: the code for the `AuthUsersAdminService` can be [found here](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthUsersAdminService.cs) and has plenty of comments._
 
-There are two example implementations of the AuthP's users admin:
+There are many example of using AuthP's users admin:
 
-1. Example1's [Pages/AuthUsers](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthUsers) Razor Pages. _NOTE: You do not need to log in to access the admin services._
-2. Example4's [AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) and its views. _NOTE: You must log in as 'AppAdmin@g1.com' or 'Super@g1.com' to access all the admin features._
+- Example1's [Pages/AuthUsers](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts/Pages/AuthUsers) Razor Pages. _NOTE: You do not need to log in to access the admin services._
+- Example3, Example4 and Example6's `AuthUsersController` and `TenantAdminController`. _NOTE: You must log in as 'AppAdmin@g1.com' or 'Super@g1.com' to access all the admin features._
 
-See [this section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Two-admin-examples#the-differences-between-the-two-examples) to see the differences the two examples.
-
-Here is a list of the various methods in the `IAuthUsersAdminService`, with example pages from both Example1's and Example4's implementation of the user admin.
+Here is a list of the various methods in the `IAuthUsersAdminService`.
 
 ## List AuthP's users
 
@@ -46,7 +44,8 @@ While you can't create a AuthUser directly (see next section why that is) you ca
 In AuthP version 3.2.0 allows you to select the properties you want to change, for instance if you want to just update the Roles you would use this call:
 
 ```c#
-var status = await _authUsersAdmin.UpdateUserAsync(change.UserId, roleNames: newRoleName);
+var status = await _authUsersAdmin
+   .UpdateUserAsync(change.UserId, roleNames: newRoleName);
 ```
 
 This works because any parameter that is null will keep the current setting. The only odd parameter settings are:
