@@ -23,7 +23,7 @@ The AuthP library has lots of options and the table below shows the various grou
 | [Configure](#Configure) | `RegisterAuthPermissions<TEnum>` | Required, first |
 | [Authentication](#Authentication) | `IndividualAccountsAuthentication`<br>`AzureAdAuthentication`<br>`ManualSetupOfAuthentication` | Required, second |
 | [Database](#Database) | `UsingEfCoreSqlServer`<br>`UsingEfCorePostgres`<br>`UsingInMemoryDatabase` | Only one required |
-| [Extra features](#Extra-features) | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent` | Optional |
+| [Extra features](#Extra-features) | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent`<br>`ReplaceShardingConnections` | Optional |
 | [Bulk Load](#Bulk-Load) | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
 | [User Admin](#User-Admin) | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
 | [SuperUser](#SuperUser) | `AddSuperUserToIndividualAccounts` | Optional |
@@ -103,6 +103,19 @@ _NOTE: Be aware - if you register your claim builder using the `RegisterAddClaim
 Version 2.3.0 added the ability to register service that can use EF Core's [events](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/events) to detect a change to the AuthP database. This allows to trigger other code on such a change. In Example4 application a "detect change" service called [`RegisterTenantDataKeyChangeService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/RefreshUsersClaims/RegisterTenantDataKeyChangeService.cs) which detect a change to a DataKey. You can read why and how this is useful in [this section](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/#4-refreshing-the-logged-in-users-claims-on-an-event) of the article called "Advanced techniques around ASP.NET Core Users and their claims".
 
 _NOTE: There is no AuthP extension method to register your "detect change" service, so you need to manually register the service to the .NET DI provider._
+
+#### 3. `ReplaceShardingConnections<T>`
+
+When using AuthP's sharding feature a service called [`ShardingConnections`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/ShardingConnections.cs) is used to create the correct connection strings for the different databases.
+
+You might want to alter this code for some reason, e.g. supporting other types of databases such as MySQL. In this case you can create your own implementation of the `IShardingConnections` interface and use the `ReplaceShardingConnections<T>` method, e.g. 
+
+```c#
+services.RegisterAuthPermissions<MyPermissions>(...)
+.ReplaceShardingConnections<MyDifferentSharingService>()
+//... other registration methods left out
+```
+
 
 ### Bulk Load
 
