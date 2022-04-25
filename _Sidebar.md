@@ -26,6 +26,7 @@
 * [[Setup Authentication]]
 * [[Startup code]]
    - [[SetupAspNetCoreAndDatabase]]
+   - [[Sharding database settings]]
 * [[JWT Token configuration]]
 * [[Multi tenant configuration]]
    - [[Building a tenant change service]]
