@@ -20,6 +20,6 @@ builder.Services.AddTransient<IAccessDatabaseInformation, AccessDatabaseInformat
 
 You can see the `AccessDatabaseInformation` running in the `Example6.MvcWebApp.Sharding` web application. Log in as an application admin user and click the Auth Admin -> List database info. See the screenshot below:
 
-![List database information](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/docs/images/ListDatabaseInformation.png)
+![List database information](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListDatabaseInformation.png)
 
 The code can be found in the `ShardingController` class. 
