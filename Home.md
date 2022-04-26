@@ -11,6 +11,7 @@ The AuthP library is fairly complex and to help you the the documentation is bro
 - **Setup:** which shows how to set up the AuthP in your application.
 - **Usage:** which explains how to use the AuthP features to enhance your application.
 - **Admin:** which covers the services used to manage Roles, AuthUsers, and Tenants.
+- **SupportCode:** which contains useful services that aren't part of the AuthP setup.
 
 ## Example code in this repo
 
