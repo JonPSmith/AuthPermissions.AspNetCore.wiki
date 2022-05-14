@@ -44,8 +44,9 @@ While you can't create a AuthUser directly (see next section why that is) you ca
 In AuthP version 3.2.0 allows you to select the properties you want to change, for instance if you want to just update the Roles you would use this call:
 
 ```c#
+var newRoleNameList = new List<string> { "Role1", "Role2"};
 var status = await _authUsersAdmin
-   .UpdateUserAsync(change.UserId, roleNames: newRoleName);
+   .UpdateUserAsync(change.UserId, roleNames: newRoleNameList);
 ```
 
 This works because any parameter that is null will keep the current setting. The only odd parameter settings are:
