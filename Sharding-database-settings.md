@@ -54,7 +54,7 @@ Here is an example `shardingsettings.json` (NOTE: If no `shardingsettings.json` 
 }
 ```
 
-**NOTE**: You need to set the shardingsettings.json file to NOTE be copied to your production system when you deploy your application. You need to do that because you don't want the file overridden when you deploy a new version of your application. To do this go the properties of the shardingsettings.json file and set the following settings.
+**NOTE**: You need to set the shardingsettings.json file to NOT be copied to your production system when you deploy your application. You need to do that because you don't want the file overridden when you deploy a new version of your application. To do this go the properties of the shardingsettings.json file and set the following settings.
 
 - Build Action to "None"
 - Copy to Output Directory to "Do not copy"
