@@ -1,6 +1,14 @@
-AuthP has a way to load Roles, Tenants, and AuthP's Users on startup, **as long as there are any Roles, Tenants, and AuthP's Users are already in the AuthP's database**. Bulk Load is used to set up the various examples in the AuthP's repo, but for you it can help you when deploying a new application.
+## What is bulk load and why was it created
 
-The problem that Bulk Load can fix is when a new application is deployed it to production for the first time. In this case the database is empty so there isn't any user, which means you so to can’t log in to add users – this is a [catch-22 problem](https://en.wikipedia.org/wiki/Catch-22_(logic)). AuthP's solution is Bulk Load plus a special permission that allows a user to access to ALL the features that are protected by the `HasPermission` attribute / method. 
+The AuthP library contains a way to load Roles, Tenants, and AuthP's Users on startup, **as long as there are any Roles, Tenants, and AuthP's Users are already in the AuthP's database**. 
+
+The Bulk Load feature (and the database seeding) were created so that a developer can run an example and it will look like a fully production application, that is it has example data and users such that you can log in and try out its features. 
+
+Bulk Load is NOT designed for you to setup your production application, apart one useful feature on first deploy, which is shown below.
+
+## How to set up a super user when deploying a new application
+
+The one problem that Bulk Load can help you is when a new application is deployed it to production for the first time. In this case the database is empty so there isn't any users, which means you so to can’t log in to add users – this is a [catch-22 problem](https://en.wikipedia.org/wiki/Catch-22_(logic)). AuthP's solution is Bulk Load plus a special permission that allows a user to access to ALL the features that are protected by the `HasPermission` attribute / method. 
 
 The steps below show how to add a user, referred to as _Super Admin_ user, that can be used to set up the the initial Roles, Admin Users etc. Typically the Super Admin user only used for the initial setup or in extreme situations such as someone deleting an admin role. 
 
