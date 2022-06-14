@@ -8,9 +8,9 @@ The "invite a user" feature is provided by the `IInviteNewUserService` and works
 
 ## Setup "invite a user" feature
 
-The "invite a user" feature uses two services in the [AuthPermissions.SupportCode](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/AuthPermissions.SupportCode) project.
+The "invite a user" feature uses two services in the [AuthPermissions.SupportCode](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/AuthPermissions.SupportCode) namespace.
 
-1. The `IInviteNewUserService` \ `InviteNewUserService`, which implements the "invite a user".
+1. The `IInviteNewUserService` \ `InviteNewUserService`, which implements the "invite a user" service.
 2. The `IAuthenticationAddUserManager` service which the `InviteNewUserService` relies on for adding a new user.
 
 Any code in the `AuthPermissions.SupportCode` project has to be manually, and the code shown below is taken from Example 3 during the registering of the service to use in your ASP.NET Core application.
