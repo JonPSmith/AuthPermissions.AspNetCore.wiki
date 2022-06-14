@@ -85,7 +85,7 @@ _NOTE: This method will always False for the the database with default connectio
 # Additional resources
 
 - [[Managing sharding databases]]
-- ??
+- [[Get new sharding database]]
  
 
 
