@@ -13,7 +13,7 @@ The "sign up / versioning" feature uses two services in the [AuthPermissions.Sup
 
 - The `ISignInAndCreateTenant` \ `SignInAndCreateTenant`, which implements the “sign up / versioning” service.
 - The `IAuthenticationAddUserManager` service which the `SignInAndCreateTenant` relies on for adding a new user - !!!
-- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the `IGetDatabaseForNewTenant` interface. 
+- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`IGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/IGetDatabaseForNewTenant.cs) interface. 
 
 Any code in the AuthPermissions.SupportCode project has to be manually, and the code shown below is taken from Example 3 during the registering of the service to use in your ASP.NET Core application.
 
@@ -101,6 +101,6 @@ _NOTE: If the registering of the new user fails the new tenant is deleted so tha
 # Additional resources
 
 - [[Add New User service]]
-- Get new sharding database
+- [Get new sharding database](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Managing-sharding-databases#igetdatabasefornewtenant-service)
 
  
