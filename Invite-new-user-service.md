@@ -24,7 +24,7 @@ services.AddTransient<ISignInAndCreateTenant, SignInAndCreateTenant>();
 Note that the `IAuthenticationAddUserManager` service uses an implementation called `IndividualUserAddUserManager<IdentityUser>` which works with applications using the individual user accounts authenticate provider. Version 3.3.0 only contains two implementations of the `IAuthenticationAddUserManager` interface. They are:
 
 - `IndividualUserAddUserManager<TIdentity>` which works with the individual user accounts authenticate provider.
-- `AzureAdUserManager` which works with Azure AD authenticate provider _(NOTE: won't work with Azure AD B2C with social logins).
+- `AzureAdUserManager` which works with Azure AD authenticate provider _(NOTE: won't work with Azure AD B2C with social logins)_.
 
 More implementations may be added, or you can build your own by implementing the `IAuthenticationAddUserManager` interface.
 
