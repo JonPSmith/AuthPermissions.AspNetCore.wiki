@@ -29,7 +29,14 @@ These are simple to understand. They alter the `shardingsettings.json` file cont
 
 ## `IGetDatabaseForNewTenant` service
 
-This service has one method called `FindBestDatabaseInfoNameAsync` which is used in the [[Sign up for a new tenant, with versioning]] feature when the multi-tenant application is using sharding. In this case you need a service as it will be called to obtain the DatabaseInfoName for the new tenant. The signature of the method is shown below:
+This service has one method called `FindBestDatabaseInfoNameAsync` which is used in the [[Sign up for a new tenant, with versioning]] feature when the multi-tenant application is using sharding. In this case you need a service as it will be called to obtain the DatabaseInfoName for the new tenant, and you need to manually register this service as its not part of the AuthP setup, e.g.
+
+```c#
+//manually add services from the AuthPermissions.SupportCode project
+builder.Services.AddTransient<IGetDatabaseForNewTenant, YourGetDatabaseCode>();
+```
+
+The signature of the `FindBestDatabaseInfoNameAsync` method is shown below:
 
 ```c#
 /// <summary>
