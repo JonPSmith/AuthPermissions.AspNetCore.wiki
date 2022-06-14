@@ -50,3 +50,6 @@
 
 #### SuportCode
 * [[Managing sharding databases]]
+* [[Invite new user service]]
+* [[Sign up for a new tenant, with versioning]]
+* [[Add New User adapter]]
