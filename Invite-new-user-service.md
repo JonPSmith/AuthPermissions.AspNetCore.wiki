@@ -132,4 +132,4 @@ public async Task<ActionResult> AcceptInvite(
 
 # Additional resources
 
-- [[Add New User Manager service]]
+- [[Add New User service]]
