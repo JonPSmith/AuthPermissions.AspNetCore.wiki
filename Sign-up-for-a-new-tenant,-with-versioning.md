@@ -70,7 +70,7 @@ You need an action / page which can be accessed by a user who isn't logged in to
 
 - The email of the new user (optionally their UserName too)
 - The name they want for the tenant
-- Depending on which authentication provider you selected (see [[AuthenticationAddUserManager service]]) you might need the password the new user wants to use.
+- Depending on which authentication provider you selected (see [[Add New User adapter]]) you might need the password the new user wants to use.
 
 
 The `SignInAndCreateTenant` service has two methods, one for no versioning and one that uses versioning. The two subsections describe how to use each approach.
@@ -100,7 +100,7 @@ _NOTE: If the registering of the new user fails the new tenant is deleted so tha
 
 # Additional resources
 
-- [[Add New User service]]
+- [[Add New User adapter]]
 - [Get new sharding database](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Managing-sharding-databases#igetdatabasefornewtenant-service)
 
  
