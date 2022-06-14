@@ -62,10 +62,30 @@ Here is an example `shardingsettings.json` (NOTE: If no `shardingsettings.json` 
 See [SupportCode -> Managing sharding databases]() for a service that can edit / create a shardingsettings.json file.
 
 
-## How is this used?
+## The `ShardingConnections` service
 
-When sharding is turned on the AuthP's `Tenant` entity class has its `DatabaseInfoName` property set to the name of database information in the `shardingsettings.json`. When a user linked to a tenant logs in a "DatabaseInfoName" claim is added to the user containing `Tenant`'s `DatabaseInfoName` property.
+This service is automatically registered if the `TenantType` options property contains the `AddSharding` enum member. The services main job is to create a connection string every time the tenant DbContext is created - see the [Example 6 DbContext](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.SingleLevelSharding/EfCoreCode/ShardingSingleDbContext.cs) where the `IGetShardingDataFromUser` service called the `ShardingConnections`'s  `FormConnectionString(databaseInfoName)`.
 
-When a instance of the tenant data's `DbContext` is needed it will get the "DatabaseInfoName" claim is used to obtain the   database information in the `shardingsettings.json` with that name. Then the [`ShardingConnections`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/ShardingConnections.cs) service uses  that DatabaseInfoName" claim value to build the correct connection string to give the the `DbContext`. 
+Other methods within the [`ShardingConnections`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/ShardingConnections.cs) code contains various methods to obtain information from the `shardingsettings.json` file and their use.
+
+The method `GetDatabaseInfoNamesWithTenantNamesAsync` is useful because it provides a view of how the databases are used telling if the database is empty, has a single Sharding tenant, or a database which can contain multiple (non-sharing) tenants. This is used in the an implmemation of the `IGetDatabaseForNewTenant` service (see [[Get new sharding database]]) when using the ["sign up / versioning" feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning).
+
+The `GetDatabaseInfoNamesWithTenantNamesAsync` method is also useful to the admin user to display is a list of databases showing what tenants are in each database and whether the tenant is using Sharding, i.e. they have their own database. The screenshot was taken from Example 6 project (code is found in the `TenantController` class of Example 6).
+
+![List databases with tenants](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ShardingListDatabases.png)
+
+This is useful as the "Sharding?" column tells you the sharding setting for each database:
+
+- False: The database is holding tenant(s) that aren't using sharding, i.e. `HasOwnDb` is `false`
+- True: The database is holding one tenant that is using sharding, i.e. `HasOwnDb` is `true`
+- Empty: The database hasn't got any tenants in it, i.e. `HasOwnDb` is `null`
+
+_NOTE: This method will always False for the the database with default connection string as that database contains AuthP's data._
+
+# Additional resources
+
+- [[Managing sharding databases]]
+- ??
+ 
 
 
