@@ -4,8 +4,8 @@ To make a generic version of the [[Invite new user service]] and [[Sign up for a
 
 In version 3.3.0 there are only two implementation of the `IAuthenticationAddUserManager` interface. They are:
 
-- [`IndividualUserAddUserManager<TIdentity>`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/AddUsersServices/Authentication/IndividualUserAddUserManager.cs) which works with the individual user accounts authentication handler.
-- [`AzureAdUserManager`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/AddUsersServices/Authentication/AzureAdUserManager.cs) which works with Azure AD authentication handler_(NOTE: won't work with Azure AD B2C with social logins)_.
+- [`IndividualUserAddUserManager<TIdentity>`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/AddUsersServices/Authentication/IndividualUserAddUserManager.cs) which works with the individual user accounts authentication handler. You can find an example using this implementation in Example 3 with both [[Invite new user service]] and [[Sign up for a new tenant, with versioning]] features.
+- [`AzureAdUserManager`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/AddUsersServices/Authentication/AzureAdUserManager.cs) which works with Azure AD authentication handler. You can find an example using this implementation in Example 5 for the [[Invite new user service]] feature. _(NOTE: won't work with Azure AD B2C with social logins)_.
 
 _NOTE: More implementations may be added, or you can build your own by implementing the `IAuthenticationAddUserManager` interface._
 
