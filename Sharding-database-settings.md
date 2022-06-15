@@ -68,7 +68,7 @@ This service is automatically registered if the `TenantType` options property co
 
 Other methods within the [`ShardingConnections`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/ShardingConnections.cs) code contains various methods to obtain information from the `shardingsettings.json` file and their use.
 
-The method `GetDatabaseInfoNamesWithTenantNamesAsync` is useful because it provides a view of how the databases are used telling if the database is empty, has a single Sharding tenant, or a database which can contain multiple (non-sharing) tenants. This is used in the an implmemation of the `IGetDatabaseForNewTenant` service (see [[Get new sharding database]]) when using the ["sign up / versioning" feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning).
+The method `GetDatabaseInfoNamesWithTenantNamesAsync` is useful because it provides a view of how the databases are used telling if the database is empty, has a single Sharding tenant, or a database which can contain multiple (non-sharing) tenants. This is used in the an implementation of the `IGetDatabaseForNewTenant` service (see [Get new sharding database](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Managing-sharding-databases#igetdatabasefornewtenant-service)) when using the ["sign up / versioning" feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning).
 
 The `GetDatabaseInfoNamesWithTenantNamesAsync` method is also useful to the admin user to display is a list of databases showing what tenants are in each database and whether the tenant is using Sharding, i.e. they have their own database. The screenshot was taken from Example 6 project (code is found in the `TenantController` class of Example 6).
 
@@ -85,7 +85,7 @@ _NOTE: This method will always False for the the database with default connectio
 # Additional resources
 
 - [[Managing sharding databases]]
-- [[Get new sharding database]]
+- [Get new database (sharding)](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Managing-sharding-databases#igetdatabasefornewtenant-service)
  
 
 
