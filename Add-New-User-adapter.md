@@ -1,26 +1,26 @@
-To make a generic version of the [[Invite new user service]] and [[Sign up for a new tenant, with versioning]] features I needed a generic service to handle the adding of a new user to the application. I therefore created a interface called [`IAuthenticationAddUserManager`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/AddUsersServices/Authentication/IAuthenticationAddUserManager.cs) which can provide a common add user service that (potentially) can work with any ASP.NET Core authentication handler.
+To make a generic version of the [[Invite new user service]] and [[Sign up for a new tenant, with versioning]] features I needed a generic service to handle the adding of a new user to the application. I therefore created a interface called [`IAddNewUserManager`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/AddUsersServices/Authentication/IAddNewUserManager.cs) which can provide a common add user service that (potentially) can work with any ASP.NET Core authentication handler.
 
-## Available `IAuthenticationAddUserManager` implementations
+## Available `IAddNewUserManager` implementations
 
-In version 3.3.0 there are only two implementation of the `IAuthenticationAddUserManager` interface. They are:
+In version 3.3.0 there are only two implementation of the `IAddNewUserManager` interface. They are:
 
 - [`IndividualUserAddUserManager<TIdentity>`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/AddUsersServices/Authentication/IndividualUserAddUserManager.cs) which works with the individual user accounts authentication handler. You can find an example using this implementation in Example 3 with both [[Invite new user service]] and [[Sign up for a new tenant, with versioning]] features.
 - [`AzureAdUserManager`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/AddUsersServices/Authentication/AzureAdUserManager.cs) which works with Azure AD authentication handler. You can find an example using this implementation in Example 5 for the [[Invite new user service]] feature. _(NOTE: won't work with Azure AD B2C with social logins)_.
 
-_NOTE: More implementations may be added, or you can build your own by implementing the `IAuthenticationAddUserManager` interface._
+_NOTE: More implementations may be added, or you can build your own by implementing the `IAddNewUserManager` interface._
 
 If you are using the "Invite new user" or "Sign up / with versioning" features you need to manually, e.g.
 
 ```c#
-services.AddTransient<IAuthenticationAddUserManager, AzureAdUserManager>()
+services.AddTransient<IAddNewUserManager, AzureAdUserManager>()
 services.AddTransient<IInviteNewUserService, InviteNewUserService>();
 ```
 
-_NOTE: Typically you register a single implementation of the `IAuthenticationAddUserManager`. It is possible to support multiple authentication handlers, but I haven't shown how to do that. Create an issue if you want to support multiple authentication handlers at the same time._ 
+_NOTE: Typically you register a single implementation of the `IAddNewUserManager`. It is possible to support multiple authentication handlers, but I haven't shown how to do that. Create an issue if you want to support multiple authentication handlers at the same time._ 
 
-## A look at the `IAuthenticationAddUserManager` as an authentication handler provider  
+## A look at the `IAddNewUserManager` as an authentication handler provider  
 
-The `IAuthenticationAddUserManager` has three methods that should be called in order. They are:
+The `IAddNewUserManager` has three methods that should be called in order. They are:
 
 ### 1. `CheckNoExistingAuthUserAsync`
 
