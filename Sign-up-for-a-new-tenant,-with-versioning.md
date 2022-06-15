@@ -12,8 +12,8 @@ This makes it easy for anyone sign up to your application - this type of approac
 The "sign up / versioning" feature uses two services in the [AuthPermissions.SupportCode](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/AuthPermissions.SupportCode) namespace.
 
 - The `ISignInAndCreateTenant` \ `SignInAndCreateTenant`, which implements the “sign up / versioning” service.
-- The `IAuthenticationAddUserManager` service which the `SignInAndCreateTenant` relies on for adding a new user - !!!
-- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`IGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/IGetDatabaseForNewTenant.cs) interface. 
+- The `IAuthenticationAddUserManager` service which the `SignInAndCreateTenant` relies on for adding a new user - see [[Add New User adapter]] for more on this service.
+- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`IGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/IGetDatabaseForNewTenant.cs) interface - see [IGetDatabaseForNewTenant docs](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Managing-sharding-databases#igetdatabasefornewtenant-service) for more on this service.
 
 Any code in the AuthPermissions.SupportCode project has to be manually, and the code shown below is taken from Example 3 during the registering of the service to use in your ASP.NET Core application.
 
@@ -28,7 +28,7 @@ services.AddTransient<IGetDatabaseForNewTenant, YourVersionOfThisService>();
 Note that the `IAuthenticationAddUserManager` service uses an implementation called `IndividualUserAddUserManager<IdentityUser>` which works with applications using the individual user accounts authenticate provider. Version 3.3.0 only contains two implementations of the `IAuthenticationAddUserManager` interface. They are:
 
 - `IndividualUserAddUserManager<TIdentity>` which works with the individual user accounts authenticate provider.
-- `AzureAdUserManager` which works with Azure AD authenticate provider _(NOTE: won't work with Azure AD B2C with social logins).
+- `AzureAdUserManager` which works with Azure AD authenticate provider _(NOTE: won't work with Azure AD B2C with social logins)_.
 
 More implementations may be added, or you can build your own by implementing the `IAuthenticationAddUserManager` interface.
 
