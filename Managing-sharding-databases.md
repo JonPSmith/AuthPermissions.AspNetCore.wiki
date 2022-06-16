@@ -55,13 +55,15 @@ The signature of the `FindBestDatabaseInfoNameAsync` method is shown below:
 Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool hasOwnDb, string region, string version = null);
 ```
 
-There are so many options on how you would pick a the right database to use that there isn't a standard solution. The demo code shown below gives an example of what you might do. The demo code supports the hybrid approach (Shading and non-sharding tenants) but doesn't have multiple database servers spread of geographically. Its goals are:
+### Example of the `IGetDatabaseForNewTenant` service
+
+There are so many options on how you would pick a the right database that there isn't a standard solution. The demo code shown below gives an example of what you might do. The demo code supports the hybrid approach (Shading and non-sharding tenants) but doesn't have multiple database servers spread of geographically. Its goals are:
 
 - Pack all the non-sharding tenants into a database, but not more than 50 tenants.
 - Sharding tenants take any empty database.
 - If no databases are available it returns an error (you could create a new database and also update the database information in the shardingsettings.json file, but that depends on your production system)
 
-Here is a demo code, which you can find at [DemoGetDatabaseForNewTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/DemoGetDatabaseForNewTenant.cs).
+_NOTE: The demo code can be found at [DemoGetDatabaseForNewTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/DemoGetDatabaseForNewTenant.cs)._
 
 ```c#
 public async Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool hasOwnDb, string region, string version = null)
