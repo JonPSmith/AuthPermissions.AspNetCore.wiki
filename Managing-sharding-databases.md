@@ -29,7 +29,12 @@ These are simple to understand. They alter the `shardingsettings.json` file cont
 
 ## `IGetDatabaseForNewTenant` service
 
-This service has one method called `FindBestDatabaseInfoNameAsync` which is used in the [[Sign up for a new tenant, with versioning]] feature when the multi-tenant application is using sharding. In this case you need a service as it will be called to obtain the DatabaseInfoName for the new tenant, and you need to manually register this service as its not part of the AuthP setup, e.g.
+This service has one method called `FindBestDatabaseInfoNameAsync` which is used in the [[Sign up for a new tenant, with versioning]] feature when the multi-tenant application is using [sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) and its job is to return the name of the `DatabaseInformation` which defines the database the tenant should created in. This is a complex calculation because there many options:
+
+- Does the tenant need a dedicated database, or does it go into a database that has multiple tenants in it? (see [this diagram](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements))
+- Are you using multiple database servers spread of geographically? In this case you want to pick the nearest server / database. 
+
+There is no one solution to this as it depends on your application, so the AuthP library defines the [`IGetDatabaseForNewTenant` interface](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/IGetDatabaseForNewTenant.cs) and you need to implement and then manually register your service, e.g.
 
 ```c#
 //manually add services from the AuthPermissions.SupportCode project
@@ -50,7 +55,13 @@ The signature of the `FindBestDatabaseInfoNameAsync` method is shown below:
 Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool hasOwnDb, string region, string version = null);
 ```
 
-There are so many options on how you would pick a the right database to use that there isn't a standard solution. The demo code shown below gives an example of what you might do. In this demo it tries to put all the non-sharding tenants into databases that already have non-sharding tenants, but won't add more than 50 non-sharding tenants into one database. 
+There are so many options on how you would pick a the right database to use that there isn't a standard solution. The demo code shown below gives an example of what you might do. The demo code supports the hybrid approach (Shading and non-sharding tenants) but doesn't have multiple database servers spread of geographically. Its goals are:
+
+- Pack all the non-sharding tenants into a database, but not more than 50 tenants.
+- Sharding tenants take any empty database.
+- If no databases are available it returns an error (you could create a new database and also update the database information in the shardingsettings.json file, but that depends on your production system)
+
+Here is a demo code, which you can find at [DemoGetDatabaseForNewTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/DemoGetDatabaseForNewTenant.cs).
 
 ```c#
 public async Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool hasOwnDb, string region, string version = null)
@@ -83,5 +94,3 @@ public async Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool has
     return status;
 }
 ```
-
-_NOTE: In this demo code it returns an error if no suitable database can be found. But you could add extra code to create a new database and also update the database information in the shardingsettings.json file._
