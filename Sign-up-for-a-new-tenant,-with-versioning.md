@@ -1,11 +1,13 @@
-Version 3.3.0 of the AuthP library provides a service that allows an external user to sign up for a new tenant. This service also contains an optional feature called _versioning_ where you can provide tenants with different features (and prices). This allows an new user to:
+Version 3.3.0 of the AuthP library provides a service that allows an external user to sign up for a new tenant. This makes it easy for anyone sign up to your application - this type of approach is called _self-service provisioning_. The service also contains an optional feature called _versioning_ where you can provide tenants with different features (and prices). This allows an new user to:
 
 - Create a new tenant for their company / organisation 
    - If your application uses versioning, the the new user can choose (and pay) for the version they suite them
 - The new user is registered to your application and is linked to new tenant
    - And optionally the new user can designated as an _tenant admin_, which allows that user to manage the users within their tenant 
 
-This makes it easy for anyone sign up to your application - this type of approach is called _self-service provisioning_.
+The service supports all types of tenants (single-level, hierarchical, non-sharding/sharding/hybrid) and via the [[add New User adapter]] it can work with different ASP.NET Core authentication handlers.
+
+
 
 ## Setup the “sign up / versioning” service
 
