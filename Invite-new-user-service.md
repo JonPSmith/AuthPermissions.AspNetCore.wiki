@@ -2,7 +2,7 @@ Version 3.3.0 of the AuthP library provides a service that allows an existing us
 
 _NOTE: [This section](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part2-administration/#administration-use-in-an-authps-multi-tenant-application) of one of the multi-tenant articles explains the different admin types within a multi-tenant application._
 
-The "invite a user" feature is provided by the `IInviteNewUserService` and works with any type of application: normal app, or a multi-tenant app of any type, i.e. single-level, hierarchical and / or sharding.
+The "invite a user" feature is provided by the `IInviteNewUserService` and works with any type of application: normal app, or a multi-tenant app of any type, i.e. single-level, hierarchical and / or sharding and via the [add New User adapter](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Add-New-User-adapter) it can work with different ASP.NET Core authentication handlers.
 
 [Example 3](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.MvcWebApp.IndividualAccounts) contains the "invite a user" feature which uses individual user accounts authenticate. [Example 5](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example5.MvcWebApp.AzureAdB2C) also uses the "invite a user" feature, but linking to Azure AD for authenticate.
 
