@@ -75,15 +75,13 @@ You register that you are using the Azure AD authentication provider, by adding 
 
 ```c#
 services.RegisterAuthPermissions<Example4Permissions>()
-    .AzureAdAuthentication(AzureAdSettings.AzureAdDefaultSettings(false)) 
+    .AzureAdAuthentication(AzureAdSettings.AzureAdDefaultSettings()) 
     //... other methods left out
 ```
 
-The [`AzureAdSettings` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/OpenIdCode/AzureAdSettings.cs) contains a set of settings to define the Azure AD claims to find the UserId, Email, and UserName, plus various settings to alter how the Azure AD authentication provider works. The `AzureAdDefaultSettings` method uses the normal settings for a Azure AD, and has two extra properties to control the Azure AD authentication provider - they are:
+The [`AzureAdSettings` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/OpenIdCode/AzureAdSettings.cs) contains a set of settings to define the Azure AD claims to find the UserId, Email, and UserName, plus various settings to alter how the Azure AD authentication provider works. The `AzureAdDefaultSettings` method uses the normal settings for a Azure AD, has one optional property to control the Azure AD authentication provider with is the string `authenticationSchemeName` parameter
 
-a. REQUIRED: `bool addNewUserIfNotPresent` parameter: If true and the logging in user isn't in the AuthP users, then a new AuthP user is created. This is useful for applications where new users can sign up, e.g. applications using [B2C Azure AD](https://docs.microsoft.com/en-us/azure/active-directory-b2c/overview). If your Azure AD is for a company, then new users are added to Azure AD via Microsoft commands - in this case you would most likely set the `addNewUserIfNotPresent` to false and use the Sync approach shown in the next section.
-
-b. OPTIONAL: `string authenticationSchemeName` parameter: This defaults to the `OpenIdConnectDefaults.AuthenticationScheme` value which should be the same as the string used to define that you are using the Azure AD authentication provider (see code startup code below). If you are registering multiple authentication providers, then the `authenticationSchemeName` parameter should be set to the same string as the Azure AD authentication provider registration.
+The `authenticationSchemeName` defaults to the `OpenIdConnectDefaults.AuthenticationScheme` value which should be the same as the string used to define that you are using the Azure AD authentication provider (see code startup code below). If you are registering multiple authentication providers, then the `authenticationSchemeName` parameter should be set to the same string as the Azure AD authentication provider registration.
 
 ```c#
 services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
@@ -143,5 +141,6 @@ Again, I don't think you need this as you can get the UserId of the user you wan
 # Additional resources
 
 - [[Authentication explained]]
+- [[Add New User adapter]]
 - [[Bulk Load admin]]
 
