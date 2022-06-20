@@ -8,6 +8,7 @@
    * [4. Hierarchical multi-tenant](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-hierarchical-multi-tenant-apps/)
    * [5. Advanced technique](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/)
    * [6. Sharding multi-tenant setup](https://www.thereformedprogrammer.net/part6-using-sharding-to-build-multi-tenant-apps-using-asp-net-core-and-ef-core/)
+   * [7. Three ways to add new users](https://www.thereformedprogrammer.net/three-ways-to-securely-add-new-users-to-an-application-using-the-authp-library/)
 * [Article: Roles/Permissions](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
 * [Video: JWT Token refresh](https://www.youtube.com/watch?v=DtfNUHgwKyU)
 * [Video: Multi-tenant apps](https://www.youtube.com/watch?v=-3hPnGFhY7E)
