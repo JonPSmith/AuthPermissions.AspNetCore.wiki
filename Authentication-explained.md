@@ -27,4 +27,5 @@ Over time I might add links to other ASP.NET Core authentication providers, but 
 # Next steps
 
 - [[Setup Authentication]]
+- [[Add New User adapter]]
 
