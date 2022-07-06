@@ -37,9 +37,24 @@ You must start with the `RegisterAuthPermissions<TEnum>` method. This starts the
 
 1. It allows you to tell AuthP what enum contains your Permissions.  
 _NOTE: This method will throw an exception you Permissions the enum has the `: ushort` applied to it._
-2. You can set the AuthP's options. At the moment there are
-    1. Setting up AuthP's JWT Token, and optional JWT refresh value (see [[JWT Token configuration]]).
-    2. Setting up AuthP's multi-tenant feature (see [[Multi tenant configuration]] for the options).
+2. You can set the AuthP's options, i.e. setting parameters in the [AuthPermissionsOptions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.BaseCode/AuthPermissionsOptions.cs) class.
+
+Here is the Example3 usage of the 
+
+```c#
+services.RegisterAuthPermissions<Example3Permissions>(options =>
+   {
+       //This define a single-level multi-tenant app
+       options.TenantType = TenantTypes.SingleLevel; 
+       //This turns on an admin feature allowing app users to access a tenant's data
+       options.LinkToTenantType = LinkToTenantTypes.OnlyAppUsers; 
+       //sets EncryptionKey used in "invite user" feature 
+       options.EncryptionKey = _configuration[nameof(AuthPermissionsOptions.EncryptionKey)];
+       //Provides a secondary global resource to lock when migrating on startup
+       options.PathToFolderToLock = _env.WebRootPath; 
+   })
+   // ... rest of the setup left out 
+```
 
 ### Authentication 
 
