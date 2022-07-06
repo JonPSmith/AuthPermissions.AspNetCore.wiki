@@ -39,7 +39,7 @@ You must start with the `RegisterAuthPermissions<TEnum>` method. This starts the
 _NOTE: This method will throw an exception you Permissions the enum has the `: ushort` applied to it._
 2. You can set the AuthP's options, i.e. setting parameters in the [AuthPermissionsOptions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.BaseCode/AuthPermissionsOptions.cs) class.
 
-Here is the Example3 usage of the 
+Here is the Example3 usage which defines the `Example3Permissions` Permissions and sets some options.
 
 ```c#
 services.RegisterAuthPermissions<Example3Permissions>(options =>
