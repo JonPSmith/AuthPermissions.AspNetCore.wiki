@@ -4,6 +4,8 @@ ASP.NET Core supports JSON Web Token (JWT) Bearer Token (shortened to 'JWT Token
 2. There is no "log out" with a normal JWT Token - it will be valid until JWT Token lifetime is has run out.
 3. Any data in the JWT Token are, by default, not encrypted.
 
+_NOTE: The implantation of the JWT Token refresh only supports one user logging in. See [my comment](https://github.com/JonPSmith/AuthPermissions.AspNetCore/issues/54#issuecomment-1197835523) in issue #54._ 
+
 ## 1. A solution to the long lifetime of the JWT Token
 
 The recommended way to deal with the long lifetime is to use what is called a _JWT Refresh Token_. Many people have written about this, and the AuthP JWT Refresh Token version is based on [Rui Figueiredo](https://www.blinkingcaret.com/2018/05/30/refresh-tokens-in-asp-net-core-web-api/) and [Mohamad Lawand](https://dev.to/moe23/refresh-jwt-with-refresh-tokens-in-asp-net-core-5-rest-api-step-by-step-3en5) articles.
