@@ -88,7 +88,11 @@ You can see the [`RefreshAuthentication` method in Example2's `AuthenticateContr
 
 ### 3b-3. Front-end code to execute a refresh.
 
-I'm not an expert on front-end code so I can't speak to this, but a google of "jwt token refresh angular", "jwt token refresh react" and so on returns some useful articles.
+I'm not an expert on front-end code so I can't speak to this, but a google of "jwt token refresh angular", "jwt token refresh react" and so on returns some useful articles. Call this a) when a user logs out, or b) you want to log out an active user when the JTW times out.
+
+## Revoking a user's refresh Token
+
+There is a service with the interface [`IDisableJwtRefreshToken`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/IDisableJwtRefreshToken.cs) which allows you to revoke a refresh Token. 
 
 ## EXTRA: Sending the current user's Permissions to the front-end
 
