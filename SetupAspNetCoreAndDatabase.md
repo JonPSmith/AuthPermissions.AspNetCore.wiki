@@ -49,7 +49,20 @@ In cases where you want to migrate and/or seed your own database on startup, the
 
 If you want to create a startup service you need to create a class that inherits the [`IStartupServiceToRunSequentially`](https://github.com/JonPSmith/RunStartupMethodsSequentially/blob/main/RunMethodsSequentially/IStartupServiceToRunSequentially.cs) interface. I recommend you read [this section](https://www.thereformedprogrammer.net/how-to-safely-apply-an-ef-core-migrate-on-asp-net-core-startup/#2-create-your-startup-services) of the article about the Net.RunMethodsSequentially library which covers this in detail. You can also find a number of implemented startup services in the AuthP's [StartupSevices directory](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/AuthPermissions.AspNetCore/StartupServices) that might help you.
 
-_NOTE: If you want to run EF Core's `MigrateAsync` method on startup on your DbContext, then there is a generic startup service called  [`StartupServiceMigrateAnyDbContext<TContext>`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/StartupServices/StartupServiceMigrateAnyDbContext.cs) where you can provide your DbContext class.
+If you want to run EF Core's `MigrateAsync` method on startup on your DbContext, then there is a generic startup service called  [`StartupServiceMigrateAnyDbContext<TContext>`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/StartupServices/StartupServiceMigrateAnyDbContext.cs) where you can provide your DbContext class.
+
+#### WARNING: If you have multiple EF Core multiple DbContexts, then read this
+
+_When using the AuthP library you often have multiple DbContexts, e.g. in Example3 it has 1) the individual users account DbContext, 2) the AuthP DbContext, and 3) the tenant DbContext. In this case you **MUST** ensure each DbContext has a unique named migration table. You can set the name of the DbContext's migration table via the `MigrationsHistoryTable` extension method._
+
+_The AuthP's registering code includes a call to the `MigrationsHistoryTable` when registering the AuthP's Dbcontext, but you need to add a `MigrationsHistoryTable` when registering your tenant data DbContext - see the code below taken from Example3 that sets up the tenant DbContext._
+
+```c#
+services.AddDbContext<InvoicesDbContext>(options =>
+    options.UseSqlServer(
+        configuration.GetConnectionString("DefaultConnection"), dbOptions =>
+    dbOptions.MigrationsHistoryTable(InvoicesDbContextHistoryName)));
+```
 
 ### Registering your startup services 
 
