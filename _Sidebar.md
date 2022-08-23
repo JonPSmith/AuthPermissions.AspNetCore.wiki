@@ -46,7 +46,7 @@
 * [[AuthUser admin service]]
 * [[Single level Multi-Tenant]]
 * [[Hierarchical Multi-Tenant]]
-   - [[Move Tenant to database]]
+   - [[Sharding: Move Tenant to database]]
 * [[Bulk Load admin]]
 
 #### SuportCode
