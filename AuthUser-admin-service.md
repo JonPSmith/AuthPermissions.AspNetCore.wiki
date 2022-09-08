@@ -18,14 +18,14 @@ The `IAuthUsersAdminService` service contains the method called `QueryAuthUsers(
 var queryOfAllUsers = _authUsersAdmin.QueryAuthUsers();
 var allAuthUser = queryOfAllUsers .OrderBy(x => x.Email).ToList();
 ```
-2. But if you provide a `datakey` that isn't null, it return just the users in the multi-tenant that matches the `datakey`, e.g. 
+2. But if you provide a `datakey` that isn't null (i.e the user is linked to a tenant), it return just the users in the multi-tenant that matches the `datakey`, e.g. 
 ```c#
 var dataKey = User.GetAuthDataKeyFromUser();
 var queryUsersYouControl = _authUsersAdmin.QueryAuthUsers(dataKey);
 var theUsersYouControl = queryUsersYouControl .OrderBy(x => x.Email).ToList();
 ```
 
-_NOTE: Option 2 allows you to create an admin user who can only manage users within a specific multi-tenant group (see the `Index` method in [Example4's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) for an example of this approach)._ 
+_NOTE: Option 2 can be used allows you to create an admin user who can only manage users within a specific multi-tenant group (see the `Index` method in [Example4's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) for an example of this approach). The nice part is that an app admin (i.e a user not linked to a tenant) will return a null DataKey, which means the `QueryAuthUsers` will return all the users._ 
 
 The `IQueryable<AuthUser>` query allows you to select the specific parts of the `AuthUser` and its relationships to display to the the admin user. In the Example4 application (which includes multi-tenant) I created a [`AuthUserDisplay` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Models/AuthUserDisplay.cs) which returned the user's info, roles and tenant name. The screenshot below shows this listing when logged in as the 'admin@4uInc.com', which is linked to the "4U Inc." tenant. 
 
