@@ -13,8 +13,17 @@ Here is a list of the various methods in the `IAuthUsersAdminService`.
 
 The `IAuthUsersAdminService` service contains the method called `QueryAuthUsers(string dataKey = null)`. This method returns an `IQueryable<AuthUser>` query.
 
-1. If the `datakey` is null, then the query will include all the `AuthUsers` in the AuthP's database. 
-2. But if you provide a `datakey` it will only return the users in the multi-tenant that matches the `datakey`. 
+1. If the `datakey` is null, then the query will include all the `AuthUsers` in the AuthP's database, e.g.
+```c#
+var queryOfAllUsers = _authUsersAdmin.QueryAuthUsers();
+var allAuthUser = queryOfAllUsers .OrderBy(x => x.Email).ToList();
+```
+2. But if you provide a `datakey` that isn't null, it return just the users in the multi-tenant that matches the `datakey`, e.g. 
+```c#
+var dataKey = User.GetAuthDataKeyFromUser();
+var queryUsersYouControl = _authUsersAdmin.QueryAuthUsers(dataKey);
+var theUsersYouControl = queryUsersYouControl .OrderBy(x => x.Email).ToList();
+```
 
 _NOTE: Option 2 allows you to create an admin user who can only manage users within a specific multi-tenant group (see the `Index` method in [Example4's AuthUsersController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) for an example of this approach)._ 
 
