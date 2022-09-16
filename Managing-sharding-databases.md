@@ -20,7 +20,7 @@ Second, you need to ensure that the sharding settings file isn't overwritten whe
 
 First, since AuthP version 3.4.0, then you can alter the sharding settings file by adding the `Environment.EnvironmentName` to make the sharding settings file's name to be unique to each environment (e.g. Debug, Staging, Production). So for production the sharding settings file name would be "shardingsettings.Production.json". See the setup part of the [[Sharding database settings]] for how you can do that.
 
-But second step is the most important step (but easy to forget) which is to set the file’s “Copy to Output Director” property to “Do not copy”. This stops the database json file being copied in your deployment. You can manually set this via file properties, but I prefer to add a ItemGroup to the ASP.NET Core .csproj file, as shown below.
+But the second step is the most important step (but easy to forget), which is to set the file’s “Copy to Output Director” property to “Do not copy”. This stops the database json file being copied in your deployment. You can manually set this via file properties, but I prefer to add a ItemGroup to the ASP.NET Core .csproj file, as shown below.
 
 ```xml
 <ItemGroup>
@@ -45,6 +45,8 @@ These are simple to understand. They alter the sharding settings file containing
 - `AddDatabaseInfoToJsonFile(info)` - Adds a new database information to the sharding settings file.
 - `UpdateDatabaseInfoToJsonFile(info)` - Updates the database information with the given `Name`.
 - `RemoveDatabaseInfoToJsonFileAsync(name)` - Removes the database information with the given `Name`.
+
+_NOTE: Since AuthP version 3.4.0 any change is executed within a _distributed lock_, which ensures that simultaneous updates don't write over each over and loose data. See the [section in my article](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#4-write-to-the-database-json-file-within-a-distributed-lock) that gives you more information on the distributed lock._
 
 ## `IGetDatabaseForNewTenant` service
 
@@ -101,3 +103,8 @@ public async Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool has
     return status;
 }
 ```
+
+# Additional resources
+
+- [[Sharding database settings]]
+- [[Part of article explaining how sharding works]](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database)  
