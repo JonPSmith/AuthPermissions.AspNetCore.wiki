@@ -1,19 +1,38 @@
-The AuthP library has a `AuthPermissions.SupportCode.ShardingServices` namespace which contains services for managing multi-tenant applications that use Sharding. There are two services: `AccessDatabaseInformation` and `IGetDatabaseForNewTenant`. 
+When you add the enum `TenantTypes.AddSharding` to the `options.TenantType` during registation of the the AuthP library various sharding services such as the code to **read** the sharding settings file to create the correct connection string for each tenant user access. But there are two services within the `AuthPermissions.SupportCode.ShardingServices` namespace that **updates** the sharding settings file and this document describes what they do and how to register them. The two services are:
+
+- `AccessDatabaseInformation` service: This service provides methods to read, add, update, and remove the database information held in the  sharding settings.json file
+-  `IGetDatabaseForNewTenant` service (optional): If you are using the [[Sign up for a new tenant, with versioning]] feature in your sharding multi-tenant application you need to create some code that selects / creates a database to hold the new tenant's data.
+
+The rest of this document explains how to register and use each service.
 
 ## `AccessDatabaseInformation` service
 
-This service provides methods to a) obtain information about the databases using an a Sharding application, and b) methods to add, update, and remove the database information held in the `shardingsettings.json` file in development and production. 
+### Setup / registration of this service 
 
-NOTE: You need to manually register this service as its not part of the AuthP setup. See this code from the application's `Program` class.
+First, you need to manually register this service as its not part of the AuthP setup. See this code from Example6's ASP.NET Core `Program` class.
 
 ```c#
 //manually add services from the AuthPermissions.SupportCode project
 builder.Services.AddTransient<IAccessDatabaseInformation, AccessDatabaseInformation>();
 ```
 
+Second, you need to ensure that the sharding settings file isn't overwritten when the application is deployed, because the sharding settings file will already contain data that you want to keep. There are two things you should do to ensure the  
+
+First, since AuthP version 3.4.0, then you can alter the sharding settings file by adding the `Environment.EnvironmentName` to make the sharding settings file's name to be unique to each environment (e.g. Debug, Staging, Production). So for production the sharding settings file name would be "shardingsettings.Production.json". See the setup part of the [[Sharding database settings]] for how you can do that.
+
+But second step is the most important step (but easy to forget) which is to set the file’s “Copy to Output Director” property to “Do not copy”. This stops the database json file being copied in your deployment. You can manually set this via file properties, but I prefer to add a ItemGroup to the ASP.NET Core .csproj file, as shown below.
+
+```xml
+<ItemGroup>
+	<Content Update="shardingsettings.Production.json">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Content>
+</ItemGroup>
+```
+
 ### a) Method to obtain data about the databases
 
-The `ReadShardingSettingsFile` method reads the information in the `shardingsettings.json` file. This is used internally but is also useful for the admin user to see what the `shardingsettings.json` file. The screenshot below comes from  `Example6.MvcWebApp.Sharding` web application. If you log in as an application admin user and click the Auth Admin -> List database info. 
+The `ReadShardingSettingsFile` method reads the information in the sharding settings file. This is used internally but is also useful for the admin user to see what the sharding settings file. The screenshot below comes from  `Example6.MvcWebApp.Sharding` web application. If you log in as an application admin user and click the Auth Admin -> List database info. 
 
 ![List database information](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ListDatabaseInformation.png)
 
@@ -21,9 +40,9 @@ The code for these can be found in the `ShardingController` class of Example 6.
 
 ### b) Methods to add, update, and remove the database information 
 
-These are simple to understand. They alter the `shardingsettings.json` file containing all the database information.
+These are simple to understand. They alter the sharding settings file containing all the database information.
 
-- `AddDatabaseInfoToJsonFile(info)` - Adds a new database information to the `shardingsettings.json` file.
+- `AddDatabaseInfoToJsonFile(info)` - Adds a new database information to the sharding settings file.
 - `UpdateDatabaseInfoToJsonFile(info)` - Updates the database information with the given `Name`.
 - `RemoveDatabaseInfoToJsonFileAsync(name)` - Removes the database information with the given `Name`.
 
@@ -41,29 +60,15 @@ There is no one solution to this as it depends on your application, so the AuthP
 builder.Services.AddTransient<IGetDatabaseForNewTenant, YourGetDatabaseCode>();
 ```
 
-The signature of the `FindBestDatabaseInfoNameAsync` method is shown below:
-
-```c#
-/// <summary>
-/// This will look for a database for a new tenant when <see cref="TenantTypes.AddSharding"/> is on
-/// The job of this method that will return a DatabaseInfoName for the database to use, or an error if can't be found
-/// </summary>
-/// <param name="hasOwnDb">If true the tenant needs its own database. False means it shares a database.</param>
-/// <param name="region">If not null this provides geographic information to pick the nearest database server.</param>
-/// <param name="version">Optional: provides the version name in case that effects the database selection</param>
-/// <returns>Status with the DatabaseInfoName, or error if it can't find a database to work with</returns>
-Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool hasOwnDb, string region, string version = null);
-```
-
 ### Example of the `IGetDatabaseForNewTenant` service
 
-There are so many options on how you would pick a the right database that there isn't a standard solution. The demo code shown below gives an example of what you might do. The demo code supports the hybrid approach (Shading and non-sharding tenants) but doesn't have multiple database servers spread of geographically. Its goals are:
+As explained, there isn't a standard solution so you need to implement your own, but help you there is some demo code with examples of what you might do. The demo code supports the hybrid approach (Shading and non-sharding tenants) but doesn't have multiple database servers spread of geographically. Its goals are:
 
 - Pack all the non-sharding tenants into a database, but not more than 50 tenants.
 - Sharding tenants take any empty database.
 - If no databases are available it returns an error (you could create a new database and also update the database information in the shardingsettings.json file, but that depends on your production system)
 
-_NOTE: The demo code can be found at [DemoGetDatabaseForNewTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/DemoGetDatabaseForNewTenant.cs)._
+Here is the code from the can be found at [DemoGetDatabaseForNewTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/DemoGetDatabaseForNewTenant.cs) class.
 
 ```c#
 public async Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool hasOwnDb, string region, string version = null)
