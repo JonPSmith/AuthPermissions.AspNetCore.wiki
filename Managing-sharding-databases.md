@@ -107,4 +107,4 @@ public async Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool has
 # Additional resources
 
 - [[Sharding database settings]]
-- [[Part of article explaining how sharding works]](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database)  
+- [This part of article](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database) which explains how the sharding setting is managed.
