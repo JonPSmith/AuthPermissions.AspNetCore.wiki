@@ -59,9 +59,11 @@ The code below registers the two services to manage the "update on change" featu
 
 ```c#
 //triggers the "update claims on a change" feature
-builder.Services.AddSingleton<IDatabaseStateChangeEvent, TenantKeyOrShardChangeService>(); //triggers the "update claims on a change" feature
+builder.Services.AddSingleton<IDatabaseStateChangeEvent, 
+     TenantKeyOrShardChangeService>();
 //used for "update claims on a change" feature
-builder.Services.AddSingleton<IGlobalChangeTimeService, GlobalChangeTimeService>();   
+builder.Services.AddSingleton<IGlobalChangeTimeService, 
+     GlobalChangeTimeService>();   
 ```
 
 # Additional resources 
