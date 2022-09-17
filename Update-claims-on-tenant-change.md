@@ -5,15 +5,32 @@ The AuthP's multi-tenant code contains two commands that change the user's tenan
 
 When one of these commands are run, then the user's tenant claim(s) are now out of date. This document describes the optional code that can update a user's tenant claim(s) on a change of a tenant data is changed. Example 4 contains the "update on change" feature and code shown in this document comes from there.
 
-_NOTE: At this time this approach **doesn't work** for applications using JWT Bearer Token. If you need this to work with JWT Bearer Tokens, then raise a issue about this and I can suggest some things you could do to make it work with JWT Bearer Tokens.  
+The diagram below explains this feature works:
 
-## 1. Setup 
+![Update Claims On Tenant Change](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/UpdateClaimsOnTenantChange.png)
 
-This is an optional feature, so you need to register the various services for this feature. The code below shows the two parts you need to add. I do this because the first part (FileStore distributed database) is used in other features too. 
+_NOTE: At this time this approach **doesn't work** for applications using JWT Bearer Token. If you need this to work with JWT Bearer Tokens, then raise a issue about this and I can suggest some things you could do to make it work with JWT Bearer Tokens._ 
 
-### 1.a Adding the FileStore distributed database
+This is an optional feature, so you need to register the various services for this feature. The code below shows the three parts you need to add to the ASP.NET Core `Program class`. Once all the code is registered, then it automatically updates a tenant's claims on a change.  
 
-The "update on change" feature needs to set a value to say that something has changed at time T. As this value has to be read on every HTTP request it needs to be fast, which is why my [FileStore distributed cache](https://github.com/JonPSmith/Net.DistributedFileStoreCache) library which has read times of ~25 ns. The code below registers the FileStore cache in your Program class.
+## 1. Intercept the Authorization stage
+
+To change a user's claims you need to intercept the Authorization stage and run some code that will update the user's claims an create a new Authentication cookie. The code below shows how to do this when using individual user accounts authentication - if you are using other approaches like OAuth2 or OpenId, then see [this section](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/#1-adding-extra-claims-on-to-authentication-handlers-on-login) on one of my articles.  
+
+```c#
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    //all the logged-in users will have their claims checked 
+    options.Events.OnValidatePrincipal = 
+        TenantChangeCookieEvent.UpdateClaimsIfSomethingChangesAsync;
+});
+```
+
+_NOTE: You can see the code that updates the user's claims when using individual user accounts authentication in the [TenantChangeCookieEvent](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/TenantChangeCookieEvent.cs)._
+
+## 2. Adding the FileStore distributed database
+
+The "update on change" feature needs to set a value to say that something has changed at time T. As this value has to be read on every HTTP request it needs to be fast, and in version 3.4.0 I used my [FileStore distributed cache](https://github.com/JonPSmith/Net.DistributedFileStoreCache) library which has read times of ~25 ns. The code below registers the FileStore cache in your Program class.
 
 ```c#
 //This is used to set app statue as "Down" and tenant as "Down",
@@ -34,12 +51,19 @@ We also want the FileStore cache to work like a database, that is the data shoul
   </ItemGroup>
 ``` 
 
-### 1.b Register the services
+_NOTE: The FileStore distributed cache (in database mode) is also used in the [["Down for maintenance" feature]]. 
 
-The code below registers the two services to manage the  
+## 3. Register the services
+
+The code below registers the two services to manage the "update on change" feature. Note that the [`TenantKeyOrShardChangeService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/TenantKeyOrShardChangeService.cs) class detect changes to the `Tenant`'s properties that effect a tenant user's data claim(s), but this could detect any database 
 
 ```c#
 //triggers the "update claims on a change" feature
 builder.Services.AddSingleton<IDatabaseStateChangeEvent, TenantKeyOrShardChangeService>(); //triggers the "update claims on a change" feature
 //used for "update claims on a change" feature
 builder.Services.AddSingleton<IGlobalChangeTimeService, GlobalChangeTimeService>();   
+```
+
+# Additional resources 
+
+- [["Down for maintenance" feature]]
