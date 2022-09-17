@@ -4,7 +4,7 @@ _NOTE: [This section](https://www.thereformedprogrammer.net/building-asp-net-cor
 
 The "invite a user" feature is provided by the `IInviteNewUserService` and works with any type of application: normal app, or a multi-tenant app of any type, i.e. single-level, hierarchical and / or sharding and via the [add New User adapter](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Add-New-User-adapter) it can work with different ASP.NET Core authentication handlers.
 
-[Example 3](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.MvcWebApp.IndividualAccounts) contains the "invite a user" feature which uses individual user accounts authenticate. [Example 5](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example5.MvcWebApp.AzureAdB2C) also uses the "invite a user" feature, but linking to Azure AD for authenticate.
+[Example 3](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.MvcWebApp.IndividualAccounts) and [Example5( contains the "invite a user" feature which uses individual user accounts authenticate. [Example 5](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example5.MvcWebApp.AzureAdB2C) also uses the "invite a user" feature, but linking to Azure AD for authenticate.
 
 ## Setup "invite a user" feature
 
@@ -40,6 +40,7 @@ Typically some sort of admin user can create an invite - this is controlled by a
    - If the user is an app admin, then you can:
       - Set it to a Tenant value, which will make the invited user is linked to that tenant
       - Set it to null, which will make the invited user NOT linked to a tenant - useful for adding app admin or customer support users.
+- **Expiration**: Version 3.4.0 added a expiration time on the invite. The screenshot below shows the default range of expiration times, but you can create your own range. 
  
 Here is an example of a single-level multi-tenant application where you define the new user's email and Roles (the TenantId is automatically taken from the tenant admin).
 
@@ -65,7 +66,8 @@ public async Task<ActionResult> InviteUser([FromServices]IAuthTenantAdminService
 public async Task<ActionResult> InviteUser([FromServices] IInviteNewUserService inviteUserServiceService, 
     InviteUserSetup data)
 {
-    var addUserData = new AddNewUserDto { Email = data.Email, Roles = data.RoleNames}; 
+    var addUserData = new AddNewUserDto { Email = data.Email, Roles = data.RoleNames
+        TimeInviteExpires = data.InviteExpiration}; 
     var status = await inviteUserServiceService
         .CreateInviteUserToJoinAsync(addUserData, User.GetUserIdFromUser());
     if (status.HasErrors)
@@ -89,7 +91,7 @@ public string AbsoluteAction(IUrlHelper url,
 }
 ```
 
-On clicking the Create Invite button it will return a URL containing the new user's settings in an encrypted parameter called verify - see this example in the screenshot below.
+On clicking the Create Invite button it will return a URL containing the new user's settings in an encrypted parameter called verify - see this example in the screenshot below. Note that if you set a expiration time, then the message tells you went it will expires.
 
 
 ![InviteSingleLevel](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/InviteUserUrl.png)  
