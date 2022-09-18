@@ -51,7 +51,7 @@ We also want the FileStore cache to work like a database, that is the data shoul
   </ItemGroup>
 ``` 
 
-_NOTE: The FileStore distributed cache (in database mode) is also used in the [["Down for maintenance" feature]]. 
+_NOTE: The FileStore distributed cache (in database mode) is also used in the [["Down for maintenance" feature]]._ 
 
 ## 3. Register the services
 
@@ -65,6 +65,8 @@ builder.Services.AddSingleton<IDatabaseStateChangeEvent,
 builder.Services.AddSingleton<IGlobalChangeTimeService, 
      GlobalChangeTimeService>();   
 ```
+
+Once you have registered all three listed the update is triggered by the database change. That is, a change to the Tenant's DataKey or Sharding DatabaseInfoName properties will cause every logged-in user with claims older than the last database change will be updated to the correct claims. 
 
 # Additional resources 
 
