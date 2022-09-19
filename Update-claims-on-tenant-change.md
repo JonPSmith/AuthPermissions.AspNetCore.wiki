@@ -68,6 +68,21 @@ builder.Services.AddSingleton<IGlobalChangeTimeService,
 
 Once you have registered all three listed the update is triggered by the database change. That is, a change to the Tenant's DataKey or Sharding DatabaseInfoName properties will cause every logged-in user with claims older than the last database change will be updated to the correct claims. 
 
+## 3. Add the `AddGlobalChangeTimeClaim` claim
+
+You must register `AddGlobalChangeTimeClaim` claim, which contains the DateTime when the claims were updated. **If you forget to add this claim your application will work, but will be VERY SLOW** because user's claims will be recalculated on every HTTP request.
+
+The code below shows how to register the `AddGlobalChangeTimeClaim` claim.  
+
+```c#
+builder.Services.RegisterAuthPermissions<Example4Permissions>(options =>
+{
+    options.TenantType = ...
+})
+    //... other AuthP register methods left out
+    .RegisterAddClaimToUser<AddGlobalChangeTimeClaim>()
+```
+
 # Additional resources 
 
 - [["Down for maintenance" feature]]
