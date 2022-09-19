@@ -1,6 +1,4 @@
-The AuthP's multi-tenant code contains features to update, delete, move (hierarchical only) and move database (sharding) - see [[Additional resources]] 
-
-All of these changes are done while the application is running, but any user that can change a tenant data could cause problems, which with worse could be corruption of the tenant data! Also, user reading a tenant during a change might contain invalid data. In version 4.3.0 of the AuthP library a feature called "Down for maintenance" feature (sometimes shortened to "down") was added. This document explains how this feature works and what you need to do to use this optional feature.
+The AuthP's multi-tenant code contains features to update, delete, move (hierarchical only) and move database (sharding), which I refer to as _change / move_. All of these changes / moves are done while the application is running, which means that a user could alter the tenant's data during a change / move. This could cause problems to the change / move, of which the worse could be corruption of the tenant data! Also, user reading a tenant during a change might contain invalid data. In version 4.3.0 of the AuthP library a feature called "Down for maintenance" feature (sometimes shortened to "down") was added. This document explains how this feature works and what you need to do to use this optional feature.
 
 ## What the "Down for maintenance" feature does?
 
@@ -10,35 +8,37 @@ The "Down for maintenance" feature contains a way to divert a user's HTTP reques
 
 ![Down for maintenance on tenant 123](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/DownForMaintenanceTenantUpdate.png)
 
-There are four types of "downs", some are 
+The four types of "downs" are described below. The first two are triggered by code, while the last two are manually applied via 
 
-### Change/move tenant database “down”
+#### Change/move tenant database “down”
 
 This is triggered by the `ISetRemoveStatus` service `SetTenantDownWithDelayAsync` before a tenant move is run and released when the move has finished. Any tenant users linked to the tenant being moved will diverted to a "please wait" page while the "down" is in place.
 
-_NOTE: if there is a exception in the move command, then the tenant "down" will still be in place and must be manually removed via the Status controller._
+_NOTE: if there is a exception in the move command, then the tenant "down" will still be in place and must be manually removed via the Status controller. This gives an admin user to check the tenant data is OK before releasing the "down"._
 
-### Manual, tenant database “down”: 
 
-Allows an admin user to manually “down” a tenant database, thus diverting all users linked to the tenant database to a page saying, “stopped by admin”.  Access to the tenant can be restored by an admin manually removing this this “down”.
+#### Tenant database Delete
 
-### Tenant database Delete
-
-This permanently diverts all users linked to the deleted tenant to a page saying, “the tenant is deleted”. This is a permanent divert, but it can be removed manually.
+This permanently diverts all users linked to the deleted tenant to a page saying, “the tenant is deleted”. This is a permanent divert triggered by the `ISetRemoveStatus` service `SetTenantDownWithDelayAsync`, but can only be removed manually.
 
 In AuthP you can't delete a tenant until all of its users are deleted, but an already logged-in tenant user could try to access the tenant. This "down" version makes sure an already logged-in tenant user is caught.
 
-### Manual, application “down”
+#### Manual, tenant database “down”: 
 
-This allows an admin user to manually “down” the whole application. Every user apart from the admin who took the app “down” will be diverted to a page with an explanation and expected time when the app will be available.
+Allows an admin user to manually “down” a tenant database via a page/Web API (in the example code, a StatusController) and diverting all users linked to “downed” tenant database to a page saying, “stopped by admin”.  Access to the tenant can be restored by an admin manually removing this this “down”.
+
+#### Manual, application “down”
+
+This allows an admin user to manually “down” the whole application via a page/Web API (in the example code, a StatusController). Every user apart from the admin who took the app “down” will be diverted to a page with an explanation and expected time when the app will be available.
 
 ## Adding the "down to maintenance" feature to your application
 
-There are three
+There are three parts to adding "down to maintenance" feature to your application:
+
 1. Startup: Registering the services / middleware
 2. Adding a StatusController (or an equivalent Web API) 
 3. Using the ISetRemoveStatus service to set / remove a “down” state 
-Understanding the “down for maintenance” middleware 
+
 
 ### 1. Startup: Registering the services / middleware
 
@@ -75,7 +75,19 @@ app.UseDownForMaintenance();
 
 ### 2. Adding a StatusController (or an equivalent Web API) 
 
-You need a 
+You need pages / APIs to handle the following:
+- For the admin users
+   - Look at all the current “downs” and have the ability to remove any
+   - Manually set the app “down” (with messages for the users)
+   - Manually set a tenant “down”
+- For diverted users
+   - Tenant down while being updated
+   - Tenant down by admin
+   - Tenant is deleted
+   - App Down
+
+
+
 
 
 ## Understanding / changing the “down for maintenance” middleware 
