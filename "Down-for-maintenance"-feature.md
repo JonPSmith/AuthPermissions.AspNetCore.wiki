@@ -86,11 +86,55 @@ You need pages / APIs to handle the following:
    - Tenant is deleted
    - App Down
 
+In the [Example4](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.MvcWebApp.IndividualAccounts) web site (hierarchical tenant design) and [Example6](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example6.MvcWebApp.Sharding) web site (single-level + sharding) I have a controller called StatusController that contains the actions / pages listed above. Please look at the [Example4's `StatusController`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/StatusController.cs) for an example of what you need to create.
 
+_NOTE: the diverted pages are hard coded into the [`RedirectUsersViaStatusData`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/RedirectUsersViaStatusData.cs) class, while the controller’s name can be changed. If you want to have different urls for the diverted pages, then you need to copy the code and register your version of the RedirectUsersViaStatusData class. See the [[Understanding / changing the “down for maintenance” middleware]] section for more on this._
 
+### 3. Using the `ISetRemoveStatus` service to set / remove a “down” state
 
+The [`SetRemoveStatus`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/SetRemoveStatus.cs) class contains the code to set, remove and display the “down” statues in the FileStore distributed cache. This service creates the cache key which defines the type of divert that the user should be diverted to.
+
+The AppDown divert has its own method called `SetAppDown` which takes in the `ManuelAppDownDto` class. This allows the admin user's UserId (which means that user won't be diverted) and a Message and ExpectedTimeDownMinutes properties that the admin user can fill in to let the users what is going on and when the application will be back up. It's also up to the admin user to remove the AppDown divert by selecting that divert shown in list of all diverts provided by the  StatusController Index.
+
+For tenant diverts there is a method called `SetTenantDownWithDelayAsync` which takes various parameters to create the correctly named "down" entry in the FileStore database. It also returns the code to remove the "down" entry after the tenant change has finished - see the code taken from [Example6's `TenantController`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.MvcWebApp.Sharding/Controllers/TenantController.cs)
+
+```c#
+[HttpPost]
+[ValidateAntiForgeryToken]
+[HasPermission(Example6Permissions.MoveTenantDatabase)]
+public async Task<IActionResult> MoveDatabase(ShardingSingleLevelTenantDto input)
+{
+    //This a) sets the tenant down entry and delays (default: 100 ms) to make sure
+    //already running requests have stopped before returning.
+    //It also returns the Func to run after the change has finished. 
+    //This Func will remove the tenant down entry. 
+    var removeDownAsync = await _upDownService
+        .SetTenantDownWithDelayAsync(TenantDownVersions.Update, input.TenantId);
+    var status = await _authTenantAdmin.MoveToDifferentDatabaseAsync(
+        input.TenantId, input.HasOwnDb, input.ConnectionName);
+    //This removes the tenant down entry
+    await removeDownAsync();
+
+    return status.HasErrors
+        ? RedirectToAction(nameof(ErrorDisplay),
+            new { errorMessage = status.GetAllErrors() })
+        : RedirectToAction(nameof(Index), new { message = status.Message });
+}
+``` 
+
+A couple of the tenant downs are slightly different from others. 
+
+- Tenant Delete: In this case you don't don't remove the tenant down after the delete unless there is a error.
+- Hierarchical Move : The hierarchical move needs to lock two parts of the tenant data - the data to be moved and the tenant the data is moved too. The `SetTenantDownWithDelayAsync` method has a optional parameter called `parentId` which set up another tenant "down" entry. See the [Example4's `TenantController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/TenantController.cs) and look at the Post `Move` action.
 
 ## Understanding / changing the “down for maintenance” middleware 
+
+The middleware code is in the [RedirectUsersViaStatusData class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/RedirectUsersViaStatusData.cs) is called on every HTTP request. Its  job is to quickly let through a user if there isn’t an “down” status that effects the current user. 
+
+
+
+
+There are three stages in this middleware to cover each part of the filter. They are: 
 
 
 
