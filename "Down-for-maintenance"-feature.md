@@ -1,0 +1,89 @@
+The AuthP's multi-tenant code contains features to update, delete, move (hierarchical only) and move database (sharding) - see [[Additional resources]] 
+
+All of these changes are done while the application is running, but any user that can change a tenant data could cause problems, which with worse could be corruption of the tenant data! Also, user reading a tenant during a change might contain invalid data. In version 4.3.0 of the AuthP library a feature called "Down for maintenance" feature (sometimes shortened to "down") was added. This document explains how this feature works and what you need to do to use this optional feature.
+
+## What the "Down for maintenance" feature does?
+
+_NOTE There is an article called ["How to change / move databases on a live ASP.NET Core web site"](!!!!!!!!!!!!!!!!!!!!!!) which covers this topic in more detail._ 
+
+The "Down for maintenance" feature contains a way to divert a user's HTTP request to a "please wait" type page, if the data they want to access is set as "down". The figure below shows the case where "tenant 123" is changed / moved within "Down" section which will divert any users linked to "tenant 123" to a "please wait" page, while users not linked to “tenant 123” would work normally. 
+
+![Down for maintenance on tenant 123](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/DownForMaintenanceTenantUpdate.png)
+
+There are four types of "downs", some are 
+
+### Change/move tenant database “down”
+
+This is triggered by the `ISetRemoveStatus` service `SetTenantDownWithDelayAsync` before a tenant move is run and released when the move has finished. Any tenant users linked to the tenant being moved will diverted to a "please wait" page while the "down" is in place.
+
+_NOTE: if there is a exception in the move command, then the tenant "down" will still be in place and must be manually removed via the Status controller._
+
+### Manual, tenant database “down”: 
+
+Allows an admin user to manually “down” a tenant database, thus diverting all users linked to the tenant database to a page saying, “stopped by admin”.  Access to the tenant can be restored by an admin manually removing this this “down”.
+
+### Tenant database Delete
+
+This permanently diverts all users linked to the deleted tenant to a page saying, “the tenant is deleted”. This is a permanent divert, but it can be removed manually.
+
+In AuthP you can't delete a tenant until all of its users are deleted, but an already logged-in tenant user could try to access the tenant. This "down" version makes sure an already logged-in tenant user is caught.
+
+### Manual, application “down”
+
+This allows an admin user to manually “down” the whole application. Every user apart from the admin who took the app “down” will be diverted to a page with an explanation and expected time when the app will be available.
+
+## Adding the "down to maintenance" feature to your application
+
+There are three
+1. Startup: Registering the services / middleware
+2. Adding a StatusController (or an equivalent Web API) 
+3. Using the ISetRemoveStatus service to set / remove a “down” state 
+Understanding the “down for maintenance” middleware 
+
+### 1. Startup: Registering the services / middleware
+
+There are two parts to setup the register the “down for maintenance” feature:
+
+- Registering the “down for maintenance” services
+- Adding the “down for maintenance” middleware.
+
+_NOTE: See [Example4's Program's file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Program.cs) (hierarchical tenant design) or [Example6's Program's file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.MvcWebApp.Sharding/Program.cs) (single-level + sharding) for examples of the setup.
+
+Both parts are applied in the ASP.NET Core Program / Startup code. First is the registering of the FileStore cache, which holds the various “down” statuses, and the [`ISetRemoveStatus`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/ISetRemoveStatus.cs) service, which provide simple methods to add / remove “down” statuses. The code below is added in the startup section that registers services with the .NET dependency injection provider.
+
+```c#
+builder.Services.AddDistributedFileStoreCache(options =>
+{
+    options.WhichVersion = FileStoreCacheVersions.Class;
+}, builder.Environment);
+
+builder.Services.AddTransient<ISetRemoveStatus, SetRemoveStatus>(); 
+```
+
+The “down for maintenance” middleware is added in the “app” part of the ASP.NET Core startup code – see the highlighted line that adds the extra middleware.
+
+```c#
+var app = builder.Build();
+//other app code left out
+
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseDownForMaintenance();
+
+//other code left out
+```
+
+### 2. Adding a StatusController (or an equivalent Web API) 
+
+You need a 
+
+
+## Understanding / changing the “down for maintenance” middleware 
+
+
+
+# Additional resources
+
+- [[Single level Multi Tenant]]
+- [[Hierarchical Multi Tenant]]
+- [[Sharding: Move Tenant to database]] 
