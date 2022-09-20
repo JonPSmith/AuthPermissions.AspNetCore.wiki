@@ -88,7 +88,7 @@ You need pages / APIs to handle the following:
 
 In the [Example4](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example4.MvcWebApp.IndividualAccounts) web site (hierarchical tenant design) and [Example6](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example6.MvcWebApp.Sharding) web site (single-level + sharding) I have a controller called StatusController that contains the actions / pages listed above. Please look at the [Example4's `StatusController`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/StatusController.cs) for an example of what you need to create.
 
-_NOTE: the diverted pages are hard coded into the [`RedirectUsersViaStatusData`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/RedirectUsersViaStatusData.cs) class, while the controller’s name can be changed. If you want to have different urls for the diverted pages, then you need to copy the code and register your version of the RedirectUsersViaStatusData class. See the [[Understanding / changing the “down for maintenance” middleware]] section for more on this._
+_NOTE: the diverted pages are hard coded into the [`RedirectUsersViaStatusData`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/RedirectUsersViaStatusData.cs) class, while the controller’s name can be changed. If you want to have different urls for the diverted pages, then you need to copy the code and register your version of the RedirectUsersViaStatusData class. See the [[Changing the “down for maintenance” middleware]] section for more on this._
 
 ### 3. Using the `ISetRemoveStatus` service to set / remove a “down” state
 
@@ -127,14 +127,13 @@ A couple of the tenant downs are slightly different from others.
 - Tenant Delete: In this case you don't don't remove the tenant down after the delete unless there is a error.
 - Hierarchical Move : The hierarchical move needs to lock two parts of the tenant data - the data to be moved and the tenant the data is moved too. The `SetTenantDownWithDelayAsync` method has a optional parameter called `parentId` which set up another tenant "down" entry. See the [Example4's `TenantController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.MvcWebApp.IndividualAccounts/Controllers/TenantController.cs) and look at the Post `Move` action.
 
-## Understanding / changing the “down for maintenance” middleware 
+## Changing the “down for maintenance” middleware 
 
-The middleware code is in the [RedirectUsersViaStatusData class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/RedirectUsersViaStatusData.cs) is called on every HTTP request. Its  job is to quickly let through a user if there isn’t an “down” status that effects the current user. 
+The middleware code is in the [`RedirectUsersViaStatusData` class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DownStatusCode/RedirectUsersViaStatusData.cs) has code to look for certain "down" entries and diverts to to a preset set of Controller + Action as described in this document. But what if your application needs to be change what the middleware does? For instance, to change the URL of the diverts.
 
+The answer you can change the middleware by creating a new class and register your middleware in the same way as the , i.e `app.UseMyMiddleware()`. Any if your new middleware uses the same "down" key / value format for entries in the FileStore database, then the `ISetRemoveStatus` service will still work
 
-
-
-There are three stages in this middleware to cover each part of the filter. They are: 
+_NOTE: If you plan to replace the middleware code I recommend you read the  [How to change / move databases on a live ASP.NET Core web site](!!!!!!!!!!!!!!!!!!!) article, which covers the "down" key / value format and the various stages in the middleware._ 
 
 
 
