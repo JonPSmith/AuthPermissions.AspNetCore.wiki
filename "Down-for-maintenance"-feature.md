@@ -68,7 +68,8 @@ var app = builder.Build();
 
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseDownForMaintenance();
+//The DownForMaintenance needs the type of multi-tenant the app is using
+app.UseDownForMaintenance(TenantTypes.HierarchicalTenant);
 
 //other code left out
 ```
