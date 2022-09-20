@@ -1,7 +1,6 @@
 ### Welcome to the AuthPermissions.AspNetCore (referred to as AuthP) library documentation.
 
-_NOTE: The documentation **is currently being updated** to Version 3.4.0 of the AuthP library._
-There may some (small) inconsistencies in the documentation while I am updating. 
+_NOTE: The documentation has been updated to Version 3.4.0 of the AuthP library._ 
 
 If you are new to the AuthP then make sure to have had a look at the [Readme file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/README.md) which gives an overview of what the library, and the [Roadmap discussions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/discussions/2) for future plans and limitations.
 
@@ -51,7 +50,8 @@ This is a ASP.NET Core MVC application using the Individual Accounts authenticat
 
 This is a ASP.NET Core MVC application using the Individual Accounts authentication provider with Cookie authentication. Look at this example for:
 
-- how to use AuthP to create a hierarchical multi-tenant system.
+- How to use AuthP to create a hierarchical multi-tenant system.
+- Diverts users from a tenant while its data is moved / changed + plus updating the user's claims after a move.
 - A more substantial application with lots of Permissions, Roles, Tenants and Users.
 - How the AuthP' admin code can be used to control Roles, Users and Tenants.
 
@@ -67,4 +67,5 @@ This is a ASP.NET Core MVC application demonstrating how to spread your tenants 
 
 - Get a list of the databases that you can add / move tenants to - Example6 has 3 and assumes you have localdb on your development computer.
 - Create / move a tenant so that it has its own database. This will make querying that tenant's data.  
+- Diverts users from a tenant while its data is moved / changed + plus updating the user's claims after a move.
 
