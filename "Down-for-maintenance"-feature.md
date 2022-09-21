@@ -4,7 +4,7 @@ In version 4.3.0 of the AuthP library a feature called "Down for maintenance" fe
 
 ## What the "Down for maintenance" feature does?
 
-_NOTE There is an article called ["How to change / move databases on a live ASP.NET Core web site"](https://www.thereformedprogrammer.net/how-to-take-an-asp-net-core-web-site-down-for-maintenance/#3-using-the-isetremovestatus-service-to-set-remove-a-down-state) which covers this topic in more detail._ 
+_NOTE: There is an article called [How to take an ASP.NET Core web site “Down for maintenance”](https://www.thereformedprogrammer.net/how-to-take-an-asp-net-core-web-site-down-for-maintenance/#3-using-the-isetremovestatus-service-to-set-remove-a-down-state) which covers this topic in more detail._ 
 
 The "Down for maintenance" feature contains a way to divert a user's HTTP request to a "please wait" type page, if the data they want to access is set as "down". The figure below shows the case where "tenant 123" is changed / moved within "Down" section which will divert any users linked to "tenant 123" to a "please wait" page, while users not linked to “tenant 123” would work normally. 
 
@@ -136,7 +136,7 @@ The middleware code is in the [`RedirectUsersViaStatusData` class](https://githu
 
 The answer you can change the middleware by creating a new class and register your middleware in the same way as the , i.e `app.UseMyMiddleware()`. Any if your new middleware uses the same "down" key / value format for entries in the FileStore database, then the `ISetRemoveStatus` service will still work
 
-_NOTE: If you plan to replace the middleware code I recommend you read the  [How to change / move databases on a live ASP.NET Core web site](https://www.thereformedprogrammer.net/how-to-take-an-asp-net-core-web-site-down-for-maintenance/#3-using-the-isetremovestatus-service-to-set-remove-a-down-state) article, which covers the "down" key / value format and the various stages in the middleware._ 
+_NOTE: If you plan to replace the middleware code I recommend you read the [4. Understanding the “down for maintenance” middleware](https://www.thereformedprogrammer.net/how-to-take-an-asp-net-core-web-site-down-for-maintenance/#4-understanding-the-down-for-maintenance-middleware) section in the article called How to take an ASP.NET Core web site “Down for maintenance” which covers the various stages in the middleware, and the previous section which covers the key / value format of the "down" entries._ 
 
 
 
