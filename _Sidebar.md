@@ -10,6 +10,7 @@
    * [6. Sharding multi-tenant setup](https://www.thereformedprogrammer.net/part6-using-sharding-to-build-multi-tenant-apps-using-asp-net-core-and-ef-core/)
    * [7. Three ways to add new users](https://www.thereformedprogrammer.net/three-ways-to-securely-add-new-users-to-an-application-using-the-authp-library/)
    * [8. The design of the sharding data](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database)
+   * [9. Down for maintenance article](https://www.thereformedprogrammer.net/how-to-take-an-asp-net-core-web-site-down-for-maintenance/)
 * [Article: Roles/Permissions](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
 * [Video: JWT Token refresh](https://www.youtube.com/watch?v=DtfNUHgwKyU)
 * [Video: Multi-tenant apps](https://www.youtube.com/watch?v=-3hPnGFhY7E)
