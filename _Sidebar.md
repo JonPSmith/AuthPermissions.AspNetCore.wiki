@@ -50,6 +50,7 @@
 * [[Single level Multi-Tenant]]
 * [[Hierarchical Multi-Tenant]]
 * [[Sharding: Move Tenant to database]]
+* [[Multi tenant: Admin access tenant data]]
 * [[Bulk Load admin]]
 
 #### SuportCode
