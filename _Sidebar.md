@@ -1,7 +1,8 @@
 #### Articles / Videos
 
 * [Intro to multi-tenants (ASP.NET video)](https://www.youtube.com/watch?v=-sz49Qwjao8)
-* Multi-tenant articles:
+* Articles in date order:
+   * [0. Roles/Permissions](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
    * [1. Setting up the database](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part1-the-database/)
    * [2. Admin: adding users and tenants](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part2-administration/)
    * [3. Versioning your app](https://www.thereformedprogrammer.net/multi-tenant-apps-with-different-versions-can-increase-your-profits/)
@@ -12,7 +13,6 @@
    * [8. The design of the sharding data](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database)
    * [9. Down for maintenance article](https://www.thereformedprogrammer.net/how-to-take-an-asp-net-core-web-site-down-for-maintenance/)
    * [10: Three ways to refresh claims](https://www.thereformedprogrammer.net/asp-net-core-three-ways-to-refresh-the-claims-of-a-logged-in-user/)
-* [Article: Roles/Permissions](https://www.thereformedprogrammer.net/finally-a-library-that-improves-role-authorization-in-asp-net-core/)
 * [Video: JWT Token refresh](https://www.youtube.com/watch?v=DtfNUHgwKyU)
 * [Video: Multi-tenant apps](https://www.youtube.com/watch?v=-3hPnGFhY7E)
 * [Video: Using Azure AD](https://www.youtube.com/watch?v=5LcNr84YL3Q)
