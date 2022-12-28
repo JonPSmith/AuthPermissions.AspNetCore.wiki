@@ -7,7 +7,7 @@
    * [2. Admin: adding users and tenants](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part2-administration/)
    * [3. Versioning your app](https://www.thereformedprogrammer.net/multi-tenant-apps-with-different-versions-can-increase-your-profits/)
    * [4. Hierarchical multi-tenant](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-hierarchical-multi-tenant-apps/)
-   * [5. Advanced technique](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/)
+   * [5. Advanced technique with claims](https://www.thereformedprogrammer.net/advanced-techniques-around-asp-net-core-users-and-their-claims/)
    * [6. Sharding multi-tenant setup](https://www.thereformedprogrammer.net/part6-using-sharding-to-build-multi-tenant-apps-using-asp-net-core-and-ef-core/)
    * [7. Three ways to add new users](https://www.thereformedprogrammer.net/three-ways-to-securely-add-new-users-to-an-application-using-the-authp-library/)
    * [8. The design of the sharding data](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database)
