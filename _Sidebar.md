@@ -53,7 +53,7 @@
 * [[Multi tenant: Admin access tenant data]]
 * [[Bulk Load admin]]
 
-#### SuportCode
+#### SupportCode
 * [[Managing sharding databases]]
 * [["Down for maintenance" feature]]
 * [[Update claims on tenant change]]
