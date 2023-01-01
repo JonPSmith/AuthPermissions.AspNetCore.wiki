@@ -23,7 +23,7 @@ The AuthP library has lots of options and the table below shows the various grou
 | [Configure](#Configure) | `RegisterAuthPermissions<TEnum>` | Required, first |
 | [Authentication](#Authentication) | `IndividualAccountsAuthentication`<br>`AzureAdAuthentication`<br>`ManualSetupOfAuthentication` | Required, second |
 | [Database](#Database) | `UsingEfCoreSqlServer`<br>`UsingEfCorePostgres`<br>`UsingInMemoryDatabase` | Only one required |
-| [Extra features](#Extra-features) | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent`<br>`ReplaceShardingConnections` | Optional |
+| [Extra features](#Extra-features) | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent`<br>`ReplaceShardingConnections`<br>`SetupAuthPLocalization` | Optional |
 | [Bulk Load](#Bulk-Load) | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
 | [User Admin](#User-Admin) | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
 | [SuperUser](#SuperUser) | `AddSuperUserToIndividualAccounts` | Optional |
@@ -134,6 +134,15 @@ services.RegisterAuthPermissions<MyPermissions>(
     //... other registration methods left out
 ```
 
+#### 4. `SetupAuthPLocalization<TResource>`
+
+This sets up two parts that that the AuthP localization system needs to work. They are:
+
+- The `<TResource>` class provides part of the resource files' name and is required. See more about this in the Usage -> supporting multiple languages section.
+- The `supportedCultures` parameter which is used to control the warning is logged if a resource file/lookup fails on supported cultures. Here are the three options:
+   - You supply an array of culture names your app supports, e.g `new[] { "en", "fr" }`.
+   - You supply an empty array, e.g. `Array.Empty<string>()`. This means no warnings will be logged for fail lookups.
+   - You supply a `null`. This will log a ANY culture that either failed to lookup the key, or that culture isn't supported. This might get you some useful data on your users, but you might also get a LOT of logs!
 
 ### Bulk Load
 
