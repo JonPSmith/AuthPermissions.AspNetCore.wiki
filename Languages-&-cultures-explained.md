@@ -1,4 +1,4 @@
-If you build an application using the AuthP library, then by default any of the messages and errors from the AuthP services will be in generic English. But since version 4.1.0 you can can either:
+If you build an application using the AuthP library, then by default any of the messages and errors from the AuthP services will be in generic English. But since AuthP version 4.1.0 you can can either:
 
 1. Change the messages / errors coming from the internal code into another language.
 2. Or if your application is used in multiple countries you can support many languages.
