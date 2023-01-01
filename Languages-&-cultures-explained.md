@@ -8,9 +8,10 @@ If you build an application using the AuthP library, then by default any of the 
 Version 4.1.0 of AuthP library has a "hidden" localization service, which is turned off by default. This means you can use the AuthP library using English without having to set up the .NET localization services, which isn't a quick thing to set up. But if you want replace the English messages with a different language or support many languages in your application, then you need to:
 
 - Setup the .NET localize service - See [???]
+- Setup resource files for the extra languages - See [???]
 - Register the AuthP localization - See [???]
 
-To make this work I had built a library, called [Net.LocalizeMessagesAndErrors](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors),  that didn't need a developer to set up .NET localization services even if they only wanted English messages. And I have altered [Example1 ASP.NET Core app](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts) which supports both the normal English and a French version of the AuthP's services, plus **some** of the frontend to show English or French depending on the set culture. The figure below shows the same view in English and French - note that the red error message cam from the AuthP's Roles admin code.
+To make this work I had built a library, called [Net.LocalizeMessagesAndErrors](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors), that didn't need a developer to set up .NET localization services even if they only wanted English messages. And I have altered the [Example1 ASP.NET Core app](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example1.RazorPages.IndividualAccounts) to support both the normal English and a French version of the AuthP's services, plus **some** of the frontend to show English or French depending on the set culture. The figure below shows the same view in English and French, especially note that the red error message came from the AuthP's Roles admin code.
 
 ![Example of English / French localization](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/LocalizationEngishFrench.png)
 
