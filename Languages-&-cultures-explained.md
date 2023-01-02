@@ -5,7 +5,7 @@ If you build an application using the AuthP library, then by default any of the 
 
 .NET refers to supporting many languages as _localization_ and alongside localization is _globalization_, which is about input and displaying data in the right format (e.g. date formats). Both the localization and globalization are controlled by the _culture_ of the user or application, for instance the culture with a `Name` of "en-US" is American English with the "Color" spelling and a date format of "month/day/year". See this [Microsoft document](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization) about all these concepts.
 
-Version 4.1.0 of AuthP library has a "hidden" localization service, which is turned off by default. This means you can use the AuthP library using English without having to set up the .NET localization services, which isn't a quick thing to set up. But if you want replace the English messages with a different language or support many languages in your application, then you need to:
+Version 4.1.0 of AuthP library has a built-in localization system, which is turned off by default. This means you can use the AuthP library using English without having to set up the .NET localization services, which isn't a quick thing to set up. But if you want replace the English messages with a different language or support many languages in your application, then you need to:
 
 - Setup the .NET localize service - See [???]
 - Setup resource files for the extra languages - See [???]
