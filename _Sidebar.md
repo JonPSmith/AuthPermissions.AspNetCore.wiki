@@ -42,6 +42,7 @@
 * [[Using JWT Tokens]]
 * [[Creating a multi-tenant app]]
    - [Admin access to tenant's data](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant:-Admin-access-tenant-data)
+* [[Supporting multiple languages]]
 * [[Unit Test your AuthP app]]
 
 #### Admin
