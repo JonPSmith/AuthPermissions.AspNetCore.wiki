@@ -23,6 +23,7 @@
 * [[Roles explained]]
 * [[AuthUser explained]]
 * [[Multi tenant explained]]
+* [[Languages & cultures explained]]
 * [[JWT Token refresh explained]]
 * [[How AuthP handles errors]]
 
