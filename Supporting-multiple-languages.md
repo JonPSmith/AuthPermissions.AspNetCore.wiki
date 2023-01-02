@@ -29,7 +29,11 @@ _NOTE: See a more detailed list of the possible `supportedCulture` settings in t
 
 The AuthP library has >100 messages (mostly error messages) which you need changed into the non-English languages. For this you need a [_resource file_](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#resource-files) for every language, other than English. 
 
-To help you to set up each resource file there is a file called [AuthPermissions - list of localizable keys & messages - english](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.BaseCode/AuthPermissions%20-%20list%20of%20localizable%20keys%20%26%20messages%20-%20english.csv) which contains the `Name` and `Value` of each AuthP possible messages, but the `Value` is in English. This will save you a lot of time and you can be more sure you have got every entry you need to change.
+To help you to set up each resource file there is a file called [AuthPermissions - list of localizable keys & messages - english](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.BaseCode/AuthPermissions%20-%20list%20of%20localizable%20keys%20%26%20messages%20-%20english.csv) which contains the `Name` and `Value` of each AuthP possible messages, but the `Value` is in English. You have to translate the English `Value` to the language(s) you want to support.
+
+This is a tedious job, but having the the complete set of `Name` / `Value` will make the process easier, and you can be sure you have covered all the messages.
+
+???? EXTRA BIT FROM ARTICAL
 
 ## Add localization to your own code.
 
