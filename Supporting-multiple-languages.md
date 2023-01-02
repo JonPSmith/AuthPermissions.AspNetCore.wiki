@@ -1,9 +1,9 @@
 The 4.1.0 (or higher) AuthP library has a built-in localization system using my [Net.LocalizeMessagesAndErrors](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors) library. By default it is turned off so you can try things without having to set up the .NET localization service with the resource files for the different languages you want to support. To turn on localization in your code that uses the AuthP library you need to:
 
-1. Register the .NET localization service.
-2. Register the AuthP localization service.
-3. Create resource file(s) for the AuthP messages for other languages.
-4. Add localization to your own code.
+1. [Register the .NET localization service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Supporting-multiple-languages#2-register-the-authp-localization-service).
+2. [Register the AuthP localization service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Supporting-multiple-languages#2-register-the-authp-localization-service).
+3. [Create resource file(s) for the AuthP messages for other languages](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Supporting-multiple-languages#3-create-resource-files-for-the-authp-messages-for-other-languages).
+4. [Add localization to your own code](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Supporting-multiple-languages#add-localization-to-your-own-code).
 
 ## 1. Register the .NET localization service.
 
