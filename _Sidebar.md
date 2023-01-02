@@ -23,7 +23,7 @@
 * [[Roles explained]]
 * [[AuthUser explained]]
 * [[Multi tenant explained]]
-* [[Languages & cultures explained]]
+* [Languages & cultures explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Languages-&-cultures-explained)
 * [[JWT Token refresh explained]]
 * [[How AuthP handles errors]]
 
