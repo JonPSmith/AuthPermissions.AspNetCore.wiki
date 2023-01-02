@@ -7,7 +7,7 @@ The 4.1.0 (or higher) AuthP library has a built-in localization system using my 
 
 ## 1. Register the .NET localization service.
 
-I have covered this in my [Net.LocalizeMessagesAndErrors documentation](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Steps-to-localize-your-ASP.NET-Core-app), so please use that to set up the .NET localization service.
+I have covered this in my [Net.LocalizeMessagesAndErrors documentation](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Steps-to-localize-your-ASP.NET-Core-app) which also has links to apps that have .NET localization set up, so please use that to set up the .NET localization service.
 
 ## 2. Register the AuthP localization service.
 
