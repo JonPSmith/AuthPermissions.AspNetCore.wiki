@@ -13,7 +13,7 @@
    * [8. The design of the sharding data](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database)
    * [9. Down for maintenance article](https://www.thereformedprogrammer.net/how-to-take-an-asp-net-core-web-site-down-for-maintenance/)
    * [10: Three ways to refresh claims](https://www.thereformedprogrammer.net/asp-net-core-three-ways-to-refresh-the-claims-of-a-logged-in-user/)
-   * [11. Adding Multilingual service](https://www.thereformedprogrammer.net/improving-the-support-of-multiple-languages-in-net-applications/)
+   * [11. Features of Multilingual service](https://www.thereformedprogrammer.net/improving-the-support-of-multiple-languages-in-net-applications/)
 * Videos (old)
    * [Video: JWT Token refresh](https://www.youtube.com/watch?v=DtfNUHgwKyU)
    * [Video: Multi-tenant apps](https://www.youtube.com/watch?v=-3hPnGFhY7E)
