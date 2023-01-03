@@ -41,11 +41,11 @@ _NOTE: in the article about the Net.LocalizeMessagesAndErrors library I give a [
 
 There are three steps you need to go though to localize the code in your application, as listed below:
 
-a. Setting up resource file(s) for your code / frontend.
-b. Localize your code / front-end.
-c. How to handle the messages from the AuthP services.
+- a. Setting up resource file(s) for your code / frontend.
+- b. Localize your code / front-end.
+- c. How to handle the messages from the AuthP services.
 
-The following sub-sections with cover these parts
+The following sub-sections with cover these parts:
 
 ### 4a. Setting up resource file(s) for your code / frontend.
 
@@ -59,7 +59,11 @@ In your own code you can localize your code in any way you want to - using the .
 
 If you want to use .NET localization services then try [the Microsoft docs](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#make-the-apps-content-localizable). _NOTE: There are links to other information at the end of [this section](https://www.thereformedprogrammer.net/improving-the-support-of-multiple-languages-in-net-applications/#a-brief-view-of-how-net-localization-works) one of my articles._
 
-If you want to use Net.LocalizeMessagesAndErrors library, then look at [its documentation](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki). I used the Net.LocalizeMessagesAndErrors's  `ISimpleLocalizer` service, which is targetted at simple messages used in front-end code, in the Example1 web app - here is a [link to the Create Role razor code](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles/Create.cshtml) where I used the `ISimpleLocalizer` service.
+If you want to use Net.LocalizeMessagesAndErrors library, then look at [its documentation](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki). But be aware, in the AuthP library the default culture of the messages is "en" (generic English), so if English isn't the main culture, then you shouldn't use the Net.LocalizeMessagesAndErrors library. 
+
+I used the Net.LocalizeMessagesAndErrors's  `ISimpleLocalizer` service, which is targetted at simple messages used in front-end code, in the Example1 web app - here is a [link to the Create Role razor code](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example1.RazorPages.IndividualAccounts/Pages/AuthRoles/Create.cshtml) where I used the `ISimpleLocalizer` service. _NOTE: you have to manually register the `ISimpleLocalizer` - see [this document](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Adding-this-library-to-a-ASP.NET-Core-app#adding-the-isimplelocalizer-as-a-service) for how you do that._
+
+I didn't used the `IDefaultLocalizer` service (which is registered by AuthP) because the Example1 web app didn't have any backend code, but there is backend code you might use it. The `IDefaultLocalizer` has a more  localize key settings
 
 ### 4c. How to handle the messages from the AuthP services.
 
