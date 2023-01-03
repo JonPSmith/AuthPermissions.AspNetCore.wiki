@@ -10,7 +10,7 @@ Stubbing is a known approach, but if you really want to against the actual AuthP
 You would create the same sort of setup as you have in your application, but with these differences:
 
 - I suggest you use an in-memory database, i.e. use the `UsingInMemoryDatabase` extension method.
-- You might want to seed the AuthP's database with by using the [[Bulk Loading]] feature to quickly set up the AuthP parts of the application. Alternatively you could use the admin services after the setup.
+- You might want to seed the AuthP's database with by using the [Bulk Loading](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Bulk-Load-admin) feature to quickly set up the AuthP parts of the application. Alternatively you could use the admin services after the setup.
 - The last method in the setup of the AuthP code should be `SetupForUnitTestingAsync`. This will:
   1. Build the `ServiceProvider` which contains all the AuthP's services (which is returned).
   2. Then it creates the AuthP database using EF Core's `EnsureCreatedAsync` method.
