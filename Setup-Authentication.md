@@ -54,16 +54,12 @@ You can [customize the `IdentityUser`](https://docs.microsoft.com/en-us/aspnet/c
 
 - REQUIRED: Use the `IndividualAccountsAuthentication<TCustomIdentityUser>` extension method instead of the normal `IndividualAccountsAuthentication()` to register the Individual User Accounts authentication provider. Where the `TCustomIdentityUser` class inherits `IdentityUser` class.
 - OPTIONAL: Use `AddSuperUserToIndividualAccounts<TCustomIdentityUser>` extension method instead of the normal `AddSuperUserToIndividualAccounts()` to to add a SuperUser to the Individual Accounts database.
+- OPTIONAL: The [invite new user](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Invite-new-user-service) feature takes in the the IdentityUser type, which allows you to use a custom IdentityUser class.  
 
 If you want to use features such as `SyncIndividualAccountUsers` you also need to copy the followings classes and create a new class where every reference to `UserManager<IdentityUser>` is changes to `UserManager<CustomIdentityUser>`. They are:
 
 - Copy [`SyncIndividualAccountUsers`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/SyncIndividualAccountUsers.cs) class and create a new version with CustomIdentityUser.
 - Copy [`IndividualAccountUserLookup `](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/Services/IndividualAccountUserLookup.cs) class and create a new version with CustomIdentityUser.
-
-There are some other code used in the examples that only work with `UserManager<IdentityUser>` (see below). If you want to use these you need to copy these too:
-
-- [`HostedServiceAddAspNetUsers`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/ExamplesCommonCode/DemoSetupCode/HostedServiceAddAspNetUsers.cs)
-- [`AspNetUserExtension`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/ExamplesCommonCode/DemoSetupCode/AspNetUserExtension.cs), specifically `ListAllAspNetUsers` and `CheckAddNewUserAsync`
 
 ## Azure Active Directory (Azure AD) authentication provider
 
