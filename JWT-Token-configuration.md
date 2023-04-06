@@ -8,15 +8,20 @@ I haven't found any good Microsoft documentation on setting up a JWT Token for a
 
 I recommend you read [Rick Strahl article](https://weblog.west-wind.com/posts/2021/Mar/09/Role-based-JWT-Tokens-in-ASPNET-Core), but here is the ASP.NET Core setup from [AuthPermissions Example2's Startup class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example2.WebApiWithToken.IndividualAccounts/Startup.cs), but some JWT Refresh Token setup removed.
 
+_Note the use of the `JwtSecurityTokenHandler.DefaultOutboundClaimTypeMap.Clear()` to ensure the userId in the token matches the user's userId._
+
 ```c#
 var jwtData = new JwtSetupData();
-Configuration.Bind("JwtData", jwtData);
-services.AddAuthentication(auth =>
-    {
-        auth.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-        auth.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-        auth.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
-    })
+builder.Configuration.Bind("JwtData", jwtData);
+//The solution to getting the nameidentifier claim to have the user's Id 
+//was found in https://stackoverflow.com/a/70315108/1434764
+JwtSecurityTokenHandler.DefaultOutboundClaimTypeMap.Clear();
+builder.Services.AddAuthentication(auth =>
+{
+    auth.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    auth.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    auth.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+})
     .AddJwtBearer(options =>
     {
         options.SaveToken = true;
@@ -28,7 +33,23 @@ services.AddAuthentication(auth =>
             ValidAudience = jwtData.Audience,
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtData.SigningKey)),
-        }
+            ClockSkew = TimeSpan.Zero //The default is 5 minutes, but we want a quick expires for JTW refresh
+
+        };
+
+        //This code came from https://www.blinkingcaret.com/2018/05/30/refresh-tokens-in-asp-net-core-web-api/
+        //It returns a useful header if the JWT Token has expired
+        options.Events = new JwtBearerEvents
+        {
+            OnAuthenticationFailed = context =>
+            {
+                if (context.Exception.GetType() == typeof(SecurityTokenExpiredException))
+                {
+                    context.Response.Headers.Add("Token-Expired", "true");
+                }
+                return Task.CompletedTask;
+            }
+        };
     });
 ```
 
