@@ -69,7 +69,7 @@ _NOTE: If you do upgrade you can keep your current data and even move it to anot
 
 This means each tenant has his own database. That's going to give you more performance and security, but it will cost you more. 
 
-_NOTE: You should look out for Azure's [SQL Server Elastic Pools](https://docs.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview), which helps manage the load across multiple databases.
+_NOTE: You should look out for Azure's [SQL Server Elastic Pools](https://docs.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview), which helps manage the load across multiple databases._
 
 ### 3. Hybrid - offering both shared database and sharding
 
