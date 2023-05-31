@@ -3,9 +3,11 @@ When the `AddSharding` enum member is added to the AuthP's option's `TenantType`
 1. Getting the database **server** from the appsettings file (overridden in Azure)
 2. Getting the database **name** from the sharding settings json file. 
 
-_Note: I have written an article called "How to turn an ASP.NET Core appsettings.json file into a fast-read database" which shows how the connection string is created (see [this section of the article](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database) for description on how this works). The digaraion below comes from that article and shows how the final connection string is created by accessing two appsettings files._ 
+_Note: I have written an article called "How to turn an ASP.NET Core appsettings.json file into a fast-read database" which shows how the connection string is created (see [this section of the article](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database) for description on how this works). The diagram below comes from that article and shows how the final connection string is created by accessing two appsettings files._ 
 
 ![The three steps to creating the sharding connection string](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ShardingSettingsSteps.png)
+
+_NOTE: With the release of AuthP version 5.0.0 you the ability to change parts of how sharding is implemented. For instance you could change where sharding information is stored. For instance you could store the sharding information in a database by copying the `SetupMultiTenantSharding` extension method in [this class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/SetupExtensions.cs) and creating a new extension method where you replace the `AccessDatabaseInformationJsonFile` and `ShardingConnectionsJsonFile` services with your implementations of the two interfaces._    
 
 ## Register of AuthP library
 
