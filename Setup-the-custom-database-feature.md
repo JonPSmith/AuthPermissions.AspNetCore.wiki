@@ -21,8 +21,8 @@ _NOTE: The AuthP library uses Giorgi Dalakishvili’s [EntityFramework.Exception
 You need to:
 1. [Create EF Core migration(s) for your custom database](#1-Create-EF-Core-migrations)
 2. Create an extension method to register your custom database to AuthP:
-   - For normal applications
-   - For sharding applications
+   - [For normal applications](#2-1-Create-an-AuthP-extension-method-for-normal-applications)
+   - [For sharding applications](#2-2-Create-an-AuthP-extension-method-for-applications-using-sharding)
 3. [Optional: Change any tenant data to your new custom database](#3-Optional-Change-any-tenant-data-to-your-new-custom-database) 
 
 The three stages are the same for any type of AuthP application, but there are different parts with sharding being the most complex.
@@ -74,4 +74,4 @@ Coming soon!
 
 ## 3. Optional: Change any tenant data to your new custom database
 
-This isn't from building your tenant data 
+This isn't from building your tenant data before the "custom databases" feature came in. 
