@@ -35,6 +35,7 @@
 * [[Startup code]]
    - [[SetupAspNetCoreAndDatabase]]
    - [[Sharding database settings]]
+* [[Setup the custom database feature]]
 * [[JWT Token configuration]]
 * [[Multi tenant configuration]]
    - [[Building a tenant change service]]
