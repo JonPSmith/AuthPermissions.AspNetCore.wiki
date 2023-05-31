@@ -7,7 +7,7 @@ _Note: I have written an article called "How to turn an ASP.NET Core appsettings
 
 ![The three steps to creating the sharding connection string](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/ShardingSettingsSteps.png)
 
-_NOTE: With the release of AuthP version 5.0.0 you the ability to change parts of how sharding is implemented. For instance you could change where sharding information is stored. For instance you could store the sharding information in a database by copying the `SetupMultiTenantSharding` extension method in [this class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/SetupExtensions.cs) and creating a new extension method where you replace the `AccessDatabaseInformationJsonFile` and `ShardingConnectionsJsonFile` services with your implementations of the two interfaces._    
+_NOTE: With the release of AuthP version 5.0.0 you the ability to change parts of how sharding is implemented. For instance you could change where sharding information is stored from a json file to a database. To do this you should copy the `SetupMultiTenantSharding` extension method in [this class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/SetupExtensions.cs) and create a new extension method where you replace the `AccessDatabaseInformationJsonFile` and `ShardingConnectionsJsonFile` services with your implementations of the two interfaces._    
 
 ## Register of AuthP library
 
