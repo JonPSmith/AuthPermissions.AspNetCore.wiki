@@ -23,6 +23,7 @@ The AuthP library has lots of options and the table below shows the various grou
 | [Configure](#Configure) | `RegisterAuthPermissions<TEnum>` | Required, first |
 | [Authentication](#Authentication) | `IndividualAccountsAuthentication`<br>`AzureAdAuthentication`<br>`ManualSetupOfAuthentication` | Required, second |
 | [Database](#Database) | `UsingEfCoreSqlServer`<br>`UsingEfCorePostgres`<br>`UsingInMemoryDatabase` | Only one required |
+| [Sharding](#Sharding) | `SetupMultiTenantSharding` | Optional |
 | [Extra features](#Extra-features) | `RegisterAddClaimToUser`<br>`IRegisterStateChangeEvent`<br>`ReplaceShardingConnections`<br>`SetupAuthPLocalization` | Optional |
 | [Bulk Load](#Bulk-Load) | `AddTenantsIfEmpty`<br>`AddRolesPermissionsIfEmpty`<br>`AddAuthUsersIfEmpty`<br>`RegisterFindUserInfoService<TLookup>` | Optional |
 | [User Admin](#User-Admin) | `RegisterAuthenticationProviderReader<TSync>` | Required for admin |
@@ -90,6 +91,10 @@ _NOTE: Like the `UsingEfCoreSqlServer` version, the Postgres database can be sha
 This creates a SQLite in-memory database. On startup the database will be created, and when the application closed the database will be disposed.
 
 An in-memory database is there mainly for unit testing your application. The Bulk load methods are also useful for seeding the database at the start of a unit test.
+
+### Sharding
+
+The `SetupMultiTenantSharding` extension method will setup the sharding / hybrid settings. NOTE: You still need define which `options.TenantType` to either the single-level or hierarchical multi-tenant setting.
 
 ### Extra features
 
