@@ -23,7 +23,7 @@ You need to:
 2. Create an extension method to register your custom database to AuthP:
    - For normal applications
    - For sharding applications
-3. Optional: Change any tenant data to your new custom database
+3. [Optional: Change any tenant data to your new custom database](#3-Optional-Change-any-tenant-data-to-your-new-custom-database) 
 
 The three stages are the same for any type of AuthP application, but there are different parts with sharding being the most complex.
 
@@ -72,4 +72,6 @@ Coming soon!
 
 (but you can look at `AuthP.CustomDatabaseExamples` [CustomDatabase2.SqliteCustomParts.Sharding `UsingEfCoreSqlite`](https://github.com/JonPSmith/AuthP.CustomDatabaseExamples/blob/main/CustomDatabase2.SqliteCustomParts.Sharding/SqliteSetupExtensions.cs), which was build by copying the for the [AuthPermissions.AspNetCore `SetupMultiTenantShardin` method]https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/SetupExtensions.cs) 
 
- 
+## 3. Optional: Change any tenant data to your new custom database
+
+This isn't from building your tenant data 
