@@ -1,6 +1,6 @@
 ## What is bulk load and why was it created
 
-The AuthP library contains a way to load Roles, Tenants, and AuthP's Users on startup, **as long as there are any Roles, Tenants, and AuthP's Users are already in the AuthP's database**. 
+The AuthP library contains a way to load Roles, Tenants, and AuthP's Users on startup, **as long as there AREN'T any Roles, Tenants, and AuthP's Users are already in the AuthP's database**. 
 
 The Bulk Load feature (and the database seeding) were created so that a developer can run an example and it will look like a fully production application, that is it has example data and users such that you can log in and try out its features. 
 
