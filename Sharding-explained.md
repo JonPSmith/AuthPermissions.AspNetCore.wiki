@@ -27,7 +27,7 @@ AuthP holds a list of the entries (known as _sharding entries_) that provides th
 
 See ???? document to see the actual steps provide the created connection string is built and then used to allow a tenant user can access the tenant's data.
 
-# The choosing between the Hybrid or Sharding-Only approach 
+## The choosing between the Hybrid or Sharding-Only approach 
 
 The Hybrid and Sharding-Only approaches have pros and cons which I show in the table below
 
