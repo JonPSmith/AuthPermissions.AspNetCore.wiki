@@ -1,6 +1,6 @@
 AuthP's multi-tenant uses the enum [TenantTypes](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.BaseCode/SetupCode/TenantTypes.cs) to define what type of multi-tenant you want to use. By default all the tenant's data is stored in one database, with a `DataKey` to select each tenant's data. See [Multi-tenant explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained) documentation for an overview of the multi-tenant options.
 
-But if you add the `SetupMultiTenantSharding` method to your registering of the AuthP code, then an extra `TenantTypes` called `AddSharding` is added, which adds the **extra** ability for a tenant to store its data in its own database. This means that you have two ways to build your multi-tenant app:
+But if you add the `SetupMultiTenantSharding` method to your registering of the AuthP code, then an extra `TenantTypes` called `AddSharding` is added, which adds the **extra** ability for a tenant to store its data in its own database. This means that you have two approaches to build your multi-tenant app: either _Hybrid_ or _Sharding-only_ (see diagram below to explain these to approaches). 
 
 ![TwoWaysAuthPHandlesSharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/TwoWaysAuthPHandlesSharding.png)
 
@@ -18,14 +18,37 @@ So, how do we get the database name? See below.
 
 AuthP holds a list of the entries (known as _sharding entries_) that provides the data needed to create a complete connection string. Each sharding entry contains
 
-| Name              | Value |
+| Name              | What is contains |
 | ----------------- | ------------- |
 | `DatabaseName`    | The name of the database |
 | `ConnectionName`  | The name of the connection string defining the server  |
 | `DatabaseType`    | The EF Core's short name (e.g. SqlServer) of the database type to use |
 | `Name`            | This is the unique key to this entry |     
 
-So the AuthP tenant user (`AuthUser` class) is linked to the AuthP's `Tenant` class which hold the `Name` of the sharding entry to use to obtain a complete connection string 
+See ???? document to see the actual steps provide the created connection string is built and then used to allow a tenant user can access the tenant's data.
 
+# The choosing between the Hybrid or Sharding-Only approach 
+
+The Hybrid and Sharding-Only approaches have pros and cons which I show in the table below
+
+| What | Hybrid | Sharding-Only |
+| ---- | ------ | ------------- |
+| Summary | Good for a large range of small and large tenant data  | Best performance and easy to use, but costly if you have lots of cloud databases |
+| Easy of coding | Some features are more difficult, e.g. "Sign up now" | Extra Sharding-Only services makes coding easier |
+| Easy for admin | It takes two steps to add a new Tenant (and fiddly) | It takes one step to add a new Tenant |
+| Easy for tenant | Good | Good |
+| Performance | Tenants sharing one database is slower | Best performance |
+| Backups | Tenants sharing one database is difficult | Good: each database can be backed up |
+
+In AuthP version 6 and above allows you select whether you want to use Hybrid or Sharding-Only approach. Here are the changes between the Hybrid or Sharding-Only approach.
+
+### Hybrid selected
+
+- The "DefaultConnection" connection string, which provides the database use by AuthP's to hold its data, is available to add sharing tenant
+
+
+
+/??????????????????????????????
+By default the `SetupMultiTenantSharding` method will 
 
 Because the _sharding-only_ approach is a popular choice, the AuthP version 6 provides various features / services to help developers who want to build a _sharding-only_ 
