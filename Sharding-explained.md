@@ -1,6 +1,6 @@
 AuthP's multi-tenant uses the enum [TenantTypes](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.BaseCode/SetupCode/TenantTypes.cs) to define what type of multi-tenant you want to use. By default all the tenant's data is stored in one database, with a `DataKey` to select each tenant's data. See [Multi-tenant explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained) documentation for an overview of the multi-tenant options.
 
-But if you add the `SetupMultiTenantSharding` method to your registering of the AuthP code, then an extra `TenantTypes` called `AddSharding` is added, which adds the **extra** ability for a tenant to store its data in its own database. This means that you have two approaches to build your multi-tenant app: either _Hybrid_ or _Sharding-only_ (see diagram below to explain these to approaches). 
+But if you add the `SetupMultiTenantSharding` extension method to your registering of the AuthP code, then an extra `TenantTypes` called `AddSharding` is added, which adds the **extra** ability for a tenant to store its data in its own database. This means that you have two approaches to build your multi-tenant app: either _Hybrid_ or _Sharding-only_ (see diagram below to explain these to approaches). 
 
 ![TwoWaysAuthPHandlesSharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/TwoWaysAuthPHandlesSharding.png)
 
@@ -44,11 +44,20 @@ In AuthP version 6 and above allows you select whether you want to use Hybrid or
 
 ### Hybrid selected
 
-- The "DefaultConnection" connection string, which provides the database use by AuthP's to hold its data, is available to add sharing tenant
+- The "DefaultConnection" connection string, which provides the database use by AuthP's to hold its data, is shown in the list of connection strings available to add sharing tenants.
+- On the first deployment of your multi-tenant application to a new web server, then a default sharding entry is added to the sharding entries and linked to the "DefaultConnection" connection string. This default sharding entry allows you immediately add sharing tenants to the database defined by the "DefaultConnection" connection string.
 
+This means you can create as sharing tenant without needing to add a new sharding entry.
 
+###  Sharding-Only selected
 
-/??????????????????????????????
-By default the `SetupMultiTenantSharding` method will 
+- The "DefaultConnection" connection string is not listed in the connection strings available to add sharing tenants, **unless** the "DefaultConnection" connection string is the only connection string. _NOTE: having  single "DefaultConnection" connection string makes the app work without adding another connection string - you can create new tenant databases using the server defined in the "DefaultConnection" connection string._
+- On the first deployment of your multi-tenant application to a new web server the list of sharding entries is empty. 
 
-Because the _sharding-only_ approach is a popular choice, the AuthP version 6 provides various features / services to help developers who want to build a _sharding-only_ 
+This means you can create sharding-Only tenants (via the new IShardingOnlyTenantAddRemove ??? service) immediately - see ???
+
+## How to select Hybrid or Sharding-Only approach 
+
+The `SetupMultiTenantSharding` extension method ??????????????????
+?????????????????????????????
+??????????????????????????????
