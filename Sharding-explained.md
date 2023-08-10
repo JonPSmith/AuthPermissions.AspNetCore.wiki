@@ -20,6 +20,8 @@ The Hybrid and Sharding-Only approaches have pros and cons which I show in the t
 | Performance | Tenants sharing one database is slower | Best performance |
 | Backups | Tenants sharing one database is difficult | Good: each database can be backed up |
 
+The [[Configuring sharding]] document details how to select the Hybrid or Sharding-Only approach and explains what each approach (slightly) changes to support the approach you have selected.  
+
 # Additional resources
 
 - [[Multi tenant explained]]
