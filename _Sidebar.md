@@ -26,6 +26,7 @@
 * [[Roles explained]]
 * [[AuthUser explained]]
 * [[Multi tenant explained]]
+* [[Sharding explained]]
 * [[How AuthP handles sharding]]
 * [[How AuthP handles errors]]
 * [Languages & cultures explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Languages-&-cultures-explained)
