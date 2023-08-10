@@ -1,8 +1,31 @@
 AuthP's multi-tenant uses the enum [TenantTypes](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.BaseCode/SetupCode/TenantTypes.cs) to define what type of multi-tenant you want to use. By default all the tenant's data is stored in one database, with a `DataKey` to select each tenant's data. See [Multi-tenant explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained) documentation for an overview of the multi-tenant options.
 
-But if you add the `SetupMultiTenantSharding` extension method to your registering of the AuthP code, then an extra `TenantTypes` called `AddSharding` is added, which adds the **extra** ability for a tenant to store its data in its own database. This means that you have two approaches to build your multi-tenant app: either _Hybrid_ or _Sharding-only_ (see diagram below to explain these to approaches). 
+But if you add the `SetupMultiTenantSharding` extension method to your registering of the AuthP code, then an extra `TenantTypes` called `AddSharding` is added, which adds the **extra** ability for a tenant to store its data in its own database. This means that you have two approaches to build your multi-tenant app: either _Hybrid_ or _Sharding-only_ (see diagram below to explain these two approaches). 
 
 ![TwoWaysAuthPHandlesSharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/docs/images/TwoWaysAuthPHandlesSharding.png)
+
+## Choosing between the Hybrid or Sharding-Only approach 
+
+The Hybrid and Sharding-Only approaches have pros and cons which I show in the table below
+
+| What | Hybrid | Sharding-Only |
+| ---- | ------ | ------------- |
+| Summary | Good if you have a large range of small and large tenant data. Use shared db for small tenants and Sharding-Only for large tenants | Best performance and easy to use, but costly if you have lots of cloud databases (consider [Azure SQL Database elastic pools](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview?view=azuresql) ) |
+| Feature diffs | ["Sign up now"](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning) is limited 👎  | Extra Sharding-Only services makes coding easier 👍 |
+| Easy of coding | Supporting both tenant types takes a bit more work | Simpler because only need to handle tenant type |
+| Easy for admin | It takes two steps to add a new Tenant  | It takes one step to add a new Tenant (and obvious) |
+| Easy for tenant user | Good | Good |
+| Performance | Tenants sharing one database is slower | Best performance |
+| Backups | Tenants sharing one database is difficult | Good: each database can be backed up |
+
+# Additional resources
+
+- ???????????????????
+
+
+
+
+
 
 This means that when the `AddSharding` enum is added, then for each HTTP request from a _tenant user_ (i.e. a user that is linked to a specific tenant) the multi-tenant code must select a database so that they can access the tenant's data. The AuthP does this via two parts
 
@@ -27,18 +50,6 @@ AuthP holds a list of the entries (known as _sharding entries_) that provides th
 
 See ???? document to see the actual steps provide the created connection string is built and then used to allow a tenant user can access the tenant's data.
 
-## The choosing between the Hybrid or Sharding-Only approach 
-
-The Hybrid and Sharding-Only approaches have pros and cons which I show in the table below
-
-| What | Hybrid | Sharding-Only |
-| ---- | ------ | ------------- |
-| Summary | Good for a large range of small and large tenant data  | Best performance and easy to use, but costly if you have lots of cloud databases |
-| Easy of coding | Some features are more difficult, e.g. "Sign up now" | Extra Sharding-Only services makes coding easier |
-| Easy for admin | It takes two steps to add a new Tenant (and fiddly) | It takes one step to add a new Tenant |
-| Easy for tenant | Good | Good |
-| Performance | Tenants sharing one database is slower | Best performance |
-| Backups | Tenants sharing one database is difficult | Good: each database can be backed up |
 
 In AuthP version 6 and above allows you select whether you want to use Hybrid or Sharding-Only approach. Here are the changes between the Hybrid or Sharding-Only approach.
 
