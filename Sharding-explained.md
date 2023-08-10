@@ -14,7 +14,7 @@ The Hybrid and Sharding-Only approaches have pros and cons which I show in the t
 | ---- | ------ | ------------- |
 | Summary | Good if you have a large range of small and large tenant data. Use shared db for small tenants and Sharding-Only for large tenants | Best performance and easy to use, but costly if you have lots of cloud databases (consider [Azure SQL Database elastic pools](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview?view=azuresql) ) |
 | Feature diffs | ["Sign up now"](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning) is limited 👎  | Extra Sharding-Only services makes coding easier 👍 |
-| Easy of coding | Supporting both tenant types takes a bit more work | Simpler because only need to handle tenant type |
+| Easy of coding | Supporting both tenant types takes a bit more work | Simpler because only need to handle one tenant type |
 | Easy for admin | It takes two steps to add a new Tenant  | It takes one step to add a new Tenant (and obvious) |
 | Easy for tenant user | Good | Good |
 | Performance | Tenants sharing one database is slower | Best performance |
