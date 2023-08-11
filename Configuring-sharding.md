@@ -48,6 +48,11 @@ _NOTE: See the [Example7's Program](https://github.com/JonPSmith/AuthPermissions
 
 ### 3. What is the result of being in Sharding-Only mode?
 
-Because you have sharding-only tenants and the [[Service for shard-only tenants]] code its very easy to create / delete tenants. Therefore its better to NOT have pre-configured like the hybrid mode and on first deployment the application. This means you application starts there will no tenants orsharding entries (see the [[How AuthP handles sharding]] document for sharding entries), but it is very simple to add a new tenant.
+Because you have sharding-only tenants and the [[Shard-only tenant service]] its very easy to create / delete tenants. Therefore its better to NOT have pre-configured like the hybrid mode and on first deployment the application. This means you application starts there will no tenants orsharding entries (see the [[How AuthP handles sharding]] document for sharding entries), but it is very simple to add a new tenant.
 
 # Additional resources
+
+- [[Multi tenant explained]]
+- [[Sharding explained]]
+- [[How AuthP handles sharding]]
+- [[Shard-only tenant service]]
