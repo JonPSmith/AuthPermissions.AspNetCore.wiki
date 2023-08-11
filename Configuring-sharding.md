@@ -1,7 +1,7 @@
 From AuthP version 6 and above you have the opportunity to select how the tenant's data. In the [[Sharding explained]] document explains the two modes, hybrid or sharding-only, and information to help you to select the mode that works for your project. This document then tells you:
 
 1. How to select a mode
-2. The changes the mode do to the sharding
+2. The changes the mode makes to your app
 3. What is the result of being this mode?
 
 Here is a list of what they do, and want is the result of being in each mode.
@@ -18,7 +18,7 @@ When you add the `SetupMultiTenantSharding` method to the AuthP you must provide
 
 _NOTE: See the [Example6's Program](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example6.MvcWebApp.Sharding/Program.cs) for a multi-tenant app using hybrid mode._
 
-### 2. The changes that hybrid mode do to sharding
+### 2. The changes that hybrid mode makes to your app
 
 - The "DefaultConnection" connection string, which provides the database use by AuthP's to hold its data, is shown in the list of connection strings available to add sharing tenants.
 - On the first deployment of your multi-tenant application to a new web server, then a default sharding entry (see the [[How AuthP handles sharding]] document on sharding entries are) is added to the sharding entries and linked to the "DefaultConnection" connection string. This default sharding entry allows you immediately add sharing tenants to the database defined by the "DefaultConnection" connection string.
@@ -39,7 +39,7 @@ The `SetupMultiTenantSharding` method will default to sharding-only mode.
 
 _NOTE: See the [Example7's Program](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example7.MvcWebApp.ShardingOnly/Program.cs) for a multi-tenant app using sharding-only mode._
 
-### 2. The changes that sharding-only mode do to sharding
+### 2. The changes that sharding-only mode makes to your app
 
 - The "DefaultConnection" connection string is not listed in the connection strings available to add sharing tenants, **unless** the "DefaultConnection" connection string is the only connection string. This useful because:
    - If you add connection strings linked to different servers, they are shown and the "DefaultConnection" connection string isn't (see Example7's [appsettings.json file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example7.MvcWebApp.ShardingOnly/appsettings.json).
