@@ -1,4 +1,4 @@
-The `SetupMultiTenantSharding` extension method optionally takes in a [`ShardingEntryOptions`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ShardingEntryOptions.cs) class via its `defaultShardingEntry` property. The `ShardingEntryOptions` class has a boolean property called `hybridMode` in its construction that allows you select **Hybrid mode** via a `true`, or **Sharding-Only** mode  if `false`. 
+From AuthP version 6 and above the `SetupMultiTenantSharding` extension method optionally takes in a [`ShardingEntryOptions`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ShardingEntryOptions.cs) class via its `defaultShardingEntry` property. The `ShardingEntryOptions` class has a boolean property called `hybridMode` in its construction that allows you select **Hybrid mode** via a `true`, or **Sharding-Only** mode  if `false`. 
 
 If the `SetupMultiTenantSharding`,s `defaultShardingEntry` is null, then it create a sets the `hybridMode` to `false`, thus selecting sharding-only mode (See [Example7's Program class](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example7.MvcWebApp.ShardingOnly/Program.cs). If you want to select hybrid mode, then you need to provide a new `ShardingEntryOptions` with the `hybridMode` to `true` in the constructor.
 
@@ -25,5 +25,14 @@ When in hybrid mode the first deployment the application sets up connection stri
 ### What is the result of being in Sharding-Only mode?
 
 Because you have sharding-only tenants and the [[Service for shard-only tenants]] code its very easy to create / delete tenants. Therefore its better to NOT have pre-configured like the hybrid mode and on first deployment the application. This means you application starts there will no tenants orsharding entries (see the [[How AuthP handles sharding]] document for sharding entries), but it is very simple to add a new tenant.
+
+# How are you going to manage your multi-tenant application?
+
+In my article "The (long) journey to a better sharding multi-tenant application" ??LINK?? I talk about two types of multi-tenant applications that might help you to decide how you want to manage (also known as _administration_). In this article I characterises the management two multi-tenant types as:
+
+1. The organisation who owns the multi-tenant applications takes control of the administration of the user, tenants, etc. This approach typically creates a more secure application, but you need hire people (referred to by _app admin_ users) to administration the application. A bank app is a obvious version of this approach.
+2. Certain tenant users (known as _tenant admin_ users) are give control over the tenant they are in, e.g. adding / remove users, changing the users capabilities (AuthP roles) etc. This approach needs you to hire lot less _app admin_ users, but he downside is the multi-tenant administration code is more complex. However AuthP has built-in solutions to most of them - see the article called ["Building ASP.NET Core and EF Core multi-tenant apps – Part2: Administration"](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part2-administration/) covers all the ways to manage tenants, users, roles etc. 
+
+I suggest you "this section" ??LINK?? to "The (long) journey to a better sharding multi-tenant application" for a much longer description of these two types of administration. 
 
 # Additional resources
