@@ -77,17 +77,14 @@ The implement of the sharding feature needed to work with the original shared da
 
 _NOTE: There is a tenant admin command that will move a tenant in a shared database to its own database, and the reverse (that is, own database tenant to shared database), but the part you have to write to implement this is complex._ 
 
-## The concept of an "Tenant Admin" user
+## How are you going to manage your multi-tenant application?
 
-When building a multi-tenant application its useful to define a user to manage the users within a tenant. This type of user is referred to as a _tenant admin_ user. The AuthP library has two features to make this work:
+In my article "The (long) journey to a better sharding multi-tenant application" ??LINK?? I talk about two types of multi-tenant applications that might help you to decide how you want to manage (also known as _administration_). In this article I characterises the management two multi-tenant types as:
 
-- If a tenant admin user [Lists the AuthP's users](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/AuthUser-admin-service#list-authps-users), then they will only see users with have a matching DataKey of the tenant admin. This also work with hierarchical Multi-Tenant as it knows about  the different levels, which means you can have an tenant admin user for "West Coast" and a different admin user for "East Coast" etc. 
-- In multi-tenant applications the Role's `RoleType` comes into action.
-   - Roles with a `RoleType` of `HiddenFromTenant` contain [advanced permissions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-Permissions#advanced-permissions) and mustn't be used in a tenant user, so they aren't visible to an tenant user.
-   - Roles with a `RoleType` of `TenantAutoAdd` can be linked to a Tenant (zero to many), which cause that Role to automatically added to every user in that tenant.
-   - Roles with a `RoleType` of `TenantAdminAdd` can be linked to a Tenant (zero to many), which allows the tenant admin user to assign that Role to a user in their tenant.
+1. The organisation who owns the multi-tenant applications takes control of the administration of the user, tenants, etc. This approach typically creates a more secure application, but you need hire people (referred to by _app admin_ users) to administration the application. A bank app is a obvious version of this approach.
+2. Certain tenant users (known as _tenant admin_ users) are give control over the tenant they are in, e.g. adding / remove users, changing the users capabilities (AuthP roles) etc. This approach needs you to hire lot less _app admin_ users, but he downside is the multi-tenant administration code is more complex. However AuthP has built-in solutions to most of them - see the article called ["Building ASP.NET Core and EF Core multi-tenant apps – Part2: Administration"](https://www.thereformedprogrammer.net/building-asp-net-core-and-ef-core-multi-tenant-apps-part2-administration/) covers all the ways to manage tenants, users, roles etc. 
 
-These Role Types are designed to allow to have different versions of your application, e.g. Free, Pro, Enterprise, by adding `TenantAutoAdd` and/or  `TenantAdminAdd` type Roles to Tenant to give them extra features. Read the Part 3 article in the series "Building ASP.NET Core and EF Core multi-tenant apps" for more on versioning your multi-tenant application.
+I suggest you "this section" ??LINK?? to "The (long) journey to a better sharding multi-tenant application" for a much longer description of these two types of administration. 
 
 ## Understanding AuthP's `Tenant` class does
 
