@@ -1,4 +1,4 @@
-From AuthP version 6 and above you have the opportunity to select how the tenant's data. In the [[Sharding explained]] document explains the two modes, hybrid or sharding-only, and how to select which mode you want to use. This document then tells you:
+From AuthP version 6 and above you have the opportunity to select how the tenant's data. In the [[Sharding explained]] document explains the two modes, hybrid or sharding-only, and information to help you to select the mode that works for your project. This document then tells you:
 
 1. How to select a mode
 2. The changes the mode do to the sharding
