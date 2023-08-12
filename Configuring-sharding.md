@@ -7,7 +7,7 @@ From AuthP version 6 and above there are four things to setup a sharding multi-t
 
 The following sections details the four steps, with longer section at the end to explain about the two modes.
 
-_NOTE: There are two examples of sharding multi-tenant applications to help you understanding sharding . [Example6](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example6.MvcWebApp.Sharding) uses the hybrid mode and [Example7](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example7.MvcWebApp.ShardingOnly) uses the sharding-only mode._
+_NOTE: There are two examples of sharding multi-tenant applications to help you understanding sharding. [Example6](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example6.MvcWebApp.Sharding) uses the hybrid mode and [Example7](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example7.MvcWebApp.ShardingOnly) uses the sharding-only mode._
 
 ## 1. Set the AuthPermissionsOptions's `TenantType`
 
