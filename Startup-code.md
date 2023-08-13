@@ -20,7 +20,7 @@ The AuthP library has lots of options and the table below shows the various grou
 
 | Group | Method |  Needed? |
 | --- | --- | --- |
-| [Configure](#Configure) | `RegisterAuthPermissions<TEnum>` | Required, first |
+| [Configure](#Configure) | `RegisterAuthPermissions<TEnum>`<br>`RegisterTenantChangeService` | Required |
 | [Authentication](#Authentication) | `IndividualAccountsAuthentication`<br>`AzureAdAuthentication`<br>`ManualSetupOfAuthentication` | Required, second |
 | [Database](#Database) | `UsingEfCoreSqlServer`<br>`UsingEfCorePostgres`<br>`UsingInMemoryDatabase` | Only one required |
 | [Sharding](#Sharding) | `SetupMultiTenantSharding` | Optional |
@@ -34,7 +34,9 @@ The following sections explains each Group in more detail.
 
 ### Configure
 
-You must start with the `RegisterAuthPermissions<TEnum>` method. This starts the registration of AuthP. There are two parts to this configuration method.
+#### 1. RegisterAuthPermissions
+
+You MUST start with the `RegisterAuthPermissions<TEnum>` method. This starts the registration of AuthP. There are two parts to this configuration method.
 
 1. It allows you to tell AuthP what enum contains your Permissions.  
 _NOTE: This method will throw an exception you Permissions the enum has the `: ushort` applied to it._
@@ -56,6 +58,15 @@ services.RegisterAuthPermissions<Example3Permissions>(options =>
    })
    // ... rest of the setup left out 
 ```
+
+#### 2. RegisterTenantChangeService
+
+If you are building a multi-tenant application, then you need to build an implementation if the `ITenantChangeService` interface (see [[Building a tenant change service]]) and then register that implementation via the `RegisterTenantChangeService<T>` extension method - see example below
+
+```c#
+.RegisterTenantChangeService<ShardingOnlyTenantChangeService>()
+```
+
 
 ### Authentication 
 
