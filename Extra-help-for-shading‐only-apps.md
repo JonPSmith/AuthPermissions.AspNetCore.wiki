@@ -11,6 +11,8 @@ But what I want to focus on in this document is...
 
 When you create a new tenant you also need a sharding entry (see [[How AuthP handles sharding]] about sharding entries) to link the tenant to the database where the tenant's data is stored. If you are in hybrid mode, then you have to two steps because its not a one-to-one between the tenant and its database. But if your sharding-only mode then there IS and one-to-one link between tenant and its database, which allows to simplify the create tenant into one step, and the [`IShardingOnlyTenantAddRemove`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/IShardingOnlyTenantAddRemove.cs) service does that (and delete a tenant too).
 
+_NOTE: This service works for both SingleLevel and Hierarchical tenants, but the example below uses the SingleLevel approach._
+
 ### Create a new tenant
 To use the [IShardingOnlyTenantAddRemove](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/IShardingOnlyTenantAddRemove.cs)'s `CreateTenantAsync` method will creates an new the tenant and its sharding entry at the same time. The `CreateTenantAsync` method needs information to create the tenant. They are
 
