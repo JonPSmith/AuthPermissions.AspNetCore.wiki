@@ -44,22 +44,21 @@ public IActionResult Create([FromServices] IGetSetShardingEntries shardingServic
 }
 ```
 
-If you are creating a hierarchical tenant, then you also call the `ShardingOnlyTenantAddDto`'s `FillListOfHierarchicalTenants` method to set up its `ListOfHierarchicalTenants` property. You need this because you might adding a child tenant to an existing hierarchical tenant (known as the `ParentTenantId`) or creating a new, top-level entry. 
-See [Creating a new hierarchical Tenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant#creating-a-new-hierarchical-tenant) for more on this.
+If you are creating a hierarchical tenant, then you also need to call the `ShardingOnlyTenantAddDto`'s `FillListOfHierarchicalTenants` method in the action shown above. This call will set up the `ListOfHierarchicalTenants` property in the `ShardingOnlyTenantAddDto` which contains all the possible hierarchical tenants. This lets the admin user to either add the new tenant to an existing hierarchical tenant (known as the `ParentTenantId`) or creating a new, top-level entry. See [Creating a new hierarchical Tenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant#creating-a-new-hierarchical-tenant) for more on this.
 
 
 
-_NOTE: The name of the database and the sharding entry is created by the [`ShardingOnlyTenantAddDto`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ShardingOnlyTenantAddDto.cs)'s  `FormDatabaseInformation` method which uses time as the database name, e.g. 20230808101149-892. If you don't want to use a name taken out of time, then you can create a new class which inherits the `ShardingOnlyTenantAddDto` class which allows you to overridden the `FormDatabaseInformation` with your own version._
+_NOTE: In the cases where a new, top-level tenant, then the name of the database and the sharding entry is created by the [`ShardingOnlyTenantAddDto`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ShardingOnlyTenantAddDto.cs)'s  `FormDatabaseInformation` method. This method creates time-based database name, e.g. 20230808101149-892. If you don't want to use a name taken out of time, then you can create a new class which inherits the `ShardingOnlyTenantAddDto` class which allows you to overridden the `FormDatabaseInformation` with your own version._
 
 ### Delete a tenant
 
-This is very easy to use because you only have to provide the `TenantId`, e.g.
+This is very easy to use because you only have to provide the `TenantId` and it work out what to do. The code to this method is shown below:
 
 ```c#
 var status = await service.DeleteTenantAsync(input.TenantId);
 ```
 
-This method will work on shared or shard-only tenants and SingleLevel and Hierarchical tenants. The method reads in the `Tenant` contains all the information it needs to delete tenant, and its sharding entry if the tenant is a shard-only and not a hierarchical child.
+This method will work on any type of tenant (shared or shard-only tenants and SingleLevel and Hierarchical tenants, including hierarchical child tenants). The method reads in the `Tenant` which contains all the information the method needs to delete tenant, and if the tenant is a shard-only and not a hierarchical child tenant it will also delete its sharding entry. 
 
 # Additional resources
 
