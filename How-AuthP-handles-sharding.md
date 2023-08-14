@@ -29,6 +29,28 @@ This might things this process will be slow, but in fact its very fast. That bec
 2. The sharding entries are handled by my [Net.DistributedFileStoreCache](https://github.com/JonPSmith/Net.DistributedFileStoreCache), which takes about ~25 ns to an entry.  
 3. Reading the connection string is fast too, maybe in the range ~25 ns.
 
+## How you form the final connection string?
+
+To form the final connection string you need to use the correct connection string builder, and its done via various classes that implement the [`IDatabaseSpecificMethods`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/IDatabaseSpecificMethods.cs) interface. This interface has two key parts:
+
+1. A string property called `DatabaseProviderShortName`, which contains the key (e.g. "SqlServer")
+2. A method called `FormShardingConnectionString` which will use the connection string builder for the database provider defined by the `DatabaseProviderShortName`
+
+This allows the code that needs the final connection string can select the correct `IDatabaseSpecificMethods` implementation for the database provider defined in the sharding entry.
+
+There are built-in implementations:
+- [SqlServerDatabaseSpecificMethods](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/DatabaseSpecificMethods/SqlServerDatabaseSpecificMethods.cs)
+- [PostgresDatabaseSpecificMethods](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/DatabaseSpecificMethods/PostgresDatabaseSpecificMethods.cs)
+- [SqliteInMemorySpecificMethods](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/DatabaseSpecificMethods/SqliteInMemorySpecificMethods.cs) (only used in unit tests)
+
+And the `SetupMultiTenantSharding` extension method selects the correct implementation based on what database type you have selected.
+
+### Handling a custom database
+
+If you want to use another database (see [custom database feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Setup-the-custom-database-feature)), then you would:
+- Create an implementation of the `IDatabaseSpecificMethods` for your database type.
+- Copy the `SetupMultiTenantSharding` extension method and register your `IDatabaseSpecificMethods` instead of the built-in implementation. 
+
 
 ## Accessing the connection strings, including Azure
 
