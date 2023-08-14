@@ -101,10 +101,44 @@ Once the new tenant is created the new user is registered as a valid user for th
 
 _NOTE: If the registering of the new user fails the new tenant is deleted so that the user can try again and the tenant name is still available to them._
 
+## `IGetDatabaseForNewTenant` service
+
+This service has one method called `FindBestDatabaseInfoNameAsync` which is used in the [[Sign up for a new tenant, with versioning]] feature when the multi-tenant application is using [sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) and its job is to return the name of the `DatabaseInformation` which defines the database the tenant should created in. This is a complex calculation because there many options:
+
+- Does the tenant need a dedicated database, or does it go into a database that has multiple tenants in it? (see [this diagram](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements))
+- Are you using multiple database servers spread of geographically? In this case you want to pick the nearest server / database. 
+
+There is no one solution to this as it depends on your application, so the AuthP library defines the [`IGetDatabaseForNewTenant` interface](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/IGetDatabaseForNewTenant.cs) and you need to implement and then manually register your service, e.g.
+
+```c#
+//manually add services from the AuthPermissions.SupportCode project
+builder.Services.AddTransient<IGetDatabaseForNewTenant, YourGetDatabaseCode>();
+```
+
+### Example of the `IGetDatabaseForNewTenant` service
+
+As explained, there isn't a standard solution so you need to implement your own, but help you there is some demo code with examples of what you might do. 
+
+#### Hybrid approach, where the admin user creates the sharding entries
+
+The [`DemoGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/DemoGetDatabaseForNewTenant.cs) class provides demo code supports the hybrid approach (e.g. both shared and shard-only tenants) but doesn't have multiple database servers spread of geographically. Its goals are:
+
+- Pack all the shared  tenants into a database, but not more than 50 tenants.
+- Shard-only tenants take any empty database.
+- If no databases are available it returns an error (you could create a new database and also update the sharding entries, but that depends on your production system)
+
+NOTE: This demo isn't used in any of the Examples
+
+#### Shard-only approach, where the code can create sharding entries
+
+The [`DemoShardOnlyGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DemoShardOnlyGetDatabaseForNewTenant.cs) creates a new sharding entry an tenant when a user uses the "Sign up" feature. This service relies on the changes added to the code in AuthP version 6, which allows the sharding entry to be written and read back in the same HTTP request.
+
+The `DemoShardOnlyGetDatabaseForNewTenant` is used in [Example7 applciation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example7.MvcWebApp.ShardingOnly) in the AuthP repo.
+
+
 
 # Additional resources
 
 - [[Add New User adapter]]
-- [Get new sharding database](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Managing-sharding-databases#igetdatabasefornewtenant-service)
 
  
