@@ -1,4 +1,4 @@
-In my article "The (long) journey to a better sharding multi-tenant application" ??LINK?? I talk about the various issues I encountered when trying to build a multi-tenant applications where every tenant's data that have their own database (referred to as _sharding-only_). The learning from this caused me to create the version 6 of AuthP library. This document lists the new features added by version 6. They are:
+In my article "The (long) journey to a better sharding multi-tenant application" ??LINK?? I talk about the various issues I encountered when trying to build a multi-tenant applications where every tenant's data that have their own database (referred to as _sharding-only_). The learning from building a sharding-only multi-tenant appthis caused me to create the version 6 of AuthP library. This document lists the new features added by version 6. They are:
 
 1. Replaced the old services for handling sharding entries due to a limitation (see [[How AuthP handles sharding]]). 
 2. The ability to define a sharding-only mode - see [Configuring sharding > sharding-only mode](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Configuring-sharding#sharding-only-mode)
@@ -11,7 +11,7 @@ But what I want to focus on in this document is...
 
 When you create a new tenant you also need a sharding entry (see [[How AuthP handles sharding]] about sharding entries) to link the tenant to the database where the tenant's data is stored. If you are in hybrid mode, then you have to two steps because its not a one-to-one between the tenant and its database. But if your sharding-only mode then there IS and one-to-one link between tenant and its database, which allows to simplify the create tenant into one step, and the [`IShardingOnlyTenantAddRemove`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/IShardingOnlyTenantAddRemove.cs) service does that (and delete a tenant too).
 
-_NOTE: This service works for both SingleLevel and Hierarchical tenants, but the example below uses the SingleLevel approach._
+_NOTE: This service works for both SingleLevel and Hierarchical tenants._
 
 ### Create a new shard-only tenant
 
@@ -43,6 +43,11 @@ public IActionResult Create([FromServices] IGetSetShardingEntries shardingServic
     return View(dto);
 }
 ```
+
+If you are creating a hierarchical tenant, then you also call the `ShardingOnlyTenantAddDto`'s `FillListOfHierarchicalTenants` method to set up its `ListOfHierarchicalTenants` property. You need this because you might adding a child tenant to an existing hierarchical tenant (known as the `ParentTenantId`) or creating a new, top-level entry. 
+See [Creating a new hierarchical Tenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Hierarchical-Multi-Tenant#creating-a-new-hierarchical-tenant) for more on this.
+
+
 
 _NOTE: The name of the database and the sharding entry is created by the [`ShardingOnlyTenantAddDto`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ShardingOnlyTenantAddDto.cs)'s  `FormDatabaseInformation` method which uses time as the database name, e.g. 20230808101149-892. If you don't want to use a name taken out of time, then you can create a new class which inherits the `ShardingOnlyTenantAddDto` class which allows you to overridden the `FormDatabaseInformation` with your own version._
 
