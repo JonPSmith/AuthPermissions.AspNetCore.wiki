@@ -13,7 +13,8 @@ When you create a new tenant you also need a sharding entry (see [[How AuthP han
 
 _NOTE: This service works for both SingleLevel and Hierarchical tenants, but the example below uses the SingleLevel approach._
 
-### Create a new tenant
+### Create a new shard-only tenant
+
 To use the [IShardingOnlyTenantAddRemove](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/IShardingOnlyTenantAddRemove.cs)'s `CreateTenantAsync` method will creates an new the tenant and its sharding entry at the same time. The `CreateTenantAsync` method needs information to create the tenant. They are
 
 - Tenant name – from the admin user's input
@@ -45,5 +46,18 @@ public IActionResult Create([FromServices] IGetSetShardingEntries shardingServic
 
 _NOTE: The name of the database and the sharding entry is created by the [`ShardingOnlyTenantAddDto`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ShardingOnlyTenantAddDto.cs)'s  `FormDatabaseInformation` method which uses time as the database name, e.g. 20230808101149-892. If you don't want to use a name taken out of time, then you can create a new class which inherits the `ShardingOnlyTenantAddDto` class which allows you to overridden the `FormDatabaseInformation` with your own version._
 
+### Delete a tenant
 
-????????????????????????????????????????????????????????
+This is very easy to use because you only have to provide the `TenantId`, e.g.
+
+```c#
+var status = await service.DeleteTenantAsync(input.TenantId);
+```
+
+This method will work on shared or shard-only tenants and SingleLevel and Hierarchical tenants. The method reads in the `Tenant` contains all the information it needs to delete tenant, and its sharding entry if the tenant is a shard-only and not a hierarchical child.
+
+# Additional resources
+
+- [[Sharding explained]]
+- [[How AuthP handles sharding]]
+- [[Configuring sharding]]
