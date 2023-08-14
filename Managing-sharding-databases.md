@@ -64,47 +64,27 @@ builder.Services.AddTransient<IGetDatabaseForNewTenant, YourGetDatabaseCode>();
 
 ### Example of the `IGetDatabaseForNewTenant` service
 
-As explained, there isn't a standard solution so you need to implement your own, but help you there is some demo code with examples of what you might do. The demo code supports the hybrid approach (Shading and non-sharding tenants) but doesn't have multiple database servers spread of geographically. Its goals are:
+As explained, there isn't a standard solution so you need to implement your own, but help you there is some demo code with examples of what you might do. 
 
-- Pack all the non-sharding tenants into a database, but not more than 50 tenants.
-- Sharding tenants take any empty database.
+#### Hybrid approach, where the admin user creates the sharding entries
+
+The [`DemoGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/DemoGetDatabaseForNewTenant.cs) class provides demo code supports the hybrid approach (e.g. both shared and shard-only tenants) but doesn't have multiple database servers spread of geographically. Its goals are:
+
+- Pack all the shared  tenants into a database, but not more than 50 tenants.
+- Shard-only tenants take any empty database.
 - If no databases are available it returns an error (you could create a new database and also update the database information in the shardingsettings.json file, but that depends on your production system)
 
-Here is the code from the can be found at [DemoGetDatabaseForNewTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/DemoGetDatabaseForNewTenant.cs) class.
+NOTE: This demo isn't used in any of the Examples
 
-```c#
-public async Task<IStatusGeneric<string>> FindBestDatabaseInfoNameAsync(bool hasOwnDb, string region, string version = null)
-{
-    var status = new StatusGenericHandler<string>();
+#### Shard-only approach, where the code can create sharding entries
 
-    //This gets the databases with the info on whether the database is available
-    var dbsWithUsers = await _shardingService.GetDatabaseInfoNamesWithTenantNamesAsync();
+The [`DemoShardOnlyGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DemoShardOnlyGetDatabaseForNewTenant.cs) creates a new sharding entry an tenant when a user uses the "Sign up" feature. This service relies on the changes added to the code in AuthP version 6, which allows the sharding entry to be written and read back in the same HTTP request.
 
-    var foundDatabaseInfoName = hasOwnDb
-        ? // this will find the first empty database
-          dbsWithUsers
-            .FirstOrDefault(x => x.hasOwnDb == null).databaseInfoName
-        : // this will find the first database that can be used for non-sharding tenants
-        dbsWithUsers
-            .Where(x => (x.hasOwnDb == null || x.hasOwnDb == false)
-                        // This means there is a limit of 50 shared tenants in any one database
-                        && x.tenantNames.Count < 50)
-            //This puts the databases that can only contain shared databases first
-            .OrderByDescending(x => x.hasOwnDb)
-            //This then orders the database with least tenants first
-            .ThenBy(x => x.tenantNames.Count)
-            .FirstOrDefault().databaseInfoName;
+The `DemoShardOnlyGetDatabaseForNewTenant` is used in [Example7 applciation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example7.MvcWebApp.ShardingOnly) in the AuthP repo.
 
-    if (foundDatabaseInfoName == null)
-        //This returns an error, but you could create a new database if none are available.
-        status.AddError(
-            "We cannot create the tenant at this time. Please contact the support team with the code: no db available.");
-
-    return status;
-}
-```
 
 # Additional resources
 
-- [[Sharding database settings]]
-- [This part of article](https://www.thereformedprogrammer.net/how-to-turn-an-asp-net-core-appsettings-json-file-into-a-fast-read-database/#setting-the-scene-why-did-i-use-an-appsettings-json-file-as-a-database) which explains how the sharding setting is managed.
+- [[Sharding explained]]
+- [[How AuthP handles sharding]]
+- [[Configuring sharding]]
