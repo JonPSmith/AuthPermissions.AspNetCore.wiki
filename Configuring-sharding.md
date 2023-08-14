@@ -107,4 +107,4 @@ Because you have sharding-only tenants and the [[Shard-only tenant service]] its
 - [[Multi tenant explained]]
 - [[Sharding explained]]
 - [[How AuthP handles sharding]]
-- [[Shard-only tenant service]]
+- [[Extra help for shading‐only apps]]
