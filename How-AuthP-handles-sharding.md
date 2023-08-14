@@ -52,3 +52,6 @@ When using Azure you can override the connection strings via the App Service -> 
 **IMPORTANT NOTE**: Do NOT use Azure Key Vault provider if you have a high activity because it has a limit of 200 requests / second. Because each tenant user accessing the data has to read the connection string <ins>every time</ins>, which means if your have lots of simultaneous users that would slow down your application.
 
 # Additional resources
+
+- [[Sharding explained]]
+- [Sharding modes in detail](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Configuring-sharding#4-select-which-mode-you-want-to-use)
