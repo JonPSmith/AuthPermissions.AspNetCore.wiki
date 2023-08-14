@@ -5,7 +5,7 @@ Version 3.3.0 of the AuthP library provides a service that allows an external us
 - The new user is registered to your application and is linked to new tenant
    - And optionally the new user can designated as an _tenant admin_, which allows that user to manage the users within their tenant 
 
-The service supports all types of tenants (single-level, hierarchical, non-sharding/sharding/hybrid) and via the [[add New User adapter]] it can work with different ASP.NET Core authentication handlers.
+The service supports all types of tenants (single-level, hierarchical, hybrid or sharding-only modes) and via the [[add New User adapter]] it can work with different ASP.NET Core authentication handlers.
 
 
 
