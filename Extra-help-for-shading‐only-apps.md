@@ -3,7 +3,7 @@ In my article "The (long) journey to a better sharding multi-tenant application"
 1. Replaced the old services for handling sharding entries due to a limitation (see [[How AuthP handles sharding]]). 
 2. The ability to define a sharding-only mode - see [Configuring sharding > sharding-only mode](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Configuring-sharding#sharding-only-mode)
 3. The [[Sign up for a new tenant, with versioning]] now works with sharding-only tenants. See the use of the "Sign up now" in Example7's [HomeController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example7.MvcWebApp.ShardingOnly/Controllers/HomeController.cs)'s `CreateTenant` actions.
-4. A [`IShardingOnlyTenantAddRemove`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/IShardingOnlyTenantAddRemove.cs) to simplify tenant create / delete.
+4. A [`IShardingOnlyTenantAddRemove`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/IShardingOnlyTenantAddRemove.cs) to simplify the create / delete of sharding-only tenants.
 
 But what I want to focus on in this document is...
 
