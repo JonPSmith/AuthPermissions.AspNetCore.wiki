@@ -25,3 +25,6 @@ The [[Configuring sharding]] document details how to select the Hybrid or Shardi
 # Additional resources
 
 - [[Multi tenant explained]]
+- [[How AuthP handles sharding]]
+- [[Configuring sharding]]
+- [[Extra help for shading‐only apps]]
