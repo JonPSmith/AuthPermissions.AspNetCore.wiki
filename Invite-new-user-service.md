@@ -4,7 +4,7 @@ _NOTE: [This section](https://www.thereformedprogrammer.net/building-asp-net-cor
 
 The "invite a user" feature is provided by the `IInviteNewUserService` and works with any type of application: normal app, or a multi-tenant app of any type, i.e. single-level, hierarchical and / or sharding and via the [add New User adapter](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Add-New-User-adapter) it can work with different ASP.NET Core authentication handlers.
 
-[Example 3](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.MvcWebApp.IndividualAccounts) and [Example5( contains the "invite a user" feature which uses individual user accounts authenticate. [Example 5](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example5.MvcWebApp.AzureAdB2C) also uses the "invite a user" feature, but linking to Azure AD for authenticate.
+[Example 3](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example3.MvcWebApp.IndividualAccounts) contains the "invite a user" feature which uses individual user accounts authenticate. [Example 5](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example5.MvcWebApp.AzureAdB2C) has the "invite a user" feature, but linking to Azure AD for authenticate.
 
 ## Setup "invite a user" feature
 
