@@ -28,6 +28,16 @@ To make this work you need to use the tenant Admin method called `GetRoleNamesFo
 
 You can see this in [Example3's TenantController](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/TenantController.cs) with action method called `Create`.
 
+### Deleting a tenant
+
+You can delete a AuthP's Tenant (but only if no AuthP users are linked to this tenant) using the `DeleteTenantAsync(int tenantId)` method. This returns a `IStatusGeneric<ITenantChangeService>` result. If the status is valid (i.e. no errors), then it provides the instance of the `ITenantChangeService` you registered or updating to application data.
+
+_NOTE: If there are AuthP users are linked to this tenant the status returned will contain a list of errors containing the name of the AuthP user that is linked to this tenant._
+
+Typically you would delete all the application data linked to this tenant your implementation of the `HandleTenantDeleteAsync` method (see [Example3' `ITenantChangeService` implementation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs)). That is the safest way, but if you DON'T want to delete the linked application data you could change your implementation of the `HandleTenantDeleteAsync` method to list the change in your `ITenantChangeService` implementation and show that to the admin user.
+
+_NOTE: Deleting a tenant means the linked application data is inaccessible because the Tenant `DataKey` has gone. BUT any all ready logged in users linked to the deleted Tenant will still have the DataKey claim and those users can still access the linked application data.
+
 ### Adding / changing a Tenant to an AuthP user
 
 AuthP's [`IAuthUsersAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/IAuthUsersAdminService.cs) contains code to edit an AuthP user, which includes adding / changing / removing a tenant to a user. The screenshot below come from Example3' [`AuthUsersController`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.MvcWebApp.IndividualAccounts/Controllers/AuthUsersController.cs) and shows a dropdown box for selecting the AuthP tenant for a user.
@@ -52,18 +62,8 @@ There are two parts of a tenant that you can change:
 
 For this you use the `UpdateTenantNameAsync(int tenantId, string newTenantName)` method, which returns a status. Calling the `UpdateTenantNameAsync` method will also call the `HandleUpdateNameAsync` method in the your implementation of the `ITenantChangeService` interface (see [Example3' `ITenantChangeService` implementation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs)). This allows your own application data to update any a local tenant entity with the tenant name change. 
 
-#### Changing the tenant Roles in the tenant, 
+#### Changing the tenant Roles in the tenant 
 
 For this you use the `UpdateTenantRolesAsync(int tenantId, List<string> newTenantRoleNames)` method, which also returns a status, but it doesn't call your `ITenantChangeService`, as the change is only in the AuthP's database.
 
 If you are using the `UpdateTenantRolesAsync` you will find the tenant admin method called `GetRoleNamesForTenantsAsync`, as this will provide you with the tenant Roles that can be added to a tenant.
-
-### Deleting a tenant
-
-You can delete a AuthP's Tenant (but only if no AuthP users are linked to this tenant) using the `DeleteTenantAsync(int tenantId)` method. This returns a `IStatusGeneric<ITenantChangeService>` result. If the status is valid (i.e. no errors), then it provides the instance of the `ITenantChangeService` you registered or updating to application data.
-
-_NOTE: If there are AuthP users are linked to this tenant the status returned will contain a list of errors containing the name of the AuthP user that is linked to this tenant._
-
-Typically you would delete all the application data linked to this tenant your implementation of the `HandleTenantDeleteAsync` method (see [Example3' `ITenantChangeService` implementation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs)). That is the safest way, but if you DON'T want to delete the linked application data you could change your implementation of the `HandleTenantDeleteAsync` method to list the change in your `ITenantChangeService` implementation and show that to the admin user.
-
-_NOTE: Deleting a tenant means the linked application data is inaccessible because the Tenant `DataKey` has gone. BUT any all ready logged in users linked to the deleted Tenant will still have the DataKey claim and those users can still access the linked application data._
