@@ -78,6 +78,9 @@ Typically you would delete all the application data linked to this tenant and an
 
 _NOTE: Deleting a tenant means the linked application data is inaccessible because the Tenant `DataKey` has gone. BUT any all ready logged in users linked to the deleted Tenant will still have the DataKey claim and those users can still access the linked application data._
 
-## Reading / changing a tenant
 
-This [section in the Single level Multi-Tenant page](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Single-level-Multi-Tenant#getting-access-to-existing-authp-tenants-information) covers the common methods to read and update an existing tenant. 
+### Changing the tenant Roles in the tenant 
+
+For this you use the `UpdateTenantRolesAsync(int tenantId, List<string> newTenantRoleNames)` method, which also returns a status, but it doesn't call your `ITenantChangeService`, as the change is only in the AuthP's database.
+
+If you are using the `UpdateTenantRolesAsync` you will find the tenant admin method called `GetRoleNamesForTenantsAsync`, as this will provide you with the tenant Roles that can be added to a tenant.
