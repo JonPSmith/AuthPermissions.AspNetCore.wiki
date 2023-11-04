@@ -77,3 +77,7 @@ _NOTE: If there are AuthP users are linked to this tenant the status returned wi
 Typically you would delete all the application data linked to this tenant and any linked to children using your implementation of the `HandleTenantDeleteAsync` method (see [Example4' `ITenantChangeService` implementation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example4.ShopCode/EfCoreCode/RetailTenantChangeService.cs)). That is the safest way, but if you DON'T want to delete the linked application data you could change your implementation of the `HandleTenantDeleteAsync` method to list the change in your `ITenantChangeService` implementation and show that to the admin user.
 
 _NOTE: Deleting a tenant means the linked application data is inaccessible because the Tenant `DataKey` has gone. BUT any all ready logged in users linked to the deleted Tenant will still have the DataKey claim and those users can still access the linked application data._
+
+## Reading / changing a tenant
+
+This [section in the Single level Multi-Tenant page](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Single-level-Multi-Tenant#getting-access-to-existing-authp-tenants-information) covers the common methods to read and update an existing tenant. 
