@@ -62,8 +62,11 @@ There are two parts of a tenant that you can change:
 
 For this you use the `UpdateTenantNameAsync(int tenantId, string newTenantName)` method, which returns a status. Calling the `UpdateTenantNameAsync` method will also call the `HandleUpdateNameAsync` method in the your implementation of the `ITenantChangeService` interface (see [Example3' `ITenantChangeService` implementation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example3.InvoiceCode/EfCoreCode/InvoiceTenantChangeService.cs)). This allows your own application data to update any a local tenant entity with the tenant name change. 
 
-#### Changing the tenant Roles in the tenant 
 
-For this you use the `UpdateTenantRolesAsync(int tenantId, List<string> newTenantRoleNames)` method, which also returns a status, but it doesn't call your `ITenantChangeService`, as the change is only in the AuthP's database.
+### Changing the tenant Roles in the tenant 
+
+For this you use the `UpdateTenantRolesAsync(int tenantId, List<string> newTenantRoleNames)` method,  which also returns a status. This **replaces** all the tenant Roles in the tenant, but it doesn't call your `ITenantChangeService`, as the change is only in the AuthP's database.
+
+_NOTE: You can find the current tenant Roles in a tenant via the `Tenant`'s `TenantRoles` parameter._
 
 If you are using the `UpdateTenantRolesAsync` you will find the tenant admin method called `GetRoleNamesForTenantsAsync`, as this will provide you with the tenant Roles that can be added to a tenant.
