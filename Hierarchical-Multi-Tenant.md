@@ -83,6 +83,6 @@ _NOTE: Deleting a tenant means the linked application data is inaccessible becau
 
 For this you use the `UpdateTenantRolesAsync(int tenantId, List<string> newTenantRoleNames)` method,  which also returns a status. This **replaces** all the tenant Roles in the tenant, but it doesn't call your `ITenantChangeService`, as the change is only in the AuthP's database.
 
-_NOTE: You can find the current tenant Roles in a tenant via the `Tenant`'s `TenantRoles` parameter
+_NOTE: You can find the current tenant Roles in a tenant via the `Tenant`'s `TenantRoles` parameter._
 
 If you are using the `UpdateTenantRolesAsync` you will find the tenant admin method called `GetRoleNamesForTenantsAsync`, as this will provide you with the tenant Roles that can be added to a tenant.
