@@ -13,10 +13,9 @@ AuthP's `AuthUser` entity is linked logged-in user via the authentication provid
 
 ### Keeping the AuthP's AuthUsers in sync with the authentication provider's users
 
-The authentication provider's users are the master list of users, and when authentication provider's users are added or removed we need to update the AuthP's AuthUsers. This is covered by the [sync](#) feature in the AuthP's [[AuthUser admin service]]. This sync feature tells you if the `AuthUser` entities are out of date  and provides feature to fix any changes so that the AuthUsers match the authentication provider's user info.
+The authentication provider's users are the master list of users, and when authentication provider's users are added or removed we need to update the AuthP's AuthUsers. This is covered by the "sync" feature in the AuthP's [[AuthUser admin service]]. This sync feature tells you if the `AuthUser` entities are out of date  and provides feature to fix any changes so that the AuthUsers match the authentication provider's user info.
 
-
-_NOTE: In addition the [[AuthUser admin service]] allows you alter an AuthUser's AuthP's Roles and multi-tenant information._
+_NOTE: I recommend the article [Three ways to securely add new users to an application using the AuthP library](https://www.thereformedprogrammer.net/three-ways-to-securely-add-new-users-to-an-application-using-the-authp-library/) which covers all the different ways to set up a user's AuthP's AuthUsers._
 
 ## How are the AuthP claims added to the logging-in user?
 
