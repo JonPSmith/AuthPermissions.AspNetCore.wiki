@@ -1,6 +1,6 @@
 ### Welcome to the AuthPermissions.AspNetCore (referred to as AuthP) library documentation.
 
-_NOTE: The documentation has been updated to Version 6.0.0 of the AuthP library._ 
+_NOTE: The documentation has been updated to Version 6.2.0 of the AuthP library._ 
 
 If you are new to the AuthP then make sure to have had a look at the [Readme file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/README.md) which gives an overview of what the library, and the [Roadmap discussions](https://github.com/JonPSmith/AuthPermissions.AspNetCore/discussions/2) for future plans and limitations.
 
