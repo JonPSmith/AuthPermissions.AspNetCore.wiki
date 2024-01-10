@@ -61,9 +61,9 @@ public static readonly MultiTenantVersionData TenantSetupData = new()
     },
     HasOwnDbForEachVersion = new Dictionary<string, bool?>()
     {
-        { "Free", true },
-        { "Pro", true },
-        { "Enterprise", true }
+        { "Free", false },      //false: Tenant data goes in a database containing other tenants
+        { "Pro", true },        //true: Tenant data has its own database
+        { "Enterprise", true }  //true: Tenant data has its own database
     }
 };
 ```
