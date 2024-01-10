@@ -1,7 +1,7 @@
 Since version 3.3.0 of the AuthP library contains a service that allows an external user to sign up for a new tenant - this is known as "Sign up for a new tenant, with versioning" (shortened to "Sign up a new tenant" in this document). This makes it easy for anyone sign up to your application - this type of approach is called _self-service provisioning_. The service also contains an optional feature called _versioning_ where you can provide tenants with different features - this a bit like [GitHub Plans](https://github.com/pricing). This allows an new user to:
 
 - Create a new tenant for their company / organisation 
-   - If your application uses versioning, the the new user can choose (and pay) for the version they suite them
+   - If your application uses versioning, the the new user can choose for the version they suite them
 - The new user is registered to your application and is linked to new tenant
    - And optionally the new user can designated as an _tenant admin_, which allows that user to manage the users within their tenant 
 
