@@ -1,4 +1,4 @@
-Version 3.3.0 of the AuthP library provides a service that allows an external user to sign up for a new tenant. This makes it easy for anyone sign up to your application - this type of approach is called _self-service provisioning_. The service also contains an optional feature called _versioning_ where you can provide tenants with different features (and prices). This allows an new user to:
+Since version 3.3.0 of the AuthP library contains a service that allows an external user to sign up for a new tenant - this is known as "Sign up for a new tenant, with versioning" (shortened to "Sign up a new tenant" in this document). This makes it easy for anyone sign up to your application - this type of approach is called _self-service provisioning_. The service also contains an optional feature called _versioning_ where you can provide tenants with different features (and prices). This allows an new user to:
 
 - Create a new tenant for their company / organisation 
    - If your application uses versioning, the the new user can choose (and pay) for the version they suite them
@@ -7,7 +7,9 @@ Version 3.3.0 of the AuthP library provides a service that allows an external us
 
 The service supports all types of tenants (single-level, hierarchical, hybrid or sharding-only modes) and via the [[add New User adapter]] it can work with different ASP.NET Core authentication handlers.
 
+AuthP version 6.2.0 improves the "Sign up a new tenant" feature, mainly around better error handing. See the [UpdateToVersion620 file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/UpdateToVersion620.md) for more information. This document is also updated to version 6.2.0.
 
+_NOTE: For someone new this feature and recommend [this article](https://www.thereformedprogrammer.net/multi-tenant-apps-with-different-versions-can-increase-your-profits/) which shows why and how the "Sign up a new tenant" can be very useful to allow a new user to pick and setup a tenant._  
 
 ## Setup the “sign up / versioning” service
 
@@ -15,7 +17,9 @@ The "sign up / versioning" feature uses two services in the [AuthPermissions.Sup
 
 - The `ISignInAndCreateTenant` \ `SignInAndCreateTenant`, which implements the “sign up / versioning” service.
 - The `IAddNewUserManager` service which the `SignInAndCreateTenant` relies on for adding a new user - see [[Add New User adapter]] for more on this service.
-- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`IGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/IGetDatabaseForNewTenant.cs) interface - see [IGetDatabaseForNewTenant service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning#igetdatabasefornewtenant-service) at the end of this document.
+- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`ISignUpGetShardingEntry`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ISignUpGetShardingEntry.cs) Version 6.2.0 interface (Before that it was [IGetDatabaseForNewTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/c4f176ae1ea6b3ed114f43aacedf818ca3dd7c74/AuthPermissions.AspNetCore/ShardingServices/IGetDatabaseForNewTenant.cs).
+   - Version 6.2.0
+   - Before Version 6.2.0 see [IGetDatabaseForNewTenant service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning#igetdatabasefornewtenant-service) at the end of this document.
 
 Any code in the AuthPermissions.SupportCode project has to be manually, and the code shown below is taken from Example 3 during the registering of the service to use in your ASP.NET Core application.
 
@@ -24,7 +28,7 @@ Any code in the AuthPermissions.SupportCode project has to be manually, and the 
 services.AddTransient<IAddNewUserManager, IndividualUserAddUserManager<IdentityUser>>();
 services.AddTransient<ISignInAndCreateTenant, SignInAndCreateTenant>();
 //If Sharding is turned on then include the following registration
-services.AddTransient<IGetDatabaseForNewTenant, YourVersionOfThisService>();
+services.AddTransient<ISignUpGetShardingEntry, YourVersionOfThisService>(); //Version 6.2.0
 ```
 
 Note that the `IAddNewUserManager` service uses an implementation called `IndividualUserAddUserManager<IdentityUser>` which works with applications using the individual user accounts authenticate provider. Version 3.3.0 only contains two implementations of the `IAddNewUserManager` interface. They are:
@@ -129,13 +133,14 @@ The [`DemoGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions
 
 NOTE: This demo isn't used in any of the Examples
 
-#### Shard-only approach, where the code can create sharding entries
+#### Multi-tenant where the code can create sharding entries
 
-The [`DemoShardOnlyGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DemoShardOnlyGetDatabaseForNewTenant.cs) creates a new sharding entry an tenant when a user uses the "Sign up" feature. This service relies on the changes added to the code in AuthP version 6, which allows the sharding entry to be written and read back in the same HTTP request.
+If your multi-tenant app uses sharding, then you need to provide a service that follows the `ISignUpGetShardingEntry` interface and register the service (see [Setup the “sign up / versioning” service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning#setup-the-sign-up--versioning-service) above). These will finding or create a sharding entry to define what database the new tenant's data.
 
-The `DemoShardOnlyGetDatabaseForNewTenant` is used in [Example7 applciation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example7.MvcWebApp.ShardingOnly) in the AuthP repo.
+There are two demo versions in the code before release of version 6.2.0 and they have been updated to the new version. See the updated demos below:
 
-
+- For hybrid sharding see the [`DemoGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DemoGetDatabaseForNewTenant.cs) for the changes.
+- For sharding-only see the [`DemoShardOnlyGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DemoShardOnlyGetDatabaseForNewTenant.cs) for the changes. This is used in [Example7 applciation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example7.MvcWebApp.ShardingOnly) in the AuthP repo.
 
 # Additional resources
 
