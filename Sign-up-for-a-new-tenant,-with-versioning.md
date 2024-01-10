@@ -1,4 +1,4 @@
-Since version 3.3.0 of the AuthP library contains a service that allows an external user to sign up for a new tenant - this is known as "Sign up for a new tenant, with versioning" (shortened to "Sign up a new tenant" in this document). This makes it easy for anyone sign up to your application - this type of approach is called _self-service provisioning_. The service also contains an optional feature called _versioning_ where you can provide tenants with different features (and prices). This allows an new user to:
+Since version 3.3.0 of the AuthP library contains a service that allows an external user to sign up for a new tenant - this is known as "Sign up for a new tenant, with versioning" (shortened to "Sign up a new tenant" in this document). This makes it easy for anyone sign up to your application - this type of approach is called _self-service provisioning_. The service also contains an optional feature called _versioning_ where you can provide tenants with different features - this a bit like [GitHub Plans](https://github.com/pricing). This allows an new user to:
 
 - Create a new tenant for their company / organisation 
    - If your application uses versioning, the the new user can choose (and pay) for the version they suite them
@@ -17,9 +17,11 @@ The "sign up / versioning" feature uses two services in the [AuthPermissions.Sup
 
 - The `ISignInAndCreateTenant` \ `SignInAndCreateTenant`, which implements the “sign up / versioning” service.
 - The `IAddNewUserManager` service which the `SignInAndCreateTenant` relies on for adding a new user - see [[Add New User adapter]] for more on this service.
-- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`ISignUpGetShardingEntry`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ISignUpGetShardingEntry.cs) Version 6.2.0 interface (Before that it was [IGetDatabaseForNewTenant](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/c4f176ae1ea6b3ed114f43aacedf818ca3dd7c74/AuthPermissions.AspNetCore/ShardingServices/IGetDatabaseForNewTenant.cs).
-   - Version 6.2.0
-   - Before Version 6.2.0 see [IGetDatabaseForNewTenant service](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning#igetdatabasefornewtenant-service) at the end of this document.
+- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`ISignUpGetShardingEntry`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ISignUpGetShardingEntry.cs) Version 6.2.0 interface (Before Version 6.2.0 see `IGetDatabaseForNewTenant`).
+
+_NOTE: [This section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning#IGetDatabaseForNewTenant-service) at the end of this page._ 
+
+ at the end of this document.
 
 Any code in the AuthPermissions.SupportCode project has to be manually, and the code shown below is taken from Example 3 during the registering of the service to use in your ASP.NET Core application.
 
