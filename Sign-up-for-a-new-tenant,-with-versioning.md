@@ -9,7 +9,7 @@ The service supports all types of tenants (single-level, hierarchical, hybrid or
 
 AuthP version 6.2.0 improves the "Sign up a new tenant" feature, mainly around better error handing. See the [UpdateToVersion620 file](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/UpdateToVersion620.md) for more information. This document is also updated to version 6.2.0.
 
-_NOTE: For someone new this feature and recommend [this article](https://www.thereformedprogrammer.net/multi-tenant-apps-with-different-versions-can-increase-your-profits/) which shows why and how the "Sign up a new tenant" can be very useful to allow a new user to pick and setup a tenant._  
+_NOTE: For someone who new to this feature I recommend [this article](https://www.thereformedprogrammer.net/multi-tenant-apps-with-different-versions-can-increase-your-profits/) which shows why and how the "Sign up a new tenant" can be very useful._  
 
 ## Setup the “sign up / versioning” service
 
@@ -17,11 +17,7 @@ The "sign up / versioning" feature uses two services in the [AuthPermissions.Sup
 
 - The `ISignInAndCreateTenant` \ `SignInAndCreateTenant`, which implements the “sign up / versioning” service.
 - The `IAddNewUserManager` service which the `SignInAndCreateTenant` relies on for adding a new user - see [[Add New User adapter]] for more on this service.
-- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`ISignUpGetShardingEntry`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ISignUpGetShardingEntry.cs) Version 6.2.0 interface (Before Version 6.2.0 see `IGetDatabaseForNewTenant`).
-
-_NOTE: [This section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning#IGetDatabaseForNewTenant-service) at the end of this page._ 
-
- at the end of this document.
+- And if you [Sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) turned on, then you need to register your implementation of the [`ISignUpGetShardingEntry`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ISignUpGetShardingEntry.cs) Version 6.2.0 interface (Before Version 6.2.0 see `IGetDatabaseForNewTenant`). _NOTE: [This section](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sign-up-for-a-new-tenant%2C-with-versioning#ISignUpGetShardingEntry-service) shows examples of this extra service._ 
 
 Any code in the AuthPermissions.SupportCode project has to be manually, and the code shown below is taken from Example 3 during the registering of the service to use in your ASP.NET Core application.
 
@@ -90,14 +86,14 @@ The `SignInAndCreateTenant` service has two methods, one for no versioning and o
 In this case you use the `SignUpNewTenantAsync(AddNewUserDto newUser, AddNewTenantDto tenantData)` method which takes in:
 
 - `newUser` which contains the new user's information, e.g. email, username, password, plus the Roles that the new user should have.
-- `tenantData` which should contain the `TenantName` for the new tenant. If Sharding is turned on you must also provide set the `HasOwnDb` property to true or false and the `Region` property can be used if you have geographically spread out database servers and is used by `IGetDatabaseForNewTenant` service to pick the correct database server location.
+- `tenantData` which should contain the `TenantName` for the new tenant. If Sharding is turned on you must also provide set the `HasOwnDb` property to true or false and the `Region` property can be used if you have geographically spread out database servers and is used by `ISignUpGetShardingEntry` service to pick the correct database server location.
 
 ### Creating tenant - with versioning
 
 In this case you use the `SignUpNewTenantWithVersionAsync(AddNewUserDto newUser, AddNewTenantDto tenantData, MultiTenantVersionData versionData)` method which takes in:
 
 - `newUser` which contains the new user's information, e.g. email, username, password, plus the Roles that the new user should have.
-- `tenantData` which should contain the `TenantName` for the new tenant and the `Version` property should contain a valid version name. If Sharding is turned on and your database servers are geographically spread out, then you can set the `Region` property which will be used by `IGetDatabaseForNewTenant` service to pick the correct database server location.
+- `tenantData` which should contain the `TenantName` for the new tenant and the `Version` property should contain a valid version name. If Sharding is turned on and your database servers are geographically spread out, then you can set the `Region` property which will be used by `ISignUpGetShardingEntry` service to pick the correct database server location.
 - `versionData` which defines the configuration of the tenant (see `Example3CreateTenantVersions` example shown earlier in this document).  
 
 
@@ -107,21 +103,21 @@ Once the new tenant is created the new user is registered as a valid user for th
 
 _NOTE: If the registering of the new user fails the new tenant is deleted so that the user can try again and the tenant name is still available to them._
 
-## `IGetDatabaseForNewTenant` service
+## `ISignUpGetShardingEntry` service
 
 This service has one method called `FindBestDatabaseInfoNameAsync` which is used in the [[Sign up for a new tenant, with versioning]] feature when the multi-tenant application is using [sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements) and its job is to return the name of the `DatabaseInformation` which defines the database the tenant should created in. This is a complex calculation because there many options:
 
 - Does the tenant need a dedicated database, or does it go into a database that has multiple tenants in it? (see [this diagram](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained#2-defining-the-three-multi-tenant-database-arrangements))
 - Are you using multiple database servers spread of geographically? In this case you want to pick the nearest server / database. 
 
-There is no one solution to this as it depends on your application, so the AuthP library defines the [`IGetDatabaseForNewTenant` interface](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/IGetDatabaseForNewTenant.cs) and you need to implement and then manually register your service, e.g.
+There is no one solution to this as it depends on your application, so the AuthP library defines the [`ISignUpGetShardingEntry` interface](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/ShardingServices/ISignUpGetShardingEntry.cs) and you need to implement and then manually register your service, e.g.
 
 ```c#
 //manually add services from the AuthPermissions.SupportCode project
-builder.Services.AddTransient<IGetDatabaseForNewTenant, YourGetDatabaseCode>();
+builder.Services.AddTransient<ISignUpGetShardingEntry, YourGetDatabaseCode>();
 ```
 
-### Example of the `IGetDatabaseForNewTenant` service
+### Example of the `ISignUpGetShardingEntry` service
 
 As explained, there isn't a standard solution so you need to implement your own, but help you there is some demo code with examples of what you might do. 
 
