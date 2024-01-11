@@ -140,6 +140,22 @@ There are two demo versions in the code before release of version 6.2.0 and they
 - For hybrid sharding see the [`DemoGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DemoGetDatabaseForNewTenant.cs) for the changes.
 - For sharding-only see the [`DemoShardOnlyGetDatabaseForNewTenant`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.SupportCode/DemoShardOnlyGetDatabaseForNewTenant.cs) for the changes. This is used in [Example7 applciation](https://github.com/JonPSmith/AuthPermissions.AspNetCore/tree/main/Example7.MvcWebApp.ShardingOnly) in the AuthP repo.
 
+## What to do if there an fatal error during a "Sign up a new tenant"
+
+The 6.2.0 version of the "Sign up a new tenant" service is designed so that an error won't stop the new user to trying again. For instance it uses a temporary name for the tenant until all the stages have successfully completed. This means the new user should be able retry if they get something wrong, like the password being too short, then they their tenant is still available.
+
+However, if an fatal error occurs, i.e. an Exception in the code, then its likely that the new user can't try again. In this case the user is given a message something like this
+
+```c#
+$"Failed to create a new tenant due to an internal error. Contact the support team and provide the string '{createTimestamp}' to help them fix your problem."
+```
+
+The `createTimestamp` string is formed by `DateTime.UtcNow.ToString("yyyyMMddHHmmss-fff");` (example "20240111091446-697") and you can use createTimestamp to find what went wrong and what the new user was trying to do:
+
+1. The logger of the Exception has a message attached that says "Critical error in SignOn. The timestamp of this Exception is {createTimestamp}." so that you can find it easily.
+2. If you are sharding, then the sharding name will contain the timestamp, e.g.  "SignOn-20240111091446-697"
+3. If it gets to the creating the tenant, but not finished, then the name of the tenant will be `$"TempSignIn-{_createTimestamp}"`. _Remember, if the tenant has be created it has all the Roles etc. so you have most of the data to fix the user's sign in._   
+
 # Additional resources
 
 - [[Add New User adapter]]
