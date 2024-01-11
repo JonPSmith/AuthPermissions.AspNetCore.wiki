@@ -154,7 +154,9 @@ The `createTimestamp` string is formed by `DateTime.UtcNow.ToString("yyyyMMddHHm
 
 1. The logger of the Exception has a message attached that says "Critical error in SignOn. The timestamp of this Exception is {createTimestamp}." so that you can find it easily.
 2. If you are sharding, then the sharding name will contain the timestamp, e.g.  "SignOn-20240111091446-697"
-3. If it gets to the creating the tenant, but not finished, then the name of the tenant will be `$"TempSignIn-{_createTimestamp}"`. _Remember, if the tenant has be created it has all the Roles etc. so you have most of the data to fix the user's sign in._   
+3. If it gets to the creating the tenant, but not finished, then the name of the tenant will be `$"TempSignIn-{_createTimestamp}"`. 
+
+If the tenant has be created it has all the Roles etc. so you have most of the data to fix the user's sign in - all you need to is change the name of the tenant and its good to go. But if it was bad you might want to delete the tenant and the Sharding Entry if you are using sharding.   
 
 # Additional resources
 
