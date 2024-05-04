@@ -57,21 +57,15 @@ There are two situations, depending whether you are using sharding in a multi-te
 
 You need to create an extension method to register your custom database. You do this by copying one of existing extension methods already in the AuthP code, such as [UsingEfCoreSqlServer](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/SetupExtensions.cs#L46-L89), and alter six parts:
 
-1. You set the `AuthPDatabaseType` to the enum `AuthPDatabaseTypes.CustomDatabase
+1. You set the `AuthPDatabaseType` to the enum `AuthPDatabaseTypes.CustomDatabase`
 2. Change the AuthPermissionsDbContext to your custom database provider.
 3. Link to your assembly containing the AuthPermissionsDbContext migration.
 4. Update the [EntityFramework.Exceptions](https://github.com/Giorgi/EntityFramework.Exceptions) to your custom database provider.
 5. Add new code to register custom database configuration code.
-6. Optional: Update the `RunMethodsSequentially code to provide a global lock
+6. Optional: Update the `RunMethodsSequentially` code to provide a global lock
 
 See the example in `AuthP.CustomDatabaseExamples` [CustomDatabase1.SqliteCustomParts `UsingEfCoreSqlite`](https://github.com/JonPSmith/AuthP.CustomDatabaseExamples/blob/main/CustomDatabase1.SqliteCustomParts/SqliteSetupExtensions.cs) extension method.
 
 ### 2.2 Create an AuthP extension method for applications using sharding
 
-Coming soon! 
-
-(but you can look at `AuthP.CustomDatabaseExamples` [CustomDatabase2.SqliteCustomParts.Sharding `UsingEfCoreSqlite`](https://github.com/JonPSmith/AuthP.CustomDatabaseExamples/blob/main/CustomDatabase2.SqliteCustomParts.Sharding/SqliteSetupExtensions.cs), which was build by copying the for the [AuthPermissions.AspNetCore `SetupMultiTenantShardin` method]https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/SetupExtensions.cs) 
-
-## 3. Optional: Change any tenant data to your new custom database
-
-This isn't from building your tenant data before the "custom databases" feature came in. 
+Changing the database type for sharding follows the same approach at non-sharding described above, but you create a new version of the [SetupMultiTenantSharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/SetupExtensions.cs#L141-L227) and then you change parts of the to use a different database. See [`SetupMultiTenantShardingCustomDb`](https://github.com/JonPSmith/AuthP.CustomDatabaseExamples/blob/main/CustomDatabase2.SqliteCustomParts.Sharding/ShardingSetupExtensions.cs) for an example.
