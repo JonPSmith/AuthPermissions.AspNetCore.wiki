@@ -1,0 +1,1 @@
+A developer created a multi-tenant application that uses [sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sharding-explained) and, by mistake he deleted the FileStore Cache file (see [issue #115](https://github.com/JonPSmith/AuthPermissions.AspNetCore/issues/115) how that). At that point the
