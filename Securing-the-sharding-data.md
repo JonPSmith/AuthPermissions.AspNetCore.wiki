@@ -4,7 +4,7 @@ _NOTE: You may ask why I use the [FileStore Cache](https://github.com/JonPSmith/
 
 Here are the sections in this page:
 
-- [Overview of the "Secure your sharding data" feature](#Overview-of-the-"Secure-your-sharding-data"-feature)
+- [Overview of the "Secure your sharding data" feature](#Overview-of-the-Secure-your-sharding-data-feature)
 
 ## Overview of the "Secure your sharding data" feature
 
