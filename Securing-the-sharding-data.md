@@ -6,6 +6,7 @@ Here are the sections in this page:
 
 - [Overview of the "Secure your sharding data" feature](#Overview-of-the-Secure-your-sharding-data-feature)
 - [What the `CheckTwoShardingSources` method does](#What-the-CheckTwoShardingSources-method-does)
+- [Things to do if there are errors]
 
 ## Overview of the "Secure your sharding data" feature
 
@@ -15,6 +16,10 @@ For new multi-tenant applications built with AuthP version 8.1.0 the backup is a
 
 ## What the `CheckTwoShardingSources` method does
 
+When the `CheckTwoShardingSources` method is run it goes through four stages. The first three stages are about making the that the two sources, i.e FileStore Cache and the ShardingBackup database, have sharding data in them. The final stage checks that the two sources are the same. The four stages are:
+
+1.     
 
 
+## Things to do if there are errors
  
