@@ -6,7 +6,7 @@ Here are the sections in this page:
 
 - [Overview of the "Secure your sharding data" feature](#Overview-of-the-Secure-your-sharding-data-feature)
 - [What the `CheckTwoShardingSources` method does](#What-the-CheckTwoShardingSources-method-does)
-- [Things to do if there are errors]
+- [Things to do if there are errors](#Things-to-do-if-there-are-errors)
 
 ## Overview of the "Secure your sharding data" feature
 
