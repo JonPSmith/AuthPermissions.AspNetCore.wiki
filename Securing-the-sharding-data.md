@@ -36,7 +36,7 @@ The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the Sh
 
 If the first three stages aren't triggered, then the sharding entries in both the two sharding sources should have the same data. So this stage checks that the properties in each sharding entry are the same in both sharding sources.
 
-_NOTE: It is very rare that the two sharding sources could be different, for instance if the FileStore Cache update works but the ShardingBackup database update has an error. Therefore I added this check which provide details information on any differences._
+_NOTE: It is very rare that the two sharding sources could be different, but it could happen. For instance, if the FileStore Cache update works but the ShardingBackup database update has an error. Therefore I added this check which provides details information on any differences._
 
 ## Things to do if there are errors
  
