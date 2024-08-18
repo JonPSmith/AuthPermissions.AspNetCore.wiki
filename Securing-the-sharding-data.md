@@ -16,10 +16,27 @@ For new multi-tenant applications built with AuthP version 8.1.0 the backup is a
 
 ## What the `CheckTwoShardingSources` method does
 
-When the `CheckTwoShardingSources` method is run it goes through four stages. The first three stages are about making the that the two sources, i.e FileStore Cache and the ShardingBackup database, have sharding data in them. The final stage checks that the two sources are the same. The four stages are:
+When the `CheckTwoShardingSources` method is run it goes through four stages. The first three stages make the two sharding sources, i.e FileStore Cache and the ShardingBackup database, have sharding data in them. The final stage checks that the two sources are the same. The four stages have names and the list below describes what they do:
 
-1.     
+### 1. EMPTY-OK: no sharding data found
 
+The EMPTY-OK stage is run when both sharding sources are empty. This is a normal state when there is no tenants, e.g. when the first deploy of the application. This returns an success message, starting with "EMPTY-OK".
+
+### 2. BACKUP-SHARDINGS: The ShardingBackup database needs to be filled
+
+The BACKUP-SHARDINGS stage is run when the FileStore Cache has entries, but the ShardingBackup database is empty. This happens when you have updated to AuthP version 8.1.0 or above and it will copy over the shardings from the FileStore Cache into the ShardingBackup database. Once this stage is had executed you have secured your sharding data.
+
+_NOTE: once your is updated to AuthP version 8.1.0, then any change to a sharding are written to both the FileStore Cache AND the ShardingBackup database._ 
+
+### 3. RESTORE-SHARDINGS: The FileStore Cache is restored
+
+The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the ShardingBackup database had . This happens when the FileStore Cache file is deleted (this was the problem the developer had), and it copy the data from the ShardingBackup database into the FileStore Cache. 
+
+### 4. CHECK-SHARDINGS: checks the sharding data
+
+If the first three stages aren't triggered, then the sharding entries in both the two sharding sources should have the same data. So this stage checks that the properties in each sharding entry are the same in both sharding sources.
+
+_NOTE: I can't thing of a situation where the two sharding sources are different, but I added this check just in case. If you do have a problem, the the check code will provide details information on the differences.
 
 ## Things to do if there are errors
  
