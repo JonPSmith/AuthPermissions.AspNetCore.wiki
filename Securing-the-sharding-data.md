@@ -46,19 +46,19 @@ _NOTE: It is very rare that the two sharding sources could be different, but it 
 
 If you errors after the `CheckTwoShardingSources` method they will either:
 1. A sharding entry is **missing**, e.g. the FileStore Cache has a sharding with the `Name` of "XXX", but ShardingBackup database hasn't a sharding entry with the `Name` of "XXX".
-2. A sharding entry has **different data", e.g. a FileStore Cache has a sharding entry where `Name` of "XXX" and its  `ConnectionName` value is different from the sharding entry in the ShardingBackup database with the same `Name`.
+2. A sharding entry has *different data*, e.g. a FileStore Cache has a sharding entry where `Name` of "XXX" and its  `ConnectionName` value is different from the sharding entry in the ShardingBackup database with the same `Name`.
 
 If you have either a missing or different data errors <ins>from the same sharding source</ins>, then its simpler. Here are the two versions for the two sharding sources.
 
 #### All errors in the ShardingBackup database
 
 1. Delete all the entries in the ShardingBackup database. 
-1. Run `CheckTwoShardingSources` method again. This will copy the data from the ShardingBackup database into the FileStore Cache.  
+1. Run `CheckTwoShardingSources` method again, which run the BACKUP-SHARDINGS stage, which copies the data from the FileStore Cache into the ShardingBackup database.  
 
 #### All errors in the FileStore Cache 
 
 1. Delete the FileStore Cache File. **See note below**
-1. Run `CheckTwoShardingSources` method again. This will copy the data from the ShardingBackup database into the FileStore Cache File.  
+1. Run `CheckTwoShardingSources` method again, which will run the RESTORE-SHARDINGS stage, which copies the data from the the ShardingBackup database into the FileStore Cache File
 
 _NOTE: If you have entries that aren't sharding entries in the FileStore Cache, such as the ["Down for maintenance" feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/%22Down-for-maintenance%22-feature) its harder. You need to:_ 
 
