@@ -10,7 +10,7 @@ Here are the sections in this page:
 
 ## Overview of the "Secure your sharding data" feature
 
-The solution in AuthP version 8.1.0 adds a new database called `ShardingEntryBackup` (referred to as 'ShardingBackup database') to the AuthP's `AuthPermissionsDbContext` and extra code is added to the `GetSetShardingEntriesFileStoreCache` so any change to a sharding information in the the FileStore Cache will also update the database `ShardingEntryBackup`. 
+The solution in AuthP version 8.1.0 adds a new database called `ShardingEntryBackup` (referred to as 'ShardingBackup database') to the AuthP's `AuthPermissionsDbContext` and extra code is added to the `GetSetShardingEntriesFileStoreCache` so any change to a sharding information in the the FileStore Cache will also update the ShardingBackup database. 
 
 For new multi-tenant applications built with AuthP version 8.1.0 the backup is automatic, but if you are updating an existing multi-tenant application, then you need to run the method called `CheckTwoShardingSources` in the [GetSetShardingEntriesFileStoreCache](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/GetSetShardingEntriesFileStoreCache.cs) which will copy the existing FileStore Cache's sharding data to the `ShardingEntryBackup`. See the next section for how you do this.
 
@@ -26,27 +26,51 @@ The EMPTY-OK stage is run when both sharding sources are empty. This happens whe
 
 ### 2. BACKUP-SHARDINGS: The ShardingBackup database needs to be filled
 
-The BACKUP-SHARDINGS stage is run when the FileStore Cache has entries, but the ShardingBackup database is empty. This happens when you have updated to AuthP version 8.1.0 or above and it will copy over the shardings from the FileStore Cache into the ShardingBackup database. Once this stage is had executed you have secured your sharding data.
+The BACKUP-SHARDINGS stage is run when the FileStore Cache has entries, but the ShardingBackup database is empty. This happens when you have updated to AuthP version 8.1.0 or above and it will copy over the shardings from the FileStore Cache into the ShardingBackup database. Once this stage is had executed you have secured your sharding data and it returns a success message, starting with "BACKUP-SHARDINGS".
 
 _NOTE: once your is updated to AuthP version 8.1.0, then any change to a sharding are written to both the FileStore Cache AND the ShardingBackup database._ 
 
 ### 3. RESTORE-SHARDINGS: The FileStore Cache is restored
 
-The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the ShardingBackup database had . This happens when the FileStore Cache file is deleted (this was the problem the developer had), and it copy the data from the ShardingBackup database into the FileStore Cache. 
+The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the ShardingBackup database had . This happens when the FileStore Cache file is deleted (this was the problem the developer had), and it copy the data from the ShardingBackup database into the FileStore Cache. It returns a success message, starting with "RESTORE-SHARDINGS" which shows that the FileStore Cache has the correct shardings entries. 
 
 _NOTE: For examples of using the 'Check' feature see Example6 project (hybrid mode) and Example7 (ShardingOnly mode). Most of the code is in their `Controller.ShardingController` classes._ 
 
 ### 4. CHECK-SHARDINGS: checks the sharding data
 
-If the first three stages aren't triggered, then the sharding entries in both the two sharding sources should have the same data. So this stage checks that the properties in each sharding entry are the same in both sharding sources.
+If the first three stages aren't triggered, then the sharding entries in both the two sharding sources should have the same data. So this stage checks that the properties in each sharding entry are the same in both sharding sources. If everything was OK, then it returns a success error starting with "CHECK-SHARDINGS". But if there are differences between the FileStore Cache and the ShardingBackup database it will a list of errors - see the next section which has suggestions on how to fix the different errors.
 
 _NOTE: It is very rare that the two sharding sources could be different, but it could happen. For instance, if the FileStore Cache update works but the ShardingBackup database update has an error. Therefore I added this check which provides details information on any differences._
 
-
-
-
-
 ## Things to do if there are errors
+
+If you errors after the `CheckTwoShardingSources` method they will either:
+1. A sharding entry is **missing**, e.g. the FileStore Cache has a sharding with the `Name` of "XXX", but ShardingBackup database hasn't a sharding entry with the `Name` of "XXX".
+2. A sharding entry has **different data", e.g. a FileStore Cache has a sharding entry where `Name` of "XXX" and its  `ConnectionName` value is different from the sharding entry in the ShardingBackup database with the same `Name`.
+
+### 1. Missing errors
+
+A missing error it will tell you where the missing is from, i.e. either the FileStore Cache or the ShardingBackup database. If your missing errors are <ins>from the same sharding source</ins>, then you can delete ALL the shardings from the sharding source and run the `CheckTwoShardingSources` method again. Here are the 
+
+#### Missing from FileStore Cache 
+
+1. Delete the FileStore Cache File. See note below
+1. `CheckTwoShardingSources` method again. This will 
+
+_NOTE: If you have entries that aren't sharding entries in the FileStore Cach, such as the ["Down for maintenance" feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/%22Down-for-maintenance%22-feature) you need to 
+
+a) Manually copy out the non-sharding data, delete  (difficult, but possible).
+
+
+| Missing from FileStore Cache  | Missing from ShardingBackup database |
+| ----------------------------- | ------------------------------------ |
+| 1. Delete the FileStore Cache File`<br>`(see note below) | Delete all entries in the 
+| 2. Run `CheckTwoShardingSources` again |
+
+- You have a missing sharding in the ShardingBackup database
+-   
+
+
 
 # Additional resources
  
