@@ -14,7 +14,7 @@ The solution in AuthP version 8.1.0 adds a new database called `ShardingEntryBac
 
 For new multi-tenant applications built with AuthP version 8.1.0 the backup is automatic, but if you are updating an existing multi-tenant application, then you need to run the method called `CheckTwoShardingSources` in the [GetSetShardingEntriesFileStoreCache](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/GetSetShardingEntriesFileStoreCache.cs) which will copy the existing FileStore Cache's sharding data to the `ShardingEntryBackup`. See the next section for how you do this.
 
-_NOTE: If you want see how to add the 'Check' feature to your application, then look at either the Example6 hybrid mode project, or Example7 shardingOnly mode project (the code are the same in the two Examples). Most of the code is in their `Controller.ShardingController` class._ 
+_NOTE: If you want see how to add the 'Check' feature to your application, then look at either the Example6 or Example7 project - the code are the same in the two Examples. Most of the code is in their `Controller.ShardingController` class._ 
 
 ## What the `CheckTwoShardingSources` method does
 
