@@ -48,27 +48,26 @@ If you errors after the `CheckTwoShardingSources` method they will either:
 1. A sharding entry is **missing**, e.g. the FileStore Cache has a sharding with the `Name` of "XXX", but ShardingBackup database hasn't a sharding entry with the `Name` of "XXX".
 2. A sharding entry has **different data", e.g. a FileStore Cache has a sharding entry where `Name` of "XXX" and its  `ConnectionName` value is different from the sharding entry in the ShardingBackup database with the same `Name`.
 
-### 1. Missing errors
+If you have either a missing or different data errors <ins>from the same sharding source</ins>, then its simpler. Here are the two versions for the two sharding sources.
 
-A missing error it will tell you where the missing is from, i.e. either the FileStore Cache or the ShardingBackup database. If your missing errors are <ins>from the same sharding source</ins>, then you can delete ALL the shardings from the sharding source and run the `CheckTwoShardingSources` method again. Here are the 
+#### All errors in the ShardingBackup database
 
-#### Missing from FileStore Cache 
+1. Delete all the entries in the ShardingBackup database. 
+1. Run `CheckTwoShardingSources` method again. This will copy the data from the ShardingBackup database into the FileStore Cache.  
 
-1. Delete the FileStore Cache File. See note below
-1. `CheckTwoShardingSources` method again. This will 
+#### All errors in the FileStore Cache 
 
-_NOTE: If you have entries that aren't sharding entries in the FileStore Cach, such as the ["Down for maintenance" feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/%22Down-for-maintenance%22-feature) you need to 
+1. Delete the FileStore Cache File. **See note below**
+1. Run `CheckTwoShardingSources` method again. This will copy the data from the ShardingBackup database into the FileStore Cache File.  
 
-a) Manually copy out the non-sharding data, delete  (difficult, but possible).
+_NOTE: If you have entries that aren't sharding entries in the FileStore Cache, such as the ["Down for maintenance" feature](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/%22Down-for-maintenance%22-feature) its harder. You need to:_ 
 
+1) _Manually copy out the non-sharding data._
+2) _Delete the FileStore Cache File._
+3) _Run `CheckTwoShardingSources` method again._
+4) _Manually add the non-sharding data._
 
-| Missing from FileStore Cache  | Missing from ShardingBackup database |
-| ----------------------------- | ------------------------------------ |
-| 1. Delete the FileStore Cache File`<br>`(see note below) | Delete all entries in the 
-| 2. Run `CheckTwoShardingSources` again |
-
-- You have a missing sharding in the ShardingBackup database
--   
+  
 
 
 
