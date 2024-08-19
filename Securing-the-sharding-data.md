@@ -6,6 +6,7 @@ Here are the sections in this page:
 
 - [Overview of the "Secure your sharding data" feature](#Overview-of-the-Secure-your-sharding-data-feature)
 - [What the `CheckTwoShardingSources` method does](#What-the-CheckTwoShardingSources-method-does)
+- [Where can I find the Check in the Examples?](#Where-can-I-find-the-Check-in-the-Examples)
 - [Things to do if there are errors](#Things-to-do-if-there-are-errors)
 
 ## Overview of the "Secure your sharding data" feature
@@ -20,7 +21,7 @@ When the `CheckTwoShardingSources` method is run it goes through four stages. Th
 
 ### 1. EMPTY-OK: no sharding data found
 
-The EMPTY-OK stage is run when both sharding sources are empty. This is a normal state when there is no tenants, e.g. when the first deploy of the application. This returns an success message, starting with "EMPTY-OK".
+The EMPTY-OK stage is run when both sharding sources are empty. This happens when there are no sharding databases (apart of the default database if the `HybridMode` option is true). For instance, the first deploy of the application there are no tenants, so there wouldn't any sharding entries. This stage returns an success message, starting with "EMPTY-OK".
 
 ### 2. BACKUP-SHARDINGS: The ShardingBackup database needs to be filled
 
@@ -37,6 +38,10 @@ The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the Sh
 If the first three stages aren't triggered, then the sharding entries in both the two sharding sources should have the same data. So this stage checks that the properties in each sharding entry are the same in both sharding sources.
 
 _NOTE: It is very rare that the two sharding sources could be different, but it could happen. For instance, if the FileStore Cache update works but the ShardingBackup database update has an error. Therefore I added this check which provides details information on any differences._
+
+## Where can I find the Check in the Examples?
+
+
 
 ## Things to do if there are errors
  
