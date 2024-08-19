@@ -47,4 +47,9 @@ _NOTE: It is very rare that the two sharding sources could be different, but it 
 
 
 ## Things to do if there are errors
+
+# Additional resources
  
+- [Multi tenant explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Multi-tenant-explained)
+- [Sharding explained](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/Sharding-explained)
+- [How AuthP handles sharding](https://github.com/JonPSmith/AuthPermissions.AspNetCore/wiki/How-AuthP-handles-sharding)
