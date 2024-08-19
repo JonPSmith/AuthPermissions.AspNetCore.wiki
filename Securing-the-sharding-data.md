@@ -14,7 +14,7 @@ The solution in AuthP version 8.1.0 adds a new database called `ShardingEntryBac
 
 But if you do delete the FileStore Cache file you can now run a new method called `CheckTwoShardingSources` in the [GetSetShardingEntriesFileStoreCache](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/GetSetShardingEntriesFileStoreCache.cs) which will copy the existing FileStore Cache's sharding data to the `ShardingEntryBackup`. You need to run this manually, typically by an Admin user. The next section details what the `CheckTwoShardingSources` does. You can see the code I added to the Example6 or Example7 project (the code are the same in the two Examples). Most of the code is in their `Controller.ShardingController` class.
 
-_NOTE: if you are updating a existing multi-tenant applications to AuthP version 8.1.0, then you must run the `CheckTwoShardingSources` method, which will copy the shardings from your existing FileStore Cache into the 'ShardingBackup database. After that you are covered if the your FileStore Cache file is deleted. 
+_NOTE: if you are updating a existing multi-tenant applications to AuthP version 8.1.0, then you must run the `CheckTwoShardingSources` method, which will copy the shardings from your existing FileStore Cache into the 'ShardingBackup database. After that you are covered if the your FileStore Cache file is deleted._ 
 
 ## What the `CheckTwoShardingSources` method does
 
