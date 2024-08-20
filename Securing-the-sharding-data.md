@@ -34,7 +34,7 @@ _NOTE: once your is updated to AuthP version 8.1.0, then any change to a shardin
 
 ### 3. RESTORE-SHARDINGS: The FileStore Cache is restored
 
-The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the ShardingBackup database had . This happens when the FileStore Cache file is deleted (this was the problem the developer had), and it copies the data from the ShardingBackup database into the FileStore Cache. It returns a success message, starting with "RESTORE-SHARDINGS" which shows that the FileStore Cache has the correct shardings entries. 
+The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the ShardingBackup database had entries. This happens when the FileStore Cache file is deleted (this was the problem the developer had), and it copies the data from the ShardingBackup database into the FileStore Cache. It returns a success message, starting with "RESTORE-SHARDINGS" which shows that the FileStore Cache has the correct shardings entries. 
 
 ### 4. CHECK-SHARDINGS: checks the sharding data
 
