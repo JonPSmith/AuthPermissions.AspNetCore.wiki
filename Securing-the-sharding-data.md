@@ -12,19 +12,19 @@ Here are the sections in this page:
 
 The solution in AuthP version 8.1.0 adds a new database called `ShardingEntryBackup` (referred to as 'ShardingBackup database') to the AuthP's `AuthPermissionsDbContext` and extra code is added to the `GetSetShardingEntriesFileStoreCache` so any change to a sharding information in the the FileStore Cache it will also apply the same change to the ShardingBackup database. 
 
-But if you do delete the FileStore Cache file you can now run a new method called `CheckTwoShardingSources` in the [GetSetShardingEntriesFileStoreCache](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/GetSetShardingEntriesFileStoreCache.cs) which will copy the existing FileStore Cache's sharding data to the `ShardingEntryBackup`. You need to run this manually, typically by an Admin user. The next section details what the `CheckTwoShardingSources` does. 
+So, if your FileStore Cache file is deleted you need run a new method called `CheckTwoShardingSources` in the [GetSetShardingEntriesFileStoreCache](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/GetSetShardingEntriesFileStoreCache.cs) which will copy the existing FileStore Cache's sharding data to the `ShardingEntryBackup`. You need to run this manually, typically by an Admin user. The next section details what the `CheckTwoShardingSources` does. 
 
 If you want to see or try the `CheckTwoShardingSources` method then the AuthP's Example6 or Example7 project contain the new code (the code are the same in the two Examples). Most of the code you need to add is in the `Controller.ShardingController` class.
 
-_NOTE: if you are updating a existing multi-tenant applications to AuthP version 8.1.0, then you must run the `CheckTwoShardingSources` method, which will copy the shardings from your existing FileStore Cache into the 'ShardingBackup database. After that you are covered if the your FileStore Cache file is deleted._ 
+_NOTE: if you are updating a existing multi-tenant applications to AuthP version 8.1.0, then you must run the `CheckTwoShardingSources` method, to be fully covered if the apps' FileStore Cache file is deleted. That will will copy the your shardings from your existing FileStore Cache into the 'ShardingBackup database._ 
 
 ## What the `CheckTwoShardingSources` method does
 
-When the `CheckTwoShardingSources` method runs it looks at the two sharding sources, FileStore Cache and the ShardingBackup database, and runs the appropriate stage. The list below describes the four stages:
+When the `CheckTwoShardingSources` method runs it looks at the two sharding sources, FileStore Cache and the ShardingBackup database, and runs the appropriate stage. The list below describes the four stages do:
 
 ### 1. EMPTY-OK: no sharding data found
 
-The EMPTY-OK stage is run when both sharding sources are empty. This happens when there are no sharding databases (apart of the default database if the `HybridMode` option is true). For instance, the first deploy of the application there are no tenants, so there wouldn't any sharding entries. This stage returns an success message, starting with "EMPTY-OK".
+The EMPTY-OK stage is run when both sharding sources are empty. This happens when there are no sharding databases (apart of the default database if the `HybridMode` option is true). For instance, the first deploy of the application there are no tenants, so there wouldn't any sharding entries. This stage doesn't do anything because there is no sharding entries. This returns an success message, starting with "EMPTY-OK".
 
 ### 2. BACKUP-SHARDINGS: The ShardingBackup database needs to be filled
 
@@ -34,9 +34,7 @@ _NOTE: once your is updated to AuthP version 8.1.0, then any change to a shardin
 
 ### 3. RESTORE-SHARDINGS: The FileStore Cache is restored
 
-The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the ShardingBackup database had . This happens when the FileStore Cache file is deleted (this was the problem the developer had), and it copy the data from the ShardingBackup database into the FileStore Cache. It returns a success message, starting with "RESTORE-SHARDINGS" which shows that the FileStore Cache has the correct shardings entries. 
-
-_NOTE: For examples of using the 'Check' feature see Example6 project (hybrid mode) and Example7 (ShardingOnly mode). Most of the code is in their `Controller.ShardingController` classes._ 
+The RESTORE-SHARDINGS stage is run when the FileStore Cache is empty, but the ShardingBackup database had . This happens when the FileStore Cache file is deleted (this was the problem the developer had), and it copies the data from the ShardingBackup database into the FileStore Cache. It returns a success message, starting with "RESTORE-SHARDINGS" which shows that the FileStore Cache has the correct shardings entries. 
 
 ### 4. CHECK-SHARDINGS: checks the sharding data
 
@@ -68,6 +66,8 @@ _NOTE: If you have entries that aren't sharding entries in the FileStore Cache, 
 2) _Delete the FileStore Cache File._
 3) _Run `CheckTwoShardingSources` method again._
 4) _Manually add the non-sharding data back into the FileStore Cache File._
+
+_Yes, I know that is difficult, but as I said such a error is very rare._
 
 # Additional resources
  
