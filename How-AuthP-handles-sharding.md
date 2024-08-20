@@ -11,7 +11,7 @@ dynamically create a connection string to get the a) the correct database server
 1. The database **server** from a named "ConnectionStrings" in the appsettings file (See note later about using Azure databases)
 2. The database **name** from the sharding entries.
 
-The the name of the connection string and the database name are supplied by an [`ShardingEntry`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.AspNetCore/ShardingServices/ShardingEntry.cs) which contains the following data. 
+The the name of the connection string and the database name are supplied by an [`ShardingEntry`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions.BaseCode/DataLayer/Classes/ShardingEntry.cs) which contains the following data. 
 
 | Name              | What is contains |
 | ----------------- | ------------- |
